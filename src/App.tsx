@@ -230,7 +230,9 @@ export default function App() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const imgs = Array.from(
-      document.querySelectorAll<HTMLElement>('.section-bg img, .hero-bg img'),
+      document.querySelectorAll<HTMLElement>(
+        '.section-bg img, .hero-bg img, .visual-band img, .side-art img',
+      ),
     );
     if (imgs.length === 0) return;
     let ticking = false;

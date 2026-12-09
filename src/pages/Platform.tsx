@@ -1,8 +1,23 @@
+import type { CSSProperties } from 'react';
+
 export default function Platform() {
   return (
     <>
-      <section className="page-hero has-bg">
-        <div className="hero-bg" aria-hidden="true">
+      <section className="page-hero has-side-art">
+        <div className="wrap">
+          <div className="hero-text">
+            <span className="eyebrow">Platform</span>
+            <h1>Evidence before answers.</h1>
+            <p className="lede">
+              Provome is an evidence-grounded scientific AI for human rare-disease variants. It answers a variant question only when the evidence behind it holds — and declines, with an explanation, when it does not.
+            </p>
+          </div>
+        </div>
+        <div
+          className="side-art"
+          style={{ '--art-fade': '#fbfcfe' } as CSSProperties}
+          aria-hidden="true"
+        >
           <img
             src="/provome-website/media/protein-complexes-diagonal.webp"
             alt=""
@@ -11,16 +26,8 @@ export default function Platform() {
             height={670}
             style={{ objectPosition: '50% 42%' }}
           />
-          <div className="veil veil-hero" />
         </div>
         <span className="art-caption">Conceptual artwork — not experimental data.</span>
-        <div className="wrap">
-          <span className="eyebrow">Platform</span>
-          <h1>Evidence before answers.</h1>
-          <p className="lede">
-            Provome is an evidence-grounded scientific AI for human rare-disease variants. It answers a variant question only when the evidence behind it holds — and declines, with an explanation, when it does not.
-          </p>
-        </div>
       </section>
 
       <section className="section">
@@ -109,11 +116,11 @@ export default function Platform() {
             height={670}
             style={{ objectPosition: '50% 46%' }}
           />
-          <div className="veil veil-section-crystal" />
+          <div className="veil veil-split-crystal" />
         </div>
         <span className="art-caption">Conceptual artwork — not experimental data.</span>
         <div className="wrap">
-          <div className="section-head reveal">
+          <div className="section-head narrow reveal">
             <span className="eyebrow">One front door</span>
             <h2 className="h2">One Provome plugin for AI assistants.</h2>
             <p className="lede">Provome is being built as a single plugin — one front door for AI directories and assistants — rather than a scattering of separate tools. New capabilities slot inside that one plugin, so a researcher always knows where the evidence-grounded answer comes from.</p>

@@ -1,4 +1,5 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, type CSSProperties } from 'react';
+import { VisualBand } from '../components/VisualBand';
 
 const EvidenceNetworkScene = lazy(() =>
   import('../three/EvidenceNetwork').then((m) => ({ default: m.EvidenceNetworkScene })),
@@ -151,81 +152,76 @@ function Foundation() {
 
 function Benchmark() {
   return (
-    <section className="section silver has-bg" aria-label="Benchmark record">
-      <div className="section-bg" aria-hidden="true">
+    <section className="section silver has-side-art" aria-label="Benchmark record">
+      <div className="wrap">
+        <div className="side-content">
+          <div className="section-head reveal">
+            <span className="eyebrow">The benchmark record</span>
+            <h2 className="h2">Measured, not promised.</h2>
+            <p className="lede">
+              Every number below comes from a documented run of the system, judged against answers
+              fixed in advance. The full methodology is on the Research page.
+            </p>
+          </div>
+          <div className="stats side-stats reveal">
+            <div className="stat">
+              <div className="num">27,742</div>
+              <div className="label">Variants evaluated in the public benchmark</div>
+            </div>
+            <div className="stat">
+              <div className="num">
+                92.1<em>%</em>
+              </div>
+              <div className="label">Accuracy on the variants the system chose to answer</div>
+              <div className="sub">10,359 answered of 27,742 evaluated.</div>
+            </div>
+            <div className="stat">
+              <div className="num">
+                100<em>%</em>
+              </div>
+              <div className="label">Decline precision on the benchmark</div>
+              <div className="sub">
+                17,383 declines — every decline was a question the evidence could not support.
+              </div>
+            </div>
+            <div className="stat">
+              <div className="num">0.0248</div>
+              <div className="label">Calibration error (ECE)</div>
+              <div className="sub">When Provome states a confidence, the confidence means it.</div>
+            </div>
+          </div>
+          <div className="callout reveal" style={{ marginTop: 26 }}>
+            <strong>The gold set:</strong> on a hand-checked set of 223 variants, Provome answered 81
+            and got all 81 right — and declined 142, every one correctly. The underlying variant-effect
+            model (vus-evidence-agent) scores AUROC 0.9705; the gate above it decides whether an
+            answer may be given at all.
+          </div>
+        </div>
+      </div>
+      <div
+        className="side-art"
+        style={{ '--art-fade': '#f5f7fa' } as CSSProperties}
+        aria-hidden="true"
+      >
         <img
           src="/provome-website/media/protein-core-glow.webp"
           alt=""
           loading="lazy"
           width={1206}
           height={1139}
+          style={{ objectPosition: '50% 46%' }}
         />
-        <div className="veil veil-benchmark" />
       </div>
       <span className="art-caption">Conceptual artwork — not experimental data.</span>
-      <div className="wrap">
-        <div className="section-head reveal">
-          <span className="eyebrow">The benchmark record</span>
-          <h2 className="h2">Measured, not promised.</h2>
-          <p className="lede">
-            Every number below comes from a documented run of the system, judged against answers
-            fixed in advance. The full methodology is on the Research page.
-          </p>
-        </div>
-        <div className="stats reveal">
-          <div className="stat">
-            <div className="num">27,742</div>
-            <div className="label">Variants evaluated in the public benchmark</div>
-          </div>
-          <div className="stat">
-            <div className="num">
-              92.1<em>%</em>
-            </div>
-            <div className="label">Accuracy on the variants the system chose to answer</div>
-            <div className="sub">10,359 answered of 27,742 evaluated.</div>
-          </div>
-          <div className="stat">
-            <div className="num">
-              100<em>%</em>
-            </div>
-            <div className="label">Decline precision on the benchmark</div>
-            <div className="sub">
-              17,383 declines — every decline was a question the evidence could not support.
-            </div>
-          </div>
-          <div className="stat">
-            <div className="num">0.0248</div>
-            <div className="label">Calibration error (ECE)</div>
-            <div className="sub">When Provome states a confidence, the confidence means it.</div>
-          </div>
-        </div>
-        <div className="callout reveal" style={{ marginTop: 26 }}>
-          <strong>The gold set:</strong> on a hand-checked set of 223 variants, Provome answered 81
-          and got all 81 right — and declined 142, every one correctly. The underlying variant-effect
-          model (vus-evidence-agent) scores AUROC 0.9705; the gate above it decides whether an
-          answer may be given at all.
-        </div>
-      </div>
     </section>
   );
 }
 
 function Workflow() {
   return (
-    <section className="section has-bg" aria-label="How Provome works">
-      <div className="section-bg" aria-hidden="true">
-        <img
-          src="/provome-website/media/dna-glass-mono.webp"
-          alt=""
-          loading="lazy"
-          width={1180}
-          height={643}
-          style={{ objectPosition: '74% 50%' }}
-        />
-        <div className="veil veil-workflow" />
-      </div>
-      <span className="art-caption">Conceptual artwork — not experimental data.</span>
+    <section className="section has-side-art" aria-label="How Provome works">
       <div className="wrap">
+        <div className="side-content">
         <div className="section-head reveal">
           <span className="eyebrow">How it works</span>
           <h2 className="h2">A question goes in. Evidence decides what comes out.</h2>
@@ -236,7 +232,7 @@ function Workflow() {
           <span>Answer.</span>
           <span className="decline">Or decline.</span>
         </div>
-        <div className="steps reveal">
+        <div className="steps side-steps reveal">
           <div className="step">
             <div className="step-num">Step 01 — Ask</div>
             <h3 className="h3">Ask about a variant</h3>
@@ -270,7 +266,23 @@ function Workflow() {
             </p>
           </div>
         </div>
+        </div>
       </div>
+      <div
+        className="side-art"
+        style={{ '--art-fade': '#ffffff' } as CSSProperties}
+        aria-hidden="true"
+      >
+        <img
+          src="/provome-website/media/dna-glass-mono.webp"
+          alt=""
+          loading="lazy"
+          width={1180}
+          height={643}
+          style={{ objectPosition: '64% 50%' }}
+        />
+      </div>
+      <span className="art-caption">Conceptual artwork — not experimental data.</span>
     </section>
   );
 }
@@ -384,9 +396,45 @@ export default function Home() {
     <>
       <Hero />
       <Foundation />
+      <VisualBand
+        src="/provome-website/media/protein-pair.webp"
+        width={1194}
+        height={716}
+        label="Conceptual artwork: two protein surfaces rendered in blue and white"
+        top="#ffffff"
+        bottom="#f5f7fa"
+        position="50% 46%"
+      />
       <Benchmark />
+      <VisualBand
+        src="/provome-website/media/molecule-macro-dark.webp"
+        width={1206}
+        height={1172}
+        label="Conceptual artwork: a glass molecule rendered in deep blue"
+        top="#f5f7fa"
+        bottom="#ffffff"
+        position="50% 42%"
+      />
       <Workflow />
+      <VisualBand
+        src="/provome-website/media/protein-complexes.webp"
+        width={1206}
+        height={670}
+        label="Conceptual artwork: protein complexes rendered in blue and white"
+        top="#ffffff"
+        bottom="#f5f7fa"
+        position="50% 50%"
+      />
       <Pilot />
+      <VisualBand
+        src="/provome-website/media/protein-core-glow.webp"
+        width={1206}
+        height={1139}
+        label="Conceptual artwork: a protein surface with a glowing blue core"
+        top="#f5f7fa"
+        bottom="#eef3ff"
+        position="50% 44%"
+      />
       <Mission />
     </>
   );

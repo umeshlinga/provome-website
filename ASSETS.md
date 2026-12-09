@@ -21,9 +21,9 @@ wherever it appears.
 | --- | --- | --- |
 | `approved-design-mockup-home-v2.jpg` (crop: `hero-dna-mockup-crop.png`) | `hero-dna-mockup.webp` | Home hero. The light crystal-violet DNA helix cropped directly out of the founder's approved mockup itself; edges alpha-feathered so the crop melts into the white page. Adopted in the December 2026 correction pass after the founder rejected the earlier duotone recolor of `dna-helix-glass-mono.jpg` (`hero-dna-violet.webp`, retired) as too saturated and too large. |
 | `approved-design-mockup-home-v2.jpg` (crop: `foundation-protein-mockup-crop.png`) | `foundation-protein-mockup.webp` | Home, "A new foundation for biological discovery" card — the mockup's own light blue-lavender protein render, cropped from its card. Replaced `foundation-protein.webp` (from `protein-surface-blue-white-wide.jpg`, retired) in the same correction pass. |
-| `molecule-glass-macro-blue.jpg` | `molecule-macro.webp` | Technology, "The evidence layer" section — full-bleed backdrop behind the content under a white veil (converted from a framed artwork band in the December 2026 integration pass). |
-| `protein-complexes-blue-white.jpg` | `protein-complexes.webp` | Platform, "One front door" section — full-bleed backdrop under a crystal veil (converted from a framed artwork band in the same pass). |
-| `protein-surface-blue-core.jpg` | `protein-core.webp` | Research, "Methodology" section — full-bleed backdrop under a white veil (converted from a framed artwork band in the same pass). |
+| `molecule-glass-macro-blue.jpg` | `molecule-macro.webp` | Technology, "The evidence layer" section — backdrop under a directional veil that holds the ground behind the text column and falls away across the open side, with the checklist floating on a frosted-glass panel above the artwork. The same picture also appears at full strength as a cinematic band on the Home page and under a charcoal veil in the Developers example band (there as `molecule-macro-dark.webp`). |
+| `protein-complexes-blue-white.jpg` | `protein-complexes.webp` | Home — full-bleed cinematic band between the workflow and pilot sections, at full strength; Platform, "One front door" section — backdrop under a directional crystal veil. The same picture also headlines the Platform page at full strength (there as `protein-complexes-diagonal.webp`). |
+| `protein-surface-blue-core.jpg` | `protein-core.webp` | Research, "Methodology" section — backdrop under a directional veil, strong behind the section head and falling away around the cards. The same picture also appears at full strength beside the Home benchmark record and as a cinematic band on the Home page (there as `protein-core-glow.webp`). |
 
 ## Approved design artwork — batch 2 (user-supplied, December 2026)
 
@@ -34,14 +34,33 @@ picture cards. Each carries the site's conceptual-artwork caption in
 the corner of its band. Originals in `assets-source/`, WebP derivatives
 in `public/media/`.
 
+A later December 2026 visibility pass brought every picture forward to
+full strength: the Home page gained full-bleed cinematic bands (the
+picture unobscured, with only soft edge fades into the neighbouring
+sections), and the veiled backdrops were restructured into split
+compositions — text on solid ground, the picture at full strength
+beside it — or directional veils that fall away across the open side
+of a section.
+
+Note on duplicates: several files supplied across the two batches are
+byte-identical copies of the same picture (`dna-helix-glass-mono.jpg`
+= `dna-helix-glass-mono-clean.jpg`; `protein-surface-blue-core.jpg` =
+`protein-surface-blue-core-glow.jpg`; `molecule-glass-macro-blue.jpg`
+= `molecule-macro-dark-blue.jpg`; `protein-complexes-blue-white.jpg`
+= `protein-complexes-diagonal-blue-white.jpg`;
+`protein-surface-blue-white-wide.jpg` = `protein-pair-blue-white.jpg`).
+The site therefore works with six distinct pictures; each one appears
+at full strength at least once, and the table rows below record every
+placement of each encode.
+
 | Original (`assets-source/`) | Shipped (`public/media/`) | How it is used |
 | --- | --- | --- |
-| `protein-surface-blue-core-glow.jpg` | `protein-core-glow.webp` | Home, benchmark band — backdrop behind the headline numbers under a strong white/silver veil, so the figures stay crisp while the glowing core warms the band. |
-| `dna-helix-glass-mono-clean.jpg` | `dna-glass-mono.webp` | Home, workflow section — the monochrome glass DNA as a faint texture behind the four steps, veiled to near-white on the text side. |
-| `molecule-spheres-glass.jpg` | `molecule-spheres.webp` | Technology page header — backdrop behind the page title under a crystal-white veil. |
-| `protein-complexes-diagonal-blue-white.jpg` | `protein-complexes-diagonal.webp` | Platform page header — backdrop behind the page title under a crystal-white veil. |
-| `protein-pair-blue-white.jpg` | `protein-pair.webp` | Research page header — backdrop behind the page title under a crystal-white veil. |
-| `molecule-macro-dark-blue.jpg` | `molecule-macro-dark.webp` | Developers, illustrative-example band — the dark glass macro under a deep charcoal veil, with the code example above it. |
+| `protein-surface-blue-core-glow.jpg` | `protein-core-glow.webp` | Home — at full strength twice: as the side art beside the benchmark record (split composition, the numbers on solid silver) and as a full-bleed cinematic band before the mission section. |
+| `dna-helix-glass-mono-clean.jpg` | `dna-glass-mono.webp` | Home, workflow section — split composition: the monochrome glass DNA at full strength in its own column beside the four steps, the text on solid white. |
+| `molecule-spheres-glass.jpg` | `molecule-spheres.webp` | Technology page header — split composition, the glass spheres at full strength beside the title; Company — a full-bleed cinematic band between the founder and how-we-work sections. |
+| `protein-complexes-diagonal-blue-white.jpg` | `protein-complexes-diagonal.webp` | Platform page header — split composition, the protein complexes at full strength beside the title. |
+| `protein-pair-blue-white.jpg` | `protein-pair.webp` | Home — a full-bleed cinematic band after the foundation section, at full strength; Research page header — split composition at full strength beside the title. |
+| `molecule-macro-dark-blue.jpg` | `molecule-macro-dark.webp` | Developers, illustrative-example band — the dark glass macro under a charcoal veil, with the code example above it; Home — a full-bleed cinematic band between the benchmark and workflow sections. |
 
 ## Cinematic hero film
 

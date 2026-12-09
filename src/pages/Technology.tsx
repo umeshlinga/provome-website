@@ -1,8 +1,23 @@
+import type { CSSProperties } from 'react';
+
 export default function Technology() {
   return (
     <>
-      <section className="page-hero has-bg">
-        <div className="hero-bg" aria-hidden="true">
+      <section className="page-hero has-side-art">
+        <div className="wrap">
+          <div className="hero-text">
+            <span className="eyebrow">Technology</span>
+            <h1>Built to show its work.</h1>
+            <p className="lede">
+              Provome&apos;s technology is organised around a simple requirement: every claim in an answer must be tied to its source, and the system must know when the evidence is not enough.
+            </p>
+          </div>
+        </div>
+        <div
+          className="side-art"
+          style={{ '--art-fade': '#fbfcfe' } as CSSProperties}
+          aria-hidden="true"
+        >
           <img
             src="/provome-website/media/molecule-spheres.webp"
             alt=""
@@ -11,16 +26,8 @@ export default function Technology() {
             height={1165}
             style={{ objectPosition: '50% 38%' }}
           />
-          <div className="veil veil-hero" />
         </div>
         <span className="art-caption">Conceptual artwork — not experimental data.</span>
-        <div className="wrap">
-          <span className="eyebrow">Technology</span>
-          <h1>Built to show its work.</h1>
-          <p className="lede">
-            Provome&apos;s technology is organised around a simple requirement: every claim in an answer must be tied to its source, and the system must know when the evidence is not enough.
-          </p>
-        </div>
       </section>
 
       <section className="section">
@@ -69,7 +76,7 @@ export default function Technology() {
             height={1172}
             style={{ objectPosition: '50% 42%' }}
           />
-          <div className="veil veil-section" />
+          <div className="veil veil-split" />
         </div>
         <span className="art-caption">Conceptual artwork — not experimental data.</span>
         <div className="wrap">
@@ -80,7 +87,7 @@ export default function Technology() {
               <p className="lede">Variant knowledge changes. A static snapshot, however large, goes stale — so Provome combines retrieval over a large variant-evidence corpus with live sources at question time.</p>
               <p>Alongside retrieval, Provome maintains a curated knowledge layer: knowledge objects with provenance, written in an Open Knowledge Format-style structure of markdown and YAML. Each object records where its knowledge came from, so curated knowledge carries the same traceability standard as retrieved evidence.</p>
             </div>
-            <div className="visual">
+            <div className="visual glassy">
               <ul className="checklist">
                 <li>Retrieval scoped to the exact variant and question</li>
                 <li>Live sources checked alongside the corpus</li>

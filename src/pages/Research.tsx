@@ -1,8 +1,24 @@
+import type { CSSProperties } from 'react';
+
 export default function Research() {
   return (
     <>
-      <section className="page-hero has-bg">
-        <div className="hero-bg" aria-hidden="true">
+      <section className="page-hero has-side-art">
+        <div className="wrap">
+          <div className="hero-text">
+            <span className="eyebrow">Research</span>
+            <h1>Measured by what it refuses to answer.</h1>
+            <p className="lede">
+              Provome is evaluated on two questions at once: when it answers, is it right — and when it declines, is it right to decline? Both are reported here, with the methodology that produced them.
+            </p>
+            <p className="lede">Research use only. No clinical or diagnostic claims.</p>
+          </div>
+        </div>
+        <div
+          className="side-art"
+          style={{ '--art-fade': '#fbfcfe' } as CSSProperties}
+          aria-hidden="true"
+        >
           <img
             src="/provome-website/media/protein-pair.webp"
             alt=""
@@ -11,17 +27,8 @@ export default function Research() {
             height={716}
             style={{ objectPosition: '50% 44%' }}
           />
-          <div className="veil veil-hero" />
         </div>
         <span className="art-caption">Conceptual artwork — not experimental data.</span>
-        <div className="wrap">
-          <span className="eyebrow">Research</span>
-          <h1>Measured by what it refuses to answer.</h1>
-          <p className="lede">
-            Provome is evaluated on two questions at once: when it answers, is it right — and when it declines, is it right to decline? Both are reported here, with the methodology that produced them.
-          </p>
-          <p className="lede">Research use only. No clinical or diagnostic claims.</p>
-        </div>
       </section>
 
       <section className="section">
@@ -64,11 +71,11 @@ export default function Research() {
             height={1139}
             style={{ objectPosition: '50% 40%' }}
           />
-          <div className="veil veil-section" />
+          <div className="veil veil-split" />
         </div>
         <span className="art-caption">Conceptual artwork — not experimental data.</span>
         <div className="wrap">
-          <div className="section-head reveal">
+          <div className="section-head narrow reveal">
             <span className="eyebrow">Methodology</span>
             <h2 className="h2">Frozen first. Judged blind.</h2>
             <p className="lede">The methodology is designed so the results cannot be quietly improved after the fact.</p>

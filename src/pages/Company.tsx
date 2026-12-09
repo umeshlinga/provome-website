@@ -1,3 +1,5 @@
+import { VisualBand } from '../components/VisualBand';
+
 export default function Company() {
   return (
     <>
@@ -78,6 +80,16 @@ export default function Company() {
           </div>
         </div>
       </section>
+
+      <VisualBand
+        src="/provome-website/media/molecule-spheres.webp"
+        width={1206}
+        height={1165}
+        label="Conceptual artwork: glass molecule spheres in blue and silver"
+        top="#ffffff"
+        bottom="#eef3ff"
+        position="50% 40%"
+      />
 
       <section className="section crystal">
         <div className="wrap">
