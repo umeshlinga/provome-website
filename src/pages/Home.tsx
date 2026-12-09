@@ -1,134 +1,9 @@
 import { Suspense, lazy } from 'react';
+import { ReferenceHero, ReferenceJourney } from './ReferenceArtwork';
 
 const EvidenceNetworkScene = lazy(() =>
   import('../three/EvidenceNetwork').then((m) => ({ default: m.EvidenceNetworkScene })),
 );
-
-function ArrowUpRight() {
-  return (
-    <svg
-      className="btn-arrow"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M7 17 17 7" />
-      <path d="M8.5 7H17v8.5" />
-    </svg>
-  );
-}
-
-const CHIPS = [
-  {
-    label: 'Genomics',
-    icon: (
-      <>
-        <path d="M8 3v18M16 3v18" />
-        <path d="M8 7.5h8M8 12h8M8 16.5h8" />
-      </>
-    ),
-  },
-  {
-    label: 'Proteomics',
-    icon: (
-      <>
-        <circle cx="7" cy="7" r="2.5" />
-        <circle cx="17" cy="9" r="2.1" />
-        <circle cx="10.5" cy="17" r="2.3" />
-        <path d="M9.2 8.3 14.9 8.9M8.1 9.3l1.2 5.2M15.3 10.8l-3.2 4" />
-      </>
-    ),
-  },
-  {
-    label: 'Multi-omics',
-    icon: (
-      <>
-        <path d="m12 3 9 5-9 5-9-5 9-5Z" />
-        <path d="m3 13.5 9 5 9-5" />
-      </>
-    ),
-  },
-  {
-    label: 'Evidence-based AI',
-    icon: (
-      <>
-        <path d="M11 4c.6 3.9 1.7 5 5.6 5.6-3.9.6-5 1.7-5.6 5.6-.6-3.9-1.7-5-5.6-5.6C9.3 9 10.4 7.9 11 4Z" />
-        <path d="M18.5 14.5c.3 1.9.8 2.4 2.7 2.7-1.9.3-2.4.8-2.7 2.7-.3-1.9-.8-2.4-2.7-2.7 1.9-.3 2.4-.8 2.7-2.7Z" />
-      </>
-    ),
-  },
-];
-
-function Hero() {
-  return (
-    <section className="hero" aria-label="Provome introduction">
-      <div className="hero-inner">
-        <div className="hero-copy">
-          <span className="eyebrow plain">Scientific AI for Life Sciences</span>
-          <h1 className="display">
-            Turn biological data into verifiable <span className="violet-text">knowledge.</span>
-          </h1>
-          <p className="lede">
-            Provome is an AI platform for genomics and molecular research, built on real
-            scientific evidence.
-          </p>
-          <div className="hero-actions">
-            <a className="btn btn-primary" href="#/research">
-              Try Provome
-              <ArrowUpRight />
-            </a>
-            <a className="btn btn-ghost" href="#/technology">
-              Explore Technology
-            </a>
-          </div>
-          <div className="hero-principle" aria-label="Core principle">
-            <span>Cite.</span>
-            <span>Verify.</span>
-            <span>Answer.</span>
-            <span className="decline">Or decline.</span>
-          </div>
-          <p className="art-note">
-            The molecular visuals on this page are conceptual scientific artwork created for
-            Provome. They are not experimental data or validated molecular simulations.
-          </p>
-        </div>
-      </div>
-      <div className="hero-art" aria-hidden="true">
-        <img
-          src="/provome-website/media/hero-dna-violet.webp"
-          alt=""
-          loading="eager"
-          width={1180}
-          height={643}
-        />
-      </div>
-      <div className="wrap hero-chips">
-        <div className="chips-bar">
-          {CHIPS.map((c) => (
-            <span className="chip" key={c.label}>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                {c.icon}
-              </svg>
-              {c.label}
-            </span>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function Foundation() {
   return (
@@ -361,8 +236,9 @@ function Mission() {
 export default function Home() {
   return (
     <>
-      <Hero />
+      <ReferenceHero />
       <Foundation />
+      <ReferenceJourney />
       <Benchmark />
       <Workflow />
       <Pilot />
