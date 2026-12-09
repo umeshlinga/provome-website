@@ -1,3 +1,4 @@
+import CinematicJourney from './CinematicJourney';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { supportsWebGL, prefersReducedMotion } from '../three/webgl';
 
@@ -337,6 +338,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <CinematicJourney />
       <Benchmark />
       <Workflow />
       <Pilot />
