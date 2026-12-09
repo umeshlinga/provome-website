@@ -14,8 +14,8 @@ export default function Company() {
       <section className="section">
         <div className="wrap">
           <div className="grid cols-2 reveal">
-            <article className="card green">
-              <span className="eyebrow green">Mission</span>
+            <article className="card">
+              <span className="eyebrow">Mission</span>
               <h3 className="h3">Evidence before answers</h3>
               <p>Our mission is to make scientific AI worthy of the questions researchers ask it. For rare-disease variants — where evidence is scarce, scattered, and easy to overstate — that means a system that retrieves real evidence, verifies it, cites it, and declines when the proof is not there.</p>
             </article>
@@ -41,7 +41,7 @@ export default function Company() {
               <h3 className="h3">Evidence is scarce</h3>
               <p>For many rare-disease variants, the published evidence is thin. A system that answers anyway is inventing confidence the literature does not contain.</p>
             </article>
-            <article className="card green">
+            <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg></div>
               <h3 className="h3">Stakes are personal</h3>
               <p>Behind every variant question is a family looking for an explanation. That is a reason for more rigour in how evidence is handled — not for faster, looser answers.</p>
@@ -59,7 +59,7 @@ export default function Company() {
         <div className="wrap">
           <div className="split reveal">
             <div>
-              <span className="eyebrow green">Founder</span>
+              <span className="eyebrow">Founder</span>
               <h2 className="h2">Founded and built by Umesh Linga.</h2>
               <p className="lede">Provome was founded and built by Umesh Linga, a bioinformatics scientist and AI/ML engineer based in Indianapolis, Indiana.</p>
               <p>Provome grew out of hands-on work in bioinformatics and scientific AI: building the retrieval, verification, and decline machinery directly, freezing evaluation sets before running them, and judging the results blind. The company&apos;s standard — cite, verify, answer, or decline — is the standard its founder built the engine to.</p>

@@ -151,10 +151,21 @@ function Foundation() {
 
 function Benchmark() {
   return (
-    <section className="section silver" aria-label="Benchmark record">
+    <section className="section silver has-bg" aria-label="Benchmark record">
+      <div className="section-bg" aria-hidden="true">
+        <img
+          src="/provome-website/media/protein-core-glow.webp"
+          alt=""
+          loading="lazy"
+          width={1206}
+          height={1139}
+        />
+        <div className="veil veil-benchmark" />
+      </div>
+      <span className="art-caption">Conceptual artwork — not experimental data.</span>
       <div className="wrap">
         <div className="section-head reveal">
-          <span className="eyebrow green">The benchmark record</span>
+          <span className="eyebrow">The benchmark record</span>
           <h2 className="h2">Measured, not promised.</h2>
           <p className="lede">
             Every number below comes from a documented run of the system, judged against answers
@@ -201,7 +212,19 @@ function Benchmark() {
 
 function Workflow() {
   return (
-    <section className="section" aria-label="How Provome works">
+    <section className="section has-bg" aria-label="How Provome works">
+      <div className="section-bg" aria-hidden="true">
+        <img
+          src="/provome-website/media/dna-glass-mono.webp"
+          alt=""
+          loading="lazy"
+          width={1180}
+          height={643}
+          style={{ objectPosition: '74% 50%' }}
+        />
+        <div className="veil veil-workflow" />
+      </div>
+      <span className="art-caption">Conceptual artwork — not experimental data.</span>
       <div className="wrap">
         <div className="section-head reveal">
           <span className="eyebrow">How it works</span>
@@ -258,7 +281,7 @@ function Pilot() {
       <div className="wrap">
         <div className="split">
           <div className="reveal">
-            <span className="eyebrow green">The frozen pilot</span>
+            <span className="eyebrow">The frozen pilot</span>
             <h2 className="h2" style={{ marginTop: 14 }}>
               240 variants. Locked before the run. One answer.
             </h2>
@@ -325,7 +348,7 @@ function Mission() {
               the claim instead of trusting the model.
             </p>
           </article>
-          <article className="card green">
+          <article className="card">
             <h3 className="h3">Honest about limits</h3>
             <p>
               The decline is a first-class result. It explains what was searched, what was found,

@@ -21,9 +21,27 @@ wherever it appears.
 | --- | --- | --- |
 | `approved-design-mockup-home-v2.jpg` (crop: `hero-dna-mockup-crop.png`) | `hero-dna-mockup.webp` | Home hero. The light crystal-violet DNA helix cropped directly out of the founder's approved mockup itself; edges alpha-feathered so the crop melts into the white page. Adopted in the December 2026 correction pass after the founder rejected the earlier duotone recolor of `dna-helix-glass-mono.jpg` (`hero-dna-violet.webp`, retired) as too saturated and too large. |
 | `approved-design-mockup-home-v2.jpg` (crop: `foundation-protein-mockup-crop.png`) | `foundation-protein-mockup.webp` | Home, "A new foundation for biological discovery" card — the mockup's own light blue-lavender protein render, cropped from its card. Replaced `foundation-protein.webp` (from `protein-surface-blue-white-wide.jpg`, retired) in the same correction pass. |
-| `molecule-glass-macro-blue.jpg` | `molecule-macro.webp` | Technology page artwork band. |
-| `protein-complexes-blue-white.jpg` | `protein-complexes.webp` | Platform page artwork band. |
-| `protein-surface-blue-core.jpg` | `protein-core.webp` | Research page artwork band. |
+| `molecule-glass-macro-blue.jpg` | `molecule-macro.webp` | Technology, "The evidence layer" section — full-bleed backdrop behind the content under a white veil (converted from a framed artwork band in the December 2026 integration pass). |
+| `protein-complexes-blue-white.jpg` | `protein-complexes.webp` | Platform, "One front door" section — full-bleed backdrop under a crystal veil (converted from a framed artwork band in the same pass). |
+| `protein-surface-blue-core.jpg` | `protein-core.webp` | Research, "Methodology" section — full-bleed backdrop under a white veil (converted from a framed artwork band in the same pass). |
+
+## Approved design artwork — batch 2 (user-supplied, December 2026)
+
+A second set of pictures supplied by the founder, integrated in the
+December 2026 pass as design material — full-bleed section backdrops
+and page-header backdrops with content above them, never as framed
+picture cards. Each carries the site's conceptual-artwork caption in
+the corner of its band. Originals in `assets-source/`, WebP derivatives
+in `public/media/`.
+
+| Original (`assets-source/`) | Shipped (`public/media/`) | How it is used |
+| --- | --- | --- |
+| `protein-surface-blue-core-glow.jpg` | `protein-core-glow.webp` | Home, benchmark band — backdrop behind the headline numbers under a strong white/silver veil, so the figures stay crisp while the glowing core warms the band. |
+| `dna-helix-glass-mono-clean.jpg` | `dna-glass-mono.webp` | Home, workflow section — the monochrome glass DNA as a faint texture behind the four steps, veiled to near-white on the text side. |
+| `molecule-spheres-glass.jpg` | `molecule-spheres.webp` | Technology page header — backdrop behind the page title under a crystal-white veil. |
+| `protein-complexes-diagonal-blue-white.jpg` | `protein-complexes-diagonal.webp` | Platform page header — backdrop behind the page title under a crystal-white veil. |
+| `protein-pair-blue-white.jpg` | `protein-pair.webp` | Research page header — backdrop behind the page title under a crystal-white veil. |
+| `molecule-macro-dark-blue.jpg` | `molecule-macro-dark.webp` | Developers, illustrative-example band — the dark glass macro under a deep charcoal veil, with the code example above it. |
 
 ## Cinematic hero film
 

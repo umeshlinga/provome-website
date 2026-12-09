@@ -24,7 +24,7 @@ export default function Developers() {
               <p>Research tools and pipelines can query the variant-evidence engine programmatically: submit a variant question, and receive a structured result — an answer with its evidence and citations, or a decline with its explanation.</p>
               <p>Because the result is structured, downstream tools can display the citations, log the decline reasoning, or route unanswered questions for human review instead of guessing.</p>
             </article>
-            <article className="card green">
+            <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></svg></div>
               <h3 className="h3">MCP connector</h3>
               <p>Through an MCP connector, AI assistants — Claude and ChatGPT-class tools — can ask Provome variant questions in the course of a conversation and bring back cited answers or explained declines.</p>
@@ -34,10 +34,22 @@ export default function Developers() {
         </div>
       </section>
 
-      <section className="section silver">
+      <section className="section dark-band has-bg">
+        <div className="section-bg" aria-hidden="true">
+          <img
+            src="/provome-website/media/molecule-macro-dark.webp"
+            alt=""
+            loading="lazy"
+            width={1206}
+            height={1172}
+            style={{ objectPosition: '50% 36%' }}
+          />
+          <div className="veil veil-dark" />
+        </div>
+        <span className="art-caption on-dark">Conceptual artwork — not experimental data.</span>
         <div className="wrap">
           <div className="section-head reveal">
-            <span className="eyebrow green">Illustrative example</span>
+            <span className="eyebrow">Illustrative example</span>
             <h2 className="h2">What a question and a result look like.</h2>
             <p className="lede">The example below is illustrative — it shows the shape of an MCP-style tool call and of the two possible results, an answer and a decline. It is not a specification, and no endpoint, key, or package is implied by it.</p>
           </div>
@@ -95,7 +107,7 @@ export default function Developers() {
       <section className="section crystal">
         <div className="wrap">
           <div className="section-head reveal">
-            <span className="eyebrow green">Source</span>
+            <span className="eyebrow">Source</span>
             <h2 className="h2">Read the project.</h2>
             <p className="lede">The Provome project is developed in the open on GitHub. The repository is the reference for what the engine does today; this page describes the integration direction at the level the project currently supports.</p>
           </div>

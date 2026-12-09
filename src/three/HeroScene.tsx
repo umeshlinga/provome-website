@@ -10,7 +10,7 @@ import { Molecules } from "./Molecules";
  *
  * Full-bleed transparent <Canvas> holding the glass DNA helix
  * (right of centre), a drifting particle field and small background
- * molecules, lit by white key light plus violet and green accents.
+ * molecules, lit by white key light plus violet and crystal-blue accents.
  *
  * Scroll journey: the parent passes `scrollRef`, whose `.current`
  * holds page-scroll progress through the hero (0..1). Inside useFrame
@@ -21,7 +21,7 @@ import { Molecules } from "./Molecules";
  */
 
 const ELECTRIC_VIOLET = "#7655F5";
-const BRAND_GREEN = "#35C26E";
+const CRYSTAL_LIGHT = "#9DB9F2";
 
 export interface HeroSceneProps {
   scrollRef: React.RefObject<number>;
@@ -137,7 +137,7 @@ function SceneContents({ scrollRef }: HeroSceneProps): React.JSX.Element {
         intensity={16}
         distance={16}
         decay={1.6}
-        color={BRAND_GREEN}
+        color={CRYSTAL_LIGHT}
       />
 
       <Particles />

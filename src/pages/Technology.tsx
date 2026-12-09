@@ -1,7 +1,19 @@
 export default function Technology() {
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero has-bg">
+        <div className="hero-bg" aria-hidden="true">
+          <img
+            src="/provome-website/media/molecule-spheres.webp"
+            alt=""
+            loading="lazy"
+            width={1206}
+            height={1165}
+            style={{ objectPosition: '50% 38%' }}
+          />
+          <div className="veil veil-hero" />
+        </div>
+        <span className="art-caption">Conceptual artwork — not experimental data.</span>
         <div className="wrap">
           <span className="eyebrow">Technology</span>
           <h1>Built to show its work.</h1>
@@ -13,16 +25,6 @@ export default function Technology() {
 
       <section className="section">
         <div className="wrap">
-          <figure className="art-band reveal">
-            <img
-              src="/provome-website/media/molecule-macro.webp"
-              alt="Conceptual artwork of a glass molecule rendered in crystal blue"
-              loading="lazy"
-              width={1206}
-              height={1172}
-            />
-            <figcaption>Conceptual artwork — not experimental data.</figcaption>
-          </figure>
           <div className="section-head reveal">
             <span className="eyebrow">Four pillars</span>
             <h2 className="h2">The parts that make an answer trustworthy.</h2>
@@ -35,13 +37,13 @@ export default function Technology() {
               <p>Provome retrieves over a large variant-evidence corpus, supplemented by live sources. Retrieval is specific to the variant and the question asked — not a general summary of a gene or a disease area.</p>
               <p>The corpus direction is deliberate: a broad evidence base, searched precisely, so that both supporting and insufficient evidence can be recognised for what they are.</p>
             </article>
-            <article className="card green">
+            <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 3v4M16 3v4M8 17v4M16 17v4M3 8h4M3 16h4M17 8h4M17 16h4" /><rect x="8" y="8" width="8" height="8" rx="1" /></svg></div>
               <h3 className="h3">2. Genomic evidence analysis</h3>
               <p>Retrieved evidence is analysed in genomic context: what is known about this variant, what kind of evidence it is, and whether it actually bears on the question being asked.</p>
               <p>Evidence that is merely adjacent — about a nearby variant, a related gene, or a similar condition — is not treated as evidence for this variant.</p>
             </article>
-            <article className="card green">
+            <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" /><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></svg></div>
               <h3 className="h3">3. Citation traceability</h3>
               <p>Every claim in an answer is tied to its source. A researcher can follow any statement back to the evidence it rests on and judge that evidence for themselves.</p>
@@ -57,11 +59,23 @@ export default function Technology() {
         </div>
       </section>
 
-      <section className="section silver">
+      <section className="section silver has-bg">
+        <div className="section-bg" aria-hidden="true">
+          <img
+            src="/provome-website/media/molecule-macro.webp"
+            alt=""
+            loading="lazy"
+            width={1206}
+            height={1172}
+            style={{ objectPosition: '50% 42%' }}
+          />
+          <div className="veil veil-section" />
+        </div>
+        <span className="art-caption">Conceptual artwork — not experimental data.</span>
         <div className="wrap">
           <div className="split reveal">
             <div>
-              <span className="eyebrow green">The evidence layer</span>
+              <span className="eyebrow">The evidence layer</span>
               <h2 className="h2">A corpus, plus live sources.</h2>
               <p className="lede">Variant knowledge changes. A static snapshot, however large, goes stale — so Provome combines retrieval over a large variant-evidence corpus with live sources at question time.</p>
               <p>Alongside retrieval, Provome maintains a curated knowledge layer: knowledge objects with provenance, written in an Open Knowledge Format-style structure of markdown and YAML. Each object records where its knowledge came from, so curated knowledge carries the same traceability standard as retrieved evidence.</p>

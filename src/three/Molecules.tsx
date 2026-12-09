@@ -12,8 +12,7 @@ import * as THREE from "three";
 const ELECTRIC_VIOLET = "#7655F5";
 const STRAND_BLUE = "#9DB9F2";
 const CRYSTAL_BLUE = "#DCE8FF";
-const BRAND_GREEN = "#35C26E";
-const BRAND_GREEN_DEEP = "#0E9F5A";
+const VIOLET_DEEP = "#5A3BD8";
 const CHARCOAL = "#111218";
 
 interface AtomSpec {
@@ -52,9 +51,9 @@ const MOLECULES: readonly MoleculeSpec[] = [
     atoms: [
       { position: [0, 0.55, 0], radius: 0.2, color: ELECTRIC_VIOLET },
       { position: [0.52, 0.17, 0.1], radius: 0.17, color: STRAND_BLUE },
-      { position: [0.32, -0.45, -0.08], radius: 0.17, color: BRAND_GREEN },
+      { position: [0.32, -0.45, -0.08], radius: 0.17, color: VIOLET_DEEP },
       { position: [-0.32, -0.45, 0.08], radius: 0.17, color: STRAND_BLUE },
-      { position: [-0.52, 0.17, -0.1], radius: 0.17, color: BRAND_GREEN_DEEP },
+      { position: [-0.52, 0.17, -0.1], radius: 0.17, color: STRAND_BLUE },
       { position: [0, 0, 0.35], radius: 0.13, color: CRYSTAL_BLUE },
     ],
     bonds: [
@@ -74,10 +73,10 @@ const MOLECULES: readonly MoleculeSpec[] = [
     rotationSpeed: -0.17,
     tilt: [0.2, 0.5, -0.3],
     atoms: [
-      { position: [-0.6, 0, 0], radius: 0.18, color: BRAND_GREEN },
+      { position: [-0.6, 0, 0], radius: 0.18, color: VIOLET_DEEP },
       { position: [-0.2, 0.28, 0.12], radius: 0.16, color: STRAND_BLUE },
       { position: [0.22, 0.05, -0.1], radius: 0.19, color: ELECTRIC_VIOLET },
-      { position: [0.62, 0.34, 0.14], radius: 0.15, color: BRAND_GREEN_DEEP },
+      { position: [0.62, 0.34, 0.14], radius: 0.15, color: STRAND_BLUE },
       { position: [0.3, -0.42, 0.2], radius: 0.14, color: CRYSTAL_BLUE },
     ],
     bonds: [
@@ -95,9 +94,9 @@ const MOLECULES: readonly MoleculeSpec[] = [
     tilt: [-0.3, 0.2, 0.4],
     atoms: [
       { position: [0, 0, 0], radius: 0.22, color: ELECTRIC_VIOLET },
-      { position: [0.5, 0.3, 0.1], radius: 0.15, color: BRAND_GREEN },
+      { position: [0.5, 0.3, 0.1], radius: 0.15, color: VIOLET_DEEP },
       { position: [-0.45, 0.35, -0.12], radius: 0.15, color: STRAND_BLUE },
-      { position: [0.1, -0.5, 0.22], radius: 0.15, color: BRAND_GREEN_DEEP },
+      { position: [0.1, -0.5, 0.22], radius: 0.15, color: STRAND_BLUE },
       { position: [-0.2, -0.15, -0.45], radius: 0.13, color: CHARCOAL },
     ],
     bonds: [

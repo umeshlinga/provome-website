@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Ambient } from './components/Ambient';
 import Home from './pages/Home';
 import Platform from './pages/Platform';
 import Technology from './pages/Technology';
@@ -222,22 +223,79 @@ export default function App() {
     return () => io.disconnect();
   }, [route]);
 
+  // Gentle scroll parallax for the integrated artwork backdrops: each
+  // backdrop image drifts a few pixels against the scroll, at a
+  // different depth from the content above it. Transform only,
+  // rAF-throttled, and fully off under reduced motion.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const imgs = Array.from(
+      document.querySelectorAll<HTMLElement>('.section-bg img, .hero-bg img'),
+    );
+    if (imgs.length === 0) return;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      for (const img of imgs) {
+        const host = img.parentElement;
+        if (!host) continue;
+        const r = host.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > vh + 80) continue;
+        const centre = r.top + r.height / 2;
+        const shift = Math.max(-30, Math.min(30, (centre - vh / 2) * -0.05));
+        img.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.14)`;
+      }
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [route]);
+
+  // Light that answers back: a soft pool of light follows the pointer
+  // across cards and buttons (CSS consumes --mx / --my on hover).
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      const el = e.target as HTMLElement;
+      const host = el.closest?.('.card, .btn') as HTMLElement | null;
+      if (!host) return;
+      const r = host.getBoundingClientRect();
+      host.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(0)}px`);
+      host.style.setProperty('--my', `${(e.clientY - r.top).toFixed(0)}px`);
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onMove);
+  }, []);
+
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
       <Nav route={route} />
-      <main id="main">
-        {route === '/' && <Home />}
-        {route === '/platform' && <Platform />}
-        {route === '/technology' && <Technology />}
-        {route === '/research' && <Research />}
-        {route === '/developers' && <Developers />}
-        {route === '/company' && <Company />}
-        {route === '/contact' && <Contact />}
-      </main>
-      <Footer />
+      <Ambient level={route === '/' ? 1 : 0.55} />
+      <div className="page-shell">
+        <main id="main">
+          {route === '/' && <Home />}
+          {route === '/platform' && <Platform />}
+          {route === '/technology' && <Technology />}
+          {route === '/research' && <Research />}
+          {route === '/developers' && <Developers />}
+          {route === '/company' && <Company />}
+          {route === '/contact' && <Contact />}
+        </main>
+        <Footer />
+      </div>
     </>
   );
 }

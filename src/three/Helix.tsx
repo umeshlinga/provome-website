@@ -19,8 +19,7 @@ const TURNS = 3.1;
 const CRYSTAL_BLUE = "#DCE8FF";
 const STRAND_BLUE = "#9DB9F2";
 const ELECTRIC_VIOLET = "#7655F5";
-const BRAND_GREEN = "#35C26E";
-const BRAND_GREEN_DEEP = "#0E9F5A";
+const VIOLET_DEEP = "#5A3BD8";
 
 interface BasePair {
   index: number;
@@ -60,13 +59,13 @@ function buildBasePairs(): BasePair[] {
     );
     const midpoint = a.clone().add(b).multiplyScalar(0.5);
 
-    // Every fourth rung is green; the rest alternate the two brand greens
-    // and a soft violet so the ladder reads as coloured base pairs.
+    // Rungs alternate crystal blue, deep violet and electric violet so
+    // the ladder reads as coloured base pairs.
     const rungColor =
       i % 4 === 0
-        ? BRAND_GREEN
+        ? STRAND_BLUE
         : i % 4 === 2
-          ? BRAND_GREEN_DEEP
+          ? VIOLET_DEEP
           : ELECTRIC_VIOLET;
 
     pairs.push({

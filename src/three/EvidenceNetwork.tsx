@@ -1,29 +1,32 @@
 import { useEffect, useMemo, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float } from "@react-three/drei";
 import * as THREE from "three";
 
 /**
- * EvidenceNetwork — an interactive-feeling evidence graph: ~26 nodes
+ * EvidenceNetwork — an evidence graph that answers back: ~26 nodes
  * joined by fine lines, arranged as a loose, mostly-flat network.
  *
  * Node colours carry the Provome evidence story:
- *   violet  (#7655F5) — evidence sources
- *   green   (#35C26E) — verified
- *   crystal (#DCE8FF) — candidates
+ *   violet        (#7655F5) — evidence sources
+ *   deep crystal  (#4E7CD6) — verified
+ *   pale crystal  (#B9D0FF) — candidates
  *
- * The graph rotates slowly, each node gently pulses on a sine, and the
- * whole cluster floats via drei <Float>. Exported as
- * `EvidenceNetworkScene`, which renders its own transparent <Canvas>
- * that fills its parent.
+ * The graph sways almost imperceptibly, each node gently pulses on a
+ * sine, and the whole cluster floats via drei <Float>. When the
+ * visitor's pointer moves over the scene, nearby nodes calmly brighten
+ * and lean a few millimetres toward it — damped, slow, never eager.
+ * Exported as `EvidenceNetworkScene`, which renders its own
+ * transparent <Canvas> that fills its parent.
  */
 
 const NODE_COUNT = 26;
 
 const ELECTRIC_VIOLET = "#7655F5";
-const BRAND_GREEN = "#35C26E";
-const BRAND_GREEN_DEEP = "#0E9F5A";
+const VERIFIED_BLUE = "#4E7CD6";
+const VERIFIED_BLUE_DEEP = "#3D63B8";
 const CRYSTAL_BLUE = "#B9D0FF";
+const CRYSTAL_LIGHT = "#9DB9F2";
 const LINE_COLOR = "#7655F5";
 
 type NodeKind = "source" | "verified" | "candidate";
@@ -62,7 +65,7 @@ function kindForIndex(index: number): NodeKind {
 function colorForKind(kind: NodeKind, index: number): string {
   switch (kind) {
     case "verified":
-      return index % 6 === 0 ? BRAND_GREEN_DEEP : BRAND_GREEN;
+      return index % 6 === 0 ? VERIFIED_BLUE_DEEP : VERIFIED_BLUE;
     case "source":
       return ELECTRIC_VIOLET;
     case "candidate":
@@ -133,6 +136,9 @@ function NetworkGraph(): React.JSX.Element {
   const groupRef = useRef<THREE.Group>(null!);
   const nodeRefs = useRef<Array<THREE.Mesh | null>>([]);
   const { nodes, lineGeometry } = useMemo<NetworkData>(buildNetwork, []);
+  const gl = useThree((s) => s.gl);
+  const pointerLive = useRef(0);
+  const pointerSeen = useRef(false);
 
   useEffect(() => {
     return () => {
@@ -140,7 +146,24 @@ function NetworkGraph(): React.JSX.Element {
     };
   }, [lineGeometry]);
 
-  useFrame((state) => {
+  // The scene only answers while the pointer is actually over it.
+  useEffect(() => {
+    const el = gl.domElement;
+    const on = () => {
+      pointerSeen.current = true;
+    };
+    const off = () => {
+      pointerSeen.current = false;
+    };
+    el.addEventListener("pointermove", on);
+    el.addEventListener("pointerleave", off);
+    return () => {
+      el.removeEventListener("pointermove", on);
+      el.removeEventListener("pointerleave", off);
+    };
+  }, [gl]);
+
+  useFrame((state, delta) => {
     const group = groupRef.current;
     if (group) {
       // Barely-there oscillation only (founder's motion rule: no zooming,
@@ -151,12 +174,57 @@ function NetworkGraph(): React.JSX.Element {
         Math.sin(state.clock.elapsedTime * 0.05) * 0.03;
     }
 
+    // Pointer presence eases in and out, so the response never snaps.
+    pointerLive.current = THREE.MathUtils.damp(
+      pointerLive.current,
+      pointerSeen.current ? 1 : 0,
+      3.5,
+      delta,
+    );
+    const presence = pointerLive.current;
+
+    // Pointer position in the graph's local space (z ≈ 0 plane). The
+    // group sits at [0, -0.55, 0] at scale 1.22; its sway is ±0.1 rad at
+    // most, small enough to ignore for a proximity falloff.
+    const cam = state.camera as THREE.PerspectiveCamera;
+    const viewH =
+      2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.position.z;
+    const viewW = viewH * (state.size.width / Math.max(1, state.size.height));
+    const localX = (state.pointer.x * viewW * 0.5) / 1.22;
+    const localY = (state.pointer.y * viewH * 0.5 + 0.55) / 1.22;
+    const REACH = 1.2;
+
     const elapsed = state.clock.elapsedTime;
     nodes.forEach((node, index) => {
       const mesh = nodeRefs.current[index];
       if (!mesh) return;
       const scale = 1 + Math.sin(elapsed * 0.7 + node.phase) * 0.05;
       mesh.scale.setScalar(scale);
+
+      const material = mesh.material as THREE.MeshPhysicalMaterial;
+      const baseGlow = node.kind === "candidate" ? 0.08 : 0.16;
+      let targetGlow = baseGlow;
+      let targetX = node.position[0];
+      let targetY = node.position[1];
+      if (presence > 0.01) {
+        const dx = localX - node.position[0];
+        const dy = localY - node.position[1];
+        const dist = Math.hypot(dx, dy);
+        const fall = Math.max(0, 1 - dist / REACH);
+        const pull = fall * fall * presence;
+        targetGlow = baseGlow + pull * 0.9;
+        // Lean toward the pointer by at most ~7% of the way there.
+        targetX = node.position[0] + dx * pull * 0.07;
+        targetY = node.position[1] + dy * pull * 0.07;
+      }
+      material.emissiveIntensity = THREE.MathUtils.damp(
+        material.emissiveIntensity,
+        targetGlow,
+        5,
+        delta,
+      );
+      mesh.position.x = THREE.MathUtils.damp(mesh.position.x, targetX, 5, delta);
+      mesh.position.y = THREE.MathUtils.damp(mesh.position.y, targetY, 5, delta);
     });
   });
 
@@ -226,7 +294,7 @@ export function EvidenceNetworkScene(): React.JSX.Element {
         intensity={12}
         distance={14}
         decay={1.6}
-        color={BRAND_GREEN}
+        color={CRYSTAL_LIGHT}
       />
       <NetworkGraph />
     </Canvas>

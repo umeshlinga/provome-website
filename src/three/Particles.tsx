@@ -5,8 +5,8 @@ import * as THREE from "three";
 /**
  * Particles — ~600 soft, round biological motes drifting in a large
  * spherical volume. The sprite is a radial-gradient canvas texture
- * generated locally (no external assets). Colours mix crystal blue,
- * electric violet and brand green via vertex colours.
+ * generated locally (no external assets). Colours mix crystal blue
+ * and electric violet via vertex colours.
  */
 
 const PARTICLE_COUNT = 600;
@@ -17,8 +17,8 @@ const VOLUME_RADIUS = 7.5;
 const PALETTE: readonly THREE.Color[] = [
   new THREE.Color("#A9C6FF"), // crystal blue
   new THREE.Color("#7655F5"), // electric violet
-  new THREE.Color("#35C26E"), // brand green
-  new THREE.Color("#0E9F5A"), // deep brand green
+  new THREE.Color("#9A7BFF"), // pale violet
+  new THREE.Color("#5A3BD8"), // deep violet
 ];
 
 /** Deterministic PRNG so the field is stable between renders/mounts. */

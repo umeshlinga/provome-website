@@ -1,7 +1,19 @@
 export default function Research() {
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero has-bg">
+        <div className="hero-bg" aria-hidden="true">
+          <img
+            src="/provome-website/media/protein-pair.webp"
+            alt=""
+            loading="lazy"
+            width={1194}
+            height={716}
+            style={{ objectPosition: '50% 44%' }}
+          />
+          <div className="veil veil-hero" />
+        </div>
+        <span className="art-caption">Conceptual artwork — not experimental data.</span>
         <div className="wrap">
           <span className="eyebrow">Research</span>
           <h1>Measured by what it refuses to answer.</h1>
@@ -14,16 +26,6 @@ export default function Research() {
 
       <section className="section">
         <div className="wrap">
-          <figure className="art-band reveal">
-            <img
-              src="/provome-website/media/protein-core.webp"
-              alt="Conceptual artwork of a protein surface with a glowing blue core"
-              loading="lazy"
-              width={1206}
-              height={1139}
-            />
-            <figcaption>Conceptual artwork — not experimental data.</figcaption>
-          </figure>
           <div className="section-head reveal">
             <span className="eyebrow">Benchmark</span>
             <h2 className="h2">27,742 variants, evaluated.</h2>
@@ -52,10 +54,22 @@ export default function Research() {
         </div>
       </section>
 
-      <section className="section silver">
+      <section className="section silver has-bg">
+        <div className="section-bg" aria-hidden="true">
+          <img
+            src="/provome-website/media/protein-core.webp"
+            alt=""
+            loading="lazy"
+            width={1206}
+            height={1139}
+            style={{ objectPosition: '50% 40%' }}
+          />
+          <div className="veil veil-section" />
+        </div>
+        <span className="art-caption">Conceptual artwork — not experimental data.</span>
         <div className="wrap">
           <div className="section-head reveal">
-            <span className="eyebrow green">Methodology</span>
+            <span className="eyebrow">Methodology</span>
             <h2 className="h2">Frozen first. Judged blind.</h2>
             <p className="lede">The methodology is designed so the results cannot be quietly improved after the fact.</p>
           </div>
@@ -70,12 +84,12 @@ export default function Research() {
               <h3 className="h3">Blind judging</h3>
               <p>Results are judged without knowledge of which outcome the system produced being allowed to soften the standard. An answer is correct or it is not; a decline is warranted or it is not.</p>
             </article>
-            <article className="card green">
+            <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg></div>
               <h3 className="h3">Decline precision as a headline metric</h3>
               <p>A system can look accurate by answering only easy questions — or look comprehensive by answering everything. Decline precision closes that loophole: it asks whether each refusal was itself correct.</p>
             </article>
-            <article className="card green">
+            <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3v18h18" /><path d="M7 15l4-5 3 3 5-7" /></svg></div>
               <h3 className="h3">Calibration, reported</h3>
               <p>Provome reports its expected calibration error (ECE 0.0248 on the benchmark) so that the confidence the system expresses can be compared with how often it is actually right.</p>
@@ -88,7 +102,7 @@ export default function Research() {
         <div className="wrap">
           <div className="grid cols-2 reveal">
             <article className="card">
-              <span className="eyebrow green">Gold set</span>
+              <span className="eyebrow">Gold set</span>
               <h3 className="h3">223 variants, no errors</h3>
               <p>On a gold set of 223 variants, Provome&apos;s answers were correct in all 81 cases it answered (81/81), and its declines were correct in all 142 cases it declined (142/142).</p>
             </article>

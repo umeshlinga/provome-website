@@ -1,7 +1,19 @@
 export default function Platform() {
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero has-bg">
+        <div className="hero-bg" aria-hidden="true">
+          <img
+            src="/provome-website/media/protein-complexes-diagonal.webp"
+            alt=""
+            loading="lazy"
+            width={1206}
+            height={670}
+            style={{ objectPosition: '50% 42%' }}
+          />
+          <div className="veil veil-hero" />
+        </div>
+        <span className="art-caption">Conceptual artwork — not experimental data.</span>
         <div className="wrap">
           <span className="eyebrow">Platform</span>
           <h1>Evidence before answers.</h1>
@@ -13,16 +25,6 @@ export default function Platform() {
 
       <section className="section">
         <div className="wrap">
-          <figure className="art-band reveal">
-            <img
-              src="/provome-website/media/protein-complexes.webp"
-              alt="Conceptual artwork of two protein complexes rendered in blue and white"
-              loading="lazy"
-              width={1206}
-              height={670}
-            />
-            <figcaption>Conceptual artwork — not experimental data.</figcaption>
-          </figure>
           <div className="section-head reveal">
             <span className="eyebrow">How it works</span>
             <h2 className="h2">Ask. Retrieve. Verify. Answer — or decline.</h2>
@@ -60,7 +62,7 @@ export default function Platform() {
         <div className="wrap">
           <div className="split reveal">
             <div>
-              <span className="eyebrow green">When Provome answers</span>
+              <span className="eyebrow">When Provome answers</span>
               <h2 className="h2">An answer you can check.</h2>
               <p className="lede">An answer is not a paragraph of confident prose. It is a structured result that a researcher can inspect, verify, and cite in their own work.</p>
               <p>That structure matters because variant interpretation is consequential work. A researcher needs to know not only what Provome concluded, but why — and whether the underlying evidence would hold up to their own review.</p>
@@ -97,7 +99,19 @@ export default function Platform() {
         </div>
       </section>
 
-      <section className="section crystal">
+      <section className="section crystal has-bg">
+        <div className="section-bg" aria-hidden="true">
+          <img
+            src="/provome-website/media/protein-complexes.webp"
+            alt=""
+            loading="lazy"
+            width={1206}
+            height={670}
+            style={{ objectPosition: '50% 46%' }}
+          />
+          <div className="veil veil-section-crystal" />
+        </div>
+        <span className="art-caption">Conceptual artwork — not experimental data.</span>
         <div className="wrap">
           <div className="section-head reveal">
             <span className="eyebrow">One front door</span>
@@ -110,7 +124,7 @@ export default function Platform() {
               <h3 className="h3">Ask in context</h3>
               <p>Variant questions can be asked from inside the AI assistant a researcher already uses, without switching tools or losing the thread of their work.</p>
             </article>
-            <article className="card green">
+            <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg></div>
               <h3 className="h3">Same standard, everywhere</h3>
               <p>Whether the question arrives directly or through an assistant, it passes through the same retrieval and verification steps — and the same willingness to decline.</p>
@@ -127,7 +141,7 @@ export default function Platform() {
       <section className="section">
         <div className="wrap">
           <div className="section-head reveal">
-            <span className="eyebrow green">Scope</span>
+            <span className="eyebrow">Scope</span>
             <h2 className="h2">Focused, on purpose.</h2>
             <p className="lede">Provome focuses on human rare-disease variants only. Other lines of work — animal, plant, and drug-discovery applications — are frozen, so that the evidence standard can be held in one domain before it is claimed anywhere else.</p>
           </div>
