@@ -1720,6 +1720,98 @@ h4 {
   opacity: 1;
 }
 
+/* ---------- living pictures ----------
+   True motion clips in the frames the stills already occupy (see
+   LiveVideo.tsx for the shared playback manager). The poster still and
+   the clip share one absolute frame; the clip crossfades in over the
+   still when it starts, so the picture breathes into motion instead of
+   popping. Neither layer takes the parallax transform the plain
+   backdrop images use — the clip carries its own motion. */
+
+.live-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.live-media .live-poster,
+.live-media .live-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: none;
+}
+
+.live-media .live-video {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.live-media.is-playing .live-video {
+  opacity: 1;
+}
+
+/* ---------- the signature close ----------
+   The last thing a visitor feels before the footer: the living DNA at
+   full width with the principle over it. The clip is bright, so the
+   words sit on a soft light veil that exists only in the text zone;
+   the band melts into the mission section above and the charcoal
+   footer below at its edges. */
+
+.signature-close {
+  position: relative;
+  height: clamp(430px, 74vh, 660px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signature-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #eef3ff 0%, transparent 16%, transparent 84%, #111218 100%),
+    radial-gradient(
+      ellipse 64% 56% at 50% 50%,
+      rgba(255, 255, 255, 0.86),
+      rgba(255, 255, 255, 0.42) 56%,
+      rgba(255, 255, 255, 0) 78%
+    );
+}
+
+.signature-copy {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.signature-line {
+  font-size: clamp(1.9rem, 4.6vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--charcoal);
+  margin: 0;
+}
+
+.signature-sub {
+  margin: 16px 0 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  color: rgba(17, 18, 24, 0.72);
+}
+
+/* Keyboard focus is always visible, on every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
 /* Reduced motion, restated last so it wins over every animation rule
    above: the site is fully static — no stagger, no breathing light,
    no parallax (JS also stands down), no sheen transitions. */
@@ -1747,5 +1839,12 @@ h4 {
   .visual-band img,
   .side-art img {
     transform: none;
+  }
+
+  /* Living pictures: the manager never loads or plays a clip under
+     reduced motion — the poster still is the whole experience — and
+     the crossfade is switched off so nothing can drift. */
+  .live-media .live-video {
+    transition: none;
   }
 }

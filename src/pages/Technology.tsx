@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { LiveVideo } from '../components/LiveVideo';
 
 export default function Technology() {
   return (
@@ -18,13 +19,13 @@ export default function Technology() {
           style={{ '--art-fade': '#fbfcfe' } as CSSProperties}
           aria-hidden="true"
         >
-          <img
-            src="/provome-website/media/molecule-spheres.webp"
-            alt=""
-            loading="lazy"
+          <LiveVideo
+            webm="/provome-website/media/spheres-live.webm"
+            mp4="/provome-website/media/spheres-live.mp4"
+            poster="/provome-website/media/molecule-spheres.webp"
             width={1206}
             height={1165}
-            style={{ objectPosition: '50% 38%' }}
+            position="50% 38%"
           />
         </div>
         <span className="art-caption">Conceptual artwork — not experimental data.</span>

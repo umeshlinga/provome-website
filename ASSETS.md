@@ -62,6 +62,39 @@ placement of each encode.
 | `protein-pair-blue-white.jpg` | `protein-pair.webp` | Home — a full-bleed cinematic band after the foundation section, at full strength; Research page header — split composition at full strength beside the title. |
 | `molecule-macro-dark-blue.jpg` | `molecule-macro-dark.webp` | Developers, illustrative-example band — the dark glass macro under a charcoal veil, with the code example above it; Home — a full-bleed cinematic band between the benchmark and workflow sections. |
 
+## Living pictures (motion clips)
+
+Each of the founder's six distinct pictures also exists as a true motion
+clip, generated from his own picture with generative media tooling at
+zero cost (image-to-video: the subject breathes — the helix turns, light
+travels across the glass — over a seamless ~10s loop). The clips are
+conceptual scientific artwork, like the stills they were made from.
+Web-optimized encodes ship in `public/media/` (VP9 WebM + H.264 MP4,
+audio stripped); the high-resolution source clips stay in
+`assets-source/` locally, out of the repository, to keep the repo light.
+
+| Source clip (`assets-source/`) | Shipped (`public/media/`) | Where it lives |
+| --- | --- | --- |
+| `media-generation-provome-dna-live-motion-0-…mp4` | `dna-live.webm` / `dna-live.mp4` | Home — beside the workflow steps (the still is its poster), and again at full width in the signature close before the footer. |
+| `media-generation-provome-protein-pair-live-0-…mp4` | `protein-pair-live.webm` / `.mp4` | Home — the cinematic band after the foundation section; Research — beside the page title. |
+| `media-generation-provome-protein-core-live-0-…mp4` | `protein-core-live.webm` / `.mp4` | Home — beside the benchmark record, and the cinematic band before the mission section. |
+| `media-generation-provome-molecule-macro-live-0-…mp4` | `molecule-macro-live.webm` / `.mp4` | Home — the cinematic band between the benchmark and workflow sections. |
+| `media-generation-provome-complexes-live-0-…mp4` | `complexes-live.webm` / `.mp4` | Home — the cinematic band after the workflow section; Platform — beside the page title. |
+| `media-generation-provome-spheres-live-0-…mp4` | `spheres-live.webm` / `.mp4` | Technology — beside the page title; Company — the cinematic band between the founder and how-we-work sections. |
+
+Playback is governed by one shared manager (see `src/components/LiveVideo.tsx`):
+sources load only when a clip nears the viewport, at most two clips play
+at once (the two nearest the viewport centre), everything pauses
+off-screen and when the tab hides, and under `prefers-reduced-motion`
+no clip ever loads or plays — the poster still is the whole experience.
+The veiled section backdrops (Research methodology, Platform front door,
+Technology evidence layer, Developers example band) keep their stills:
+motion under a 90%+ veil would be invisible and only cost bandwidth.
+
+`public/og-image.jpg` (1200×630) is the social share image, composed
+from the approved hero artwork and headline treatment with the
+founder's logo, wired into the Open Graph and Twitter meta tags.
+
 ## Cinematic hero film
 
 `public/media/hero-dna.webm` / `hero-dna.mp4` and the poster frame

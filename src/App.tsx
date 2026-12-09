@@ -187,10 +187,58 @@ function Footer() {
   );
 }
 
+/** Per-page titles and descriptions, kept in step with each page's own
+ *  opening words — no claim appears here that the page does not make. */
+const PAGE_META: Record<string, { title: string; description: string }> = {
+  '/': {
+    title: 'Provome — Evidence before answers',
+    description:
+      'Provome is an evidence-grounded scientific AI for human rare-disease variants. It answers only when the evidence holds — and declines, with a reason, when it does not. Evidence before answers.',
+  },
+  '/platform': {
+    title: 'Platform — Provome',
+    description:
+      'Provome is an evidence-grounded scientific AI for human rare-disease variants. It answers a variant question only when the evidence behind it holds — and declines, with an explanation, when it does not.',
+  },
+  '/technology': {
+    title: 'Technology — Provome',
+    description:
+      "Provome's technology is organised around a simple requirement: every claim in an answer must be tied to its source, and the system must know when the evidence is not enough.",
+  },
+  '/research': {
+    title: 'Research — Provome',
+    description:
+      'Provome is evaluated on two questions at once: when it answers, is it right — and when it declines, is it right to decline? Benchmarks, the gold set, the frozen pilot, and the methodology.',
+  },
+  '/developers': {
+    title: 'Developers — Provome',
+    description:
+      'Build with Provome: the evidence layer for AI assistants — cited, verifiable variant answers through the plugin, with API and MCP integration where the project supports it.',
+  },
+  '/company': {
+    title: 'Company — Provome',
+    description:
+      'Provome is an evidence-grounded scientific AI company founded by Umesh Linga, a bioinformatics scientist and AI/ML engineer based in Indianapolis, Indiana.',
+  },
+  '/contact': {
+    title: 'Contact — Provome',
+    description:
+      'Contact Provome through GitHub and LinkedIn. Research use only. No clinical or diagnostic claims.',
+  },
+};
+
 export default function App() {
   const [route, setRoute] = useState<string>(() =>
     typeof window === 'undefined' ? '/' : routeFromHash(),
   );
+
+  // Keep the tab title and meta description in step with the page.
+  useEffect(() => {
+    const meta = PAGE_META[route] ?? PAGE_META['/'];
+    document.title = meta.title;
+    const tag = document.querySelector('meta[name="description"]');
+    if (tag) tag.setAttribute('content', meta.description);
+  }, [route]);
 
   useEffect(() => {
     const onHash = () => {
@@ -231,7 +279,7 @@ export default function App() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const imgs = Array.from(
       document.querySelectorAll<HTMLElement>(
-        '.section-bg img, .hero-bg img, .visual-band img, .side-art img',
+        '.section-bg img, .hero-bg img, .visual-band img:not(.live-poster), .side-art img:not(.live-poster)',
       ),
     );
     if (imgs.length === 0) return;

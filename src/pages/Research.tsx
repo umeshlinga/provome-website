@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { LiveVideo } from '../components/LiveVideo';
 
 export default function Research() {
   return (
@@ -19,13 +20,13 @@ export default function Research() {
           style={{ '--art-fade': '#fbfcfe' } as CSSProperties}
           aria-hidden="true"
         >
-          <img
-            src="/provome-website/media/protein-pair.webp"
-            alt=""
-            loading="lazy"
+          <LiveVideo
+            webm="/provome-website/media/protein-pair-live.webm"
+            mp4="/provome-website/media/protein-pair-live.mp4"
+            poster="/provome-website/media/protein-pair.webp"
             width={1194}
             height={716}
-            style={{ objectPosition: '50% 44%' }}
+            position="50% 44%"
           />
         </div>
         <span className="art-caption">Conceptual artwork — not experimental data.</span>

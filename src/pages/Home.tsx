@@ -1,5 +1,8 @@
 import { Suspense, lazy, type CSSProperties } from 'react';
 import { VisualBand } from '../components/VisualBand';
+import { LiveVideo } from '../components/LiveVideo';
+
+const MEDIA = '/provome-website/media';
 
 const EvidenceNetworkScene = lazy(() =>
   import('../three/EvidenceNetwork').then((m) => ({ default: m.EvidenceNetworkScene })),
@@ -203,13 +206,13 @@ function Benchmark() {
         style={{ '--art-fade': '#f5f7fa' } as CSSProperties}
         aria-hidden="true"
       >
-        <img
-          src="/provome-website/media/protein-core-glow.webp"
-          alt=""
-          loading="lazy"
+        <LiveVideo
+          webm={`${MEDIA}/protein-core-live.webm`}
+          mp4={`${MEDIA}/protein-core-live.mp4`}
+          poster={`${MEDIA}/protein-core-glow.webp`}
           width={1206}
           height={1139}
-          style={{ objectPosition: '50% 46%' }}
+          position="50% 46%"
         />
       </div>
       <span className="art-caption">Conceptual artwork — not experimental data.</span>
@@ -273,13 +276,13 @@ function Workflow() {
         style={{ '--art-fade': '#ffffff' } as CSSProperties}
         aria-hidden="true"
       >
-        <img
-          src="/provome-website/media/dna-glass-mono.webp"
-          alt=""
-          loading="lazy"
+        <LiveVideo
+          webm={`${MEDIA}/dna-live.webm`}
+          mp4={`${MEDIA}/dna-live.mp4`}
+          poster={`${MEDIA}/dna-glass-mono.webp`}
           width={1180}
           height={643}
-          style={{ objectPosition: '64% 50%' }}
+          position="64% 50%"
         />
       </div>
       <span className="art-caption">Conceptual artwork — not experimental data.</span>
@@ -404,6 +407,10 @@ export default function Home() {
         top="#ffffff"
         bottom="#f5f7fa"
         position="50% 46%"
+        live={{
+          webm: `${MEDIA}/protein-pair-live.webm`,
+          mp4: `${MEDIA}/protein-pair-live.mp4`,
+        }}
       />
       <Benchmark />
       <VisualBand
@@ -414,6 +421,10 @@ export default function Home() {
         top="#f5f7fa"
         bottom="#ffffff"
         position="50% 42%"
+        live={{
+          webm: `${MEDIA}/molecule-macro-live.webm`,
+          mp4: `${MEDIA}/molecule-macro-live.mp4`,
+        }}
       />
       <Workflow />
       <VisualBand
@@ -424,6 +435,10 @@ export default function Home() {
         top="#ffffff"
         bottom="#f5f7fa"
         position="50% 50%"
+        live={{
+          webm: `${MEDIA}/complexes-live.webm`,
+          mp4: `${MEDIA}/complexes-live.mp4`,
+        }}
       />
       <Pilot />
       <VisualBand
@@ -434,8 +449,43 @@ export default function Home() {
         top="#f5f7fa"
         bottom="#eef3ff"
         position="50% 44%"
+        live={{
+          webm: `${MEDIA}/protein-core-live.webm`,
+          mp4: `${MEDIA}/protein-core-live.mp4`,
+        }}
       />
       <Mission />
+      <SignatureClose />
     </>
+  );
+}
+
+/**
+ * The signature close: the living DNA at full width, and over it the
+ * principle the whole page has been walking toward. The last thing a
+ * visitor feels before the footer. The clip is the same one that turns
+ * beside the workflow steps — the page opens its story with evidence
+ * and closes it with the helix still turning.
+ */
+function SignatureClose() {
+  return (
+    <section className="signature-close" aria-label="Cite. Verify. Answer. Or decline.">
+      <LiveVideo
+        webm={`${MEDIA}/dna-live.webm`}
+        mp4={`${MEDIA}/dna-live.mp4`}
+        poster={`${MEDIA}/dna-glass-mono.webp`}
+        width={1180}
+        height={643}
+        position="50% 50%"
+      />
+      <div className="signature-veil" aria-hidden="true" />
+      <div className="signature-copy">
+        <p className="signature-line">
+          Cite. Verify. Answer. <span className="violet-text">Or decline.</span>
+        </p>
+        <p className="signature-sub">Evidence before answers.</p>
+      </div>
+      <span className="art-caption">Conceptual artwork — not experimental data.</span>
+    </section>
   );
 }

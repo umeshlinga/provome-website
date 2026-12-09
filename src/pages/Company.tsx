@@ -89,6 +89,10 @@ export default function Company() {
         top="#ffffff"
         bottom="#eef3ff"
         position="50% 40%"
+        live={{
+          webm: '/provome-website/media/spheres-live.webm',
+          mp4: '/provome-website/media/spheres-live.mp4',
+        }}
       />
 
       <section className="section crystal">
