@@ -1,7 +1,9 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { supportsWebGL, prefersReducedMotion } from '../three/webgl';
 
-const HeroScene = lazy(() => import('../three/HeroScene'));
+const HeroScene = lazy(() =>
+  import('../three/HeroScene').then((m) => ({ default: m.HeroScene })),
+);
 const EvidenceNetworkScene = lazy(() =>
   import('../three/EvidenceNetwork').then((m) => ({ default: m.EvidenceNetworkScene })),
 );

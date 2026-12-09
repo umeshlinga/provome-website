@@ -269,6 +269,14 @@ h4 {
   margin-left: 10px;
 }
 
+.nav-links a.btn-primary {
+  color: #fff;
+}
+
+.nav-links a.btn-primary:hover {
+  background: #000;
+}
+
 .nav-toggle {
   display: none;
   margin-left: auto;
@@ -424,6 +432,17 @@ h4 {
     rgba(255, 255, 255, 0.55) 42%,
     rgba(255, 255, 255, 0.05) 75%
   );
+}
+
+@media (max-width: 900px) {
+  .hero-media::after {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(255, 255, 255, 0.62) 55%,
+      rgba(255, 255, 255, 0.25) 100%
+    );
+  }
 }
 
 .hero-scene {
