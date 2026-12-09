@@ -31,8 +31,8 @@
   --radius: 20px;
   --radius-lg: 28px;
   --maxw: 1200px;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter,
-    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -211,7 +211,7 @@ h4 {
 }
 
 .nav-inner {
-  max-width: var(--maxw);
+  max-width: 1280px;
   margin: 0 auto;
   padding: 14px 24px;
   display: flex;
@@ -254,13 +254,18 @@ h4 {
   margin-left: auto;
 }
 
+.nav-inner .btn.nav-try {
+  padding: 13px 34px;
+  font-size: 0.98rem;
+}
+
 .brand {
   display: flex;
   align-items: center;
   gap: 11px;
   color: var(--charcoal);
   font-weight: 800;
-  font-size: 1.22rem;
+  font-size: 1.64rem;
   letter-spacing: -0.02em;
 }
 
@@ -269,8 +274,8 @@ h4 {
 }
 
 .brand img {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
 }
 
@@ -441,31 +446,28 @@ h4 {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding: 134px 0 50px;
+  padding: 131px 0 28px;
   background:
-    radial-gradient(1100px 550px at 88% -10%, var(--crystal) 0%, transparent 55%),
-    radial-gradient(900px 520px at -12% 108%, var(--violet-soft) 0%, transparent 52%),
-    linear-gradient(180deg, #fbfcff 0%, var(--white) 72%);
+    radial-gradient(1050px 540px at 90% -10%, var(--crystal-soft) 0%, transparent 55%),
+    radial-gradient(780px 430px at 104% 106%, var(--crystal-soft) 0%, transparent 58%),
+    linear-gradient(180deg, #fdfdff 0%, var(--white) 70%);
 }
 
+/* Hero artwork is cropped directly from the approved design mockup; its
+   edges are alpha-feathered in the asset itself so it melts into the page. */
 .hero-art {
   position: absolute;
-  top: 0;
-  right: -3%;
-  width: min(64%, 940px);
-  height: 100%;
+  top: 2px;
+  right: 0;
+  width: min(57%, 890px);
   z-index: 0;
   pointer-events: none;
 }
 
 .hero-art img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 60% 32%;
+  height: auto;
   display: block;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 26%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 26%);
 }
 
 .hero-inner {
@@ -478,16 +480,26 @@ h4 {
 }
 
 .hero-copy {
-  max-width: 640px;
+  max-width: 600px;
+}
+
+.hero-copy .eyebrow {
+  font-size: 0.84rem;
+  letter-spacing: 0.18em;
 }
 
 .hero-copy .display {
-  margin: 20px 0 20px;
-  font-size: clamp(2.5rem, 4.8vw, 4.05rem);
+  margin: 18px 0 10px;
+  font-size: clamp(2.2rem, 4.35vw, 3.92rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.028em;
 }
 
 .hero-copy .lede {
-  max-width: 520px;
+  max-width: 480px;
+  font-size: clamp(1.02rem, 1.3vw, 1.14rem);
+  margin-top: 12px;
 }
 
 .eyebrow.plain {
@@ -499,7 +511,10 @@ h4 {
 }
 
 .violet-text {
-  color: var(--violet);
+  background: linear-gradient(93deg, var(--violet-deep) 0%, var(--violet) 48%, #9a7bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .btn-arrow {
@@ -512,37 +527,37 @@ h4 {
   position: relative;
   z-index: 3;
   width: 100%;
-  margin-top: 48px;
+  margin-top: 46px;
 }
 
 .chips-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-around;
   gap: 10px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-radius: 999px;
-  padding: 17px 38px;
-  box-shadow: var(--shadow-md);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
-  font-weight: 600;
-  font-size: 0.99rem;
-  color: var(--charcoal);
+  gap: 10px;
+  font-weight: 500;
+  font-size: 0.94rem;
+  color: #3a3c48;
   white-space: nowrap;
 }
 
 .chip svg {
-  width: 21px;
-  height: 21px;
-  color: var(--charcoal);
+  width: 23px;
+  height: 23px;
+  color: #84878f;
 }
 
 @media (max-width: 900px) {
@@ -564,12 +579,14 @@ h4 {
     border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: var(--shadow-md);
+    background: var(--white);
   }
 
   .hero-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     object-position: 55% 40%;
-    -webkit-mask-image: none;
-    mask-image: none;
   }
 
   .hero-chips {
@@ -590,11 +607,18 @@ h4 {
   display: flex;
   gap: 14px;
   flex-wrap: wrap;
-  margin-top: 34px;
+  margin-top: 22px;
 }
 
-.hero-principle {
-  margin-top: 44px;
+.hero-actions .btn {
+  padding: 11px 26px;
+  font-size: 0.97rem;
+}
+
+/* The core-principle pill lives below the fold (workflow section),
+   never in the hero — per the approved mockup. */
+.principle-pill {
+  margin: 26px 0 38px;
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0;
@@ -609,15 +633,15 @@ h4 {
   color: var(--charcoal);
 }
 
-.hero-principle span {
+.principle-pill span {
   padding: 4px 12px;
 }
 
-.hero-principle span + span {
+.principle-pill span + span {
   border-left: 1px solid var(--line);
 }
 
-.hero-principle .decline {
+.principle-pill .decline {
   color: var(--violet-deep);
 }
 
@@ -632,26 +656,53 @@ h4 {
 /* ---------- foundation ---------- */
 
 .section.foundation {
-  padding-top: clamp(30px, 4.5vw, 58px);
+  padding-top: clamp(28px, 3vw, 42px);
 }
 
 .split.foundation-split {
   grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(24px, 3vw, 44px);
+  align-items: start;
+}
+
+/* Foundation type is sized to the mockup's exact two-line breaks. */
+.foundation .h2 {
+  font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+  line-height: 0.98;
+}
+
+.foundation-lede {
+  font-size: 1.16rem;
+}
+
+.lede-break {
+  display: inline;
+}
+
+@media (max-width: 900px) {
+  .lede-break {
+    display: none;
+  }
 }
 
 @media (max-width: 900px) {
   .split.foundation-split {
     grid-template-columns: 1fr;
   }
+
+  .foundation-card {
+    margin-top: 0;
+  }
 }
 
+/* In the mockup the card's top edge starts above the headline's first line. */
 .foundation-card {
-  margin: 0;
+  margin: -26px 0 0;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--line);
   box-shadow: var(--shadow-md);
-  aspect-ratio: 16 / 10.2;
+  aspect-ratio: 2.6;
   background: var(--silver);
 }
 
@@ -1136,6 +1187,14 @@ h4 {
   object-fit: contain;
 }
 
+.footer-note {
+  margin: 46px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.55);
+  max-width: 660px;
+}
+
 .footer .tagline {
   color: var(--green-bright);
   font-weight: 700;
@@ -1144,7 +1203,7 @@ h4 {
 
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  margin-top: 48px;
+  margin-top: 22px;
   padding-top: 24px;
   display: flex;
   flex-wrap: wrap;
@@ -1167,7 +1226,7 @@ h4 {
 
 .reveal {
   opacity: 0;
-  transform: translateY(34px);
+  transform: translateY(14px);
 }
 
 .reveal.in {
@@ -1191,4 +1250,43 @@ h4 {
   .btn:hover {
     transform: none;
   }
+
+  .hero-art img,
+  .foundation-card img,
+  .art-band img {
+    animation: none;
+  }
+}
+
+/* ---------- gentle picture motion ----------
+   The founder's "motion pictures": a very slow, subtle drift on the hero
+   artwork and a minimal-amplitude Ken Burns on the picture cards — smooth,
+   premium, barely noticeable. No zooms, no camera journeys, no busy
+   movement. Fully static under prefers-reduced-motion (see above). */
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-7px, 6px, 0);
+  }
+}
+
+@keyframes kenburns-soft {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+
+.hero-art img {
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.foundation-card img,
+.art-band img {
+  animation: kenburns-soft 26s ease-in-out infinite alternate;
 }

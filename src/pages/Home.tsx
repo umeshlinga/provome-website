@@ -73,8 +73,9 @@ function Hero() {
             Turn biological data into verifiable <span className="violet-text">knowledge.</span>
           </h1>
           <p className="lede">
-            Provome is an AI platform for genomics and molecular research, built on real
-            scientific evidence.
+            {'Provome is an AI platform for genomics and '}
+            <br className="lede-break" />
+            molecular research, built on real scientific evidence.
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#/research">
@@ -85,25 +86,15 @@ function Hero() {
               Explore Technology
             </a>
           </div>
-          <div className="hero-principle" aria-label="Core principle">
-            <span>Cite.</span>
-            <span>Verify.</span>
-            <span>Answer.</span>
-            <span className="decline">Or decline.</span>
-          </div>
-          <p className="art-note">
-            The molecular visuals on this page are conceptual scientific artwork created for
-            Provome. They are not experimental data or validated molecular simulations.
-          </p>
         </div>
       </div>
       <div className="hero-art" aria-hidden="true">
         <img
-          src="/provome-website/media/hero-dna-violet.webp"
+          src="/provome-website/media/hero-dna-mockup.webp"
           alt=""
           loading="eager"
-          width={1180}
-          height={643}
+          width={594}
+          height={390}
         />
       </div>
       <div className="wrap hero-chips">
@@ -114,7 +105,7 @@ function Hero() {
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="1.8"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
@@ -137,18 +128,19 @@ function Foundation() {
         <div className="split foundation-split">
           <div className="reveal">
             <h2 className="h2">A new foundation for biological discovery.</h2>
-            <p className="lede" style={{ marginTop: 18 }}>
-              From raw data to reliable insights, Provome combines AI with trusted scientific
-              evidence to accelerate research.
+            <p className="lede foundation-lede" style={{ marginTop: 6 }}>
+              {'From raw data to reliable insights, Provome combines '}
+              <br className="lede-break" />
+              AI with trusted scientific evidence to accelerate research.
             </p>
           </div>
           <figure className="foundation-card reveal">
             <img
-              src="/provome-website/media/foundation-protein.webp"
-              alt="Conceptual artwork of a protein surface rendered in crystal blue and white"
+              src="/provome-website/media/foundation-protein-mockup.webp"
+              alt="Conceptual artwork of protein surfaces rendered in light blue and lavender"
               loading="lazy"
-              width={1194}
-              height={716}
+              width={515}
+              height={130}
             />
           </figure>
         </div>
@@ -214,6 +206,12 @@ function Workflow() {
         <div className="section-head reveal">
           <span className="eyebrow">How it works</span>
           <h2 className="h2">A question goes in. Evidence decides what comes out.</h2>
+        </div>
+        <div className="principle-pill reveal" aria-label="Core principle">
+          <span>Cite.</span>
+          <span>Verify.</span>
+          <span>Answer.</span>
+          <span className="decline">Or decline.</span>
         </div>
         <div className="steps reveal">
           <div className="step">

@@ -143,24 +143,25 @@ function NetworkGraph(): React.JSX.Element {
   useFrame((state) => {
     const group = groupRef.current;
     if (group) {
-      // Gentle oscillation only: a flat disc spun continuously passes
+      // Barely-there oscillation only (founder's motion rule: no zooming,
+      // no busy movement). A flat disc spun continuously would also pass
       // through edge-on moments where the network collapses to a sliver.
-      group.rotation.y = Math.sin(state.clock.elapsedTime * 0.16) * 0.38;
+      group.rotation.y = Math.sin(state.clock.elapsedTime * 0.07) * 0.1;
       group.rotation.x =
-        Math.sin(state.clock.elapsedTime * 0.12) * 0.07;
+        Math.sin(state.clock.elapsedTime * 0.05) * 0.03;
     }
 
     const elapsed = state.clock.elapsedTime;
     nodes.forEach((node, index) => {
       const mesh = nodeRefs.current[index];
       if (!mesh) return;
-      const scale = 1 + Math.sin(elapsed * 1.8 + node.phase) * 0.16;
+      const scale = 1 + Math.sin(elapsed * 0.7 + node.phase) * 0.05;
       mesh.scale.setScalar(scale);
     });
   });
 
   return (
-    <Float speed={1.1} rotationIntensity={0.18} floatIntensity={0.55}>
+    <Float speed={0.45} rotationIntensity={0.05} floatIntensity={0.18}>
       <group ref={groupRef} position={[0, -0.55, 0]} scale={1.22}>
         <lineSegments geometry={lineGeometry}>
           <lineBasicMaterial
@@ -199,8 +200,13 @@ function NetworkGraph(): React.JSX.Element {
 }
 
 export function EvidenceNetworkScene(): React.JSX.Element {
+  // Reduced motion: render a single static frame, no animation loop.
+  const reduceMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   return (
     <Canvas
+      frameloop={reduceMotion ? 'never' : 'always'}
       dpr={[1, 1.75]}
       camera={{ position: [0, 0, 5.9], fov: 45, near: 0.1, far: 100 }}
       gl={{ alpha: true, antialias: true }}

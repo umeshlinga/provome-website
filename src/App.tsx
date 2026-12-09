@@ -173,6 +173,10 @@ function Footer() {
             </ul>
           </nav>
         </div>
+        <p className="footer-note">
+          The molecular visuals on this site are conceptual scientific artwork created for
+          Provome. They are not experimental data or validated molecular simulations.
+        </p>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Provome. All rights reserved.</span>
           <span>Cite. Verify. Answer. Or decline.</span>
