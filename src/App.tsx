@@ -1,0 +1,198 @@
+import { useEffect, useState } from 'react';
+import Home from './pages/Home';
+import Platform from './pages/Platform';
+import Technology from './pages/Technology';
+import Research from './pages/Research';
+import Developers from './pages/Developers';
+import Company from './pages/Company';
+import Contact from './pages/Contact';
+
+export const ROUTES = [
+  { path: '/', label: 'Home' },
+  { path: '/platform', label: 'Platform' },
+  { path: '/technology', label: 'Technology' },
+  { path: '/research', label: 'Research' },
+  { path: '/developers', label: 'Developers' },
+  { path: '/company', label: 'Company' },
+  { path: '/contact', label: 'Contact' },
+] as const;
+
+function routeFromHash(): string {
+  const h = window.location.hash.replace(/^#/, '');
+  const path = h.split('?')[0] || '/';
+  return ROUTES.some((r) => r.path === path) ? path : '/';
+}
+
+function Nav({ route }: { route: string }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => setOpen(false), [route]);
+
+  return (
+    <header className={`nav${scrolled ? ' scrolled' : ''}`}>
+      <nav className="nav-inner" aria-label="Primary">
+        <a className="brand" href="#/" aria-label="Provome home">
+          <img src="/provome-website/brand/provome-logo-flat.png" alt="" width={34} height={34} />
+          Provome
+        </a>
+        <button
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-label="Toggle navigation menu"
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+        <div className={`nav-links${open ? ' open' : ''}`}>
+          {ROUTES.slice(1).map((r) => (
+            <a
+              key={r.path}
+              href={`#${r.path}`}
+              aria-current={route === r.path ? 'page' : undefined}
+            >
+              {r.label}
+            </a>
+          ))}
+          <a className="btn btn-primary small nav-cta" href="#/research">
+            See the evidence
+          </a>
+        </div>
+      </nav>
+    </header>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="wrap">
+        <div className="footer-grid">
+          <div>
+            <div className="footer-brand">
+              <img src="/provome-website/brand/provome-logo-flat.png" alt="" width={32} height={32} />
+              Provome
+            </div>
+            <p className="tagline">Evidence before answers.</p>
+            <p style={{ lineHeight: 1.65, maxWidth: 340 }}>
+              An evidence-grounded scientific AI for human rare-disease variants. It answers only
+              when the evidence holds — and declines, with a reason, when it does not.
+            </p>
+            <p>
+              <span className="use-line">Research use only. No clinical or diagnostic claims.</span>
+            </p>
+          </div>
+          <nav aria-label="Product">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="#/platform">Platform</a></li>
+              <li><a href="#/technology">Technology</a></li>
+              <li><a href="#/developers">Developers</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Science">
+            <h4>Science</h4>
+            <ul>
+              <li><a href="#/research">Research &amp; benchmarks</a></li>
+              <li>
+                <a href="https://github.com/umeshlinga/provome" target="_blank" rel="noreferrer">
+                  Scientific repository
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/umeshlinga" target="_blank" rel="noreferrer">
+                  GitHub
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <nav aria-label="Company">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#/company">About</a></li>
+              <li><a href="#/contact">Contact</a></li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/umesh-linga-aa8321293"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  LinkedIn
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Provome. All rights reserved.</span>
+          <span>Cite. Verify. Answer. Or decline.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function App() {
+  const [route, setRoute] = useState<string>(() =>
+    typeof window === 'undefined' ? '/' : routeFromHash(),
+  );
+
+  useEffect(() => {
+    const onHash = () => {
+      setRoute(routeFromHash());
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  // Scroll-reveal wiring for elements with .reveal
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll('.reveal'));
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [route]);
+
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Nav route={route} />
+      <main id="main">
+        {route === '/' && <Home />}
+        {route === '/platform' && <Platform />}
+        {route === '/technology' && <Technology />}
+        {route === '/research' && <Research />}
+        {route === '/developers' && <Developers />}
+        {route === '/company' && <Company />}
+        {route === '/contact' && <Contact />}
+      </main>
+      <Footer />
+    </>
+  );
+}
