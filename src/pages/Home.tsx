@@ -1,4 +1,5 @@
 import CinematicJourney from './CinematicJourney';
+import './ApprovedHero.css';
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { supportsWebGL, prefersReducedMotion } from '../three/webgl';
 
@@ -64,7 +65,7 @@ function Hero() {
   }, [video]);
 
   return (
-    <section className="hero" ref={heroRef} aria-label="Provome introduction">
+    <section className="hero approved-hero" ref={heroRef} aria-label="Provome introduction">
       <div className="hero-media" aria-hidden="true">
         {video ? (
           <video
@@ -97,9 +98,9 @@ function Hero() {
       )}
       <div className="hero-inner">
         <div className="hero-copy">
-          <span className="eyebrow">Evidence-grounded scientific AI</span>
+          <span className="eyebrow">SCIENTIFIC AI FOR LIFE SCIENCES</span>
           <h1 className="display">
-            Turn biological data into <span className="grad-text">verifiable knowledge.</span>
+            Turn biological data<br /> into verifiable<br /> <span className="grad-text">knowledge.</span>
           </h1>
           <p className="lede">
             Provome answers questions about human rare-disease variants only when the evidence
@@ -338,11 +339,12 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <CinematicJourney />
+      <section className="approved-intro"><div><h2>A new foundation for biological discovery.</h2><p>From scientific questions to traceable evidence, Provome is built to support verifiable research.</p><a href="#/technology">Explore technology ↗</a></div><img src="https://provome.higgsfield.app/assets/molecular.webp" alt="Conceptual glass molecular artwork" /></section>
       <Benchmark />
       <Workflow />
       <Pilot />
       <Mission />
+      <CinematicJourney />
     </>
   );
 }
