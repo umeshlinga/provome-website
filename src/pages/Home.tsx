@@ -102,17 +102,13 @@ function Hero() {
           <h1 className="display">
             Turn biological data<br /> into verifiable<br /> <span className="grad-text">knowledge.</span>
           </h1>
-          <p className="lede">
-            Provome answers questions about human rare-disease variants only when the evidence
-            behind the answer holds up. When it does not, Provome declines — and explains exactly
-            what was searched, what was found, and what proof was missing.
-          </p>
+          <p className="lede">Provome is an evidence-grounded AI for genomics research, focused on human rare-disease variants.</p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#/platform">
-              Explore the platform
+              Explore Provome ↗
             </a>
-            <a className="btn btn-ghost" href="#/research">
-              Read the research
+            <a className="btn btn-ghost" href="#/technology">
+              Explore Technology
             </a>
           </div>
           <div className="hero-principle" aria-label="Core principle">
@@ -339,6 +335,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <div className="approved-strip"><span>♧　Genomics</span><span>⌬　Molecular research</span><span>▱　Scientific evidence</span><span>✧　Evidence-based AI</span></div>
       <section className="approved-intro"><div><h2>A new foundation for biological discovery.</h2><p>From scientific questions to traceable evidence, Provome is built to support verifiable research.</p><a href="#/technology">Explore technology ↗</a></div><img src="https://provome.higgsfield.app/assets/molecular.webp" alt="Conceptual glass molecular artwork" /></section>
       <Benchmark />
       <Workflow />
