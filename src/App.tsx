@@ -23,6 +23,31 @@ function routeFromHash(): string {
   return ROUTES.some((r) => r.path === path) ? path : '/';
 }
 
+const CENTER_LINKS = [
+  { path: '/technology', label: 'Technology' },
+  { path: '/research', label: 'Research' },
+  { path: '/platform', label: 'Platform' },
+  { path: '/company', label: 'Company' },
+] as const;
+
+function ArrowUpRight() {
+  return (
+    <svg
+      className="btn-arrow"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7 17 17 7" />
+      <path d="M8.5 7H17v8.5" />
+    </svg>
+  );
+}
+
 function Nav({ route }: { route: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -43,6 +68,17 @@ function Nav({ route }: { route: string }) {
           <img src="/provome-website/brand/provome-logo-flat.png" alt="" width={34} height={34} />
           Provome
         </a>
+        <div className="nav-center">
+          {CENTER_LINKS.map((r) => (
+            <a
+              key={r.path}
+              href={`#${r.path}`}
+              aria-current={route === r.path ? 'page' : undefined}
+            >
+              {r.label}
+            </a>
+          ))}
+        </div>
         <button
           className="nav-toggle"
           aria-expanded={open}
@@ -53,6 +89,10 @@ function Nav({ route }: { route: string }) {
           <span />
           <span />
         </button>
+        <a className="btn btn-primary small nav-try" href="#/research">
+          Try Provome
+          <ArrowUpRight />
+        </a>
         <div className={`nav-links${open ? ' open' : ''}`}>
           {ROUTES.slice(1).map((r) => (
             <a
@@ -64,7 +104,8 @@ function Nav({ route }: { route: string }) {
             </a>
           ))}
           <a className="btn btn-primary small nav-cta" href="#/research">
-            See the evidence
+            Try Provome
+            <ArrowUpRight />
           </a>
         </div>
       </nav>

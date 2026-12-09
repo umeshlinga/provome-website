@@ -13,6 +13,16 @@ export default function Platform() {
 
       <section className="section">
         <div className="wrap">
+          <figure className="art-band reveal">
+            <img
+              src="/provome-website/media/protein-complexes.webp"
+              alt="Conceptual artwork of two protein complexes rendered in blue and white"
+              loading="lazy"
+              width={1206}
+              height={670}
+            />
+            <figcaption>Conceptual artwork — not experimental data.</figcaption>
+          </figure>
           <div className="section-head reveal">
             <span className="eyebrow">How it works</span>
             <h2 className="h2">Ask. Retrieve. Verify. Answer — or decline.</h2>

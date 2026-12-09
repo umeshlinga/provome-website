@@ -1,116 +1,88 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { supportsWebGL, prefersReducedMotion } from '../three/webgl';
+import { Suspense, lazy } from 'react';
 
-const HeroScene = lazy(() =>
-  import('../three/HeroScene').then((m) => ({ default: m.HeroScene })),
-);
 const EvidenceNetworkScene = lazy(() =>
   import('../three/EvidenceNetwork').then((m) => ({ default: m.EvidenceNetworkScene })),
 );
 
-function useHeroMode() {
-  const [mode, setMode] = useState<{ video: boolean; webgl: boolean }>({
-    video: false,
-    webgl: false,
-  });
-  useEffect(() => {
-    const reduced = prefersReducedMotion();
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    const saveData = Boolean(conn?.saveData);
-    setMode({
-      video: !reduced && !saveData,
-      webgl: !reduced && supportsWebGL(),
-    });
-  }, []);
-  return mode;
+function ArrowUpRight() {
+  return (
+    <svg
+      className="btn-arrow"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7 17 17 7" />
+      <path d="M8.5 7H17v8.5" />
+    </svg>
+  );
 }
 
+const CHIPS = [
+  {
+    label: 'Genomics',
+    icon: (
+      <>
+        <path d="M8 3v18M16 3v18" />
+        <path d="M8 7.5h8M8 12h8M8 16.5h8" />
+      </>
+    ),
+  },
+  {
+    label: 'Proteomics',
+    icon: (
+      <>
+        <circle cx="7" cy="7" r="2.5" />
+        <circle cx="17" cy="9" r="2.1" />
+        <circle cx="10.5" cy="17" r="2.3" />
+        <path d="M9.2 8.3 14.9 8.9M8.1 9.3l1.2 5.2M15.3 10.8l-3.2 4" />
+      </>
+    ),
+  },
+  {
+    label: 'Multi-omics',
+    icon: (
+      <>
+        <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+        <path d="m3 13.5 9 5 9-5" />
+      </>
+    ),
+  },
+  {
+    label: 'Evidence-based AI',
+    icon: (
+      <>
+        <path d="M11 4c.6 3.9 1.7 5 5.6 5.6-3.9.6-5 1.7-5.6 5.6-.6-3.9-1.7-5-5.6-5.6C9.3 9 10.4 7.9 11 4Z" />
+        <path d="M18.5 14.5c.3 1.9.8 2.4 2.7 2.7-1.9.3-2.4.8-2.7 2.7-.3-1.9-.8-2.4-2.7-2.7 1.9-.3 2.4-.8 2.7-2.7Z" />
+      </>
+    ),
+  },
+];
+
 function Hero() {
-  const { video, webgl } = useHeroMode();
-  const scrollRef = useRef(0);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const heroRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const h = heroRef.current?.offsetHeight ?? window.innerHeight;
-      scrollRef.current = Math.min(1, Math.max(0, window.scrollY / (h * 1.15)));
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // Pause the cinematic layer when the hero is off-screen.
-  useEffect(() => {
-    const v = videoRef.current;
-    const hero = heroRef.current;
-    if (!v || !hero || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            v.play().catch(() => undefined);
-          } else {
-            v.pause();
-          }
-        });
-      },
-      { threshold: 0.05 },
-    );
-    io.observe(hero);
-    return () => io.disconnect();
-  }, [video]);
-
   return (
-    <section className="hero" ref={heroRef} aria-label="Provome introduction">
-      <div className="hero-media" aria-hidden="true">
-        {video ? (
-          <video
-            ref={videoRef}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/provome-website/media/hero-dna-poster.webp"
-          >
-            <source src="/provome-website/media/hero-dna.webm" type="video/webm" />
-            <source src="/provome-website/media/hero-dna.mp4" type="video/mp4" />
-          </video>
-        ) : (
-          <img
-            className="poster"
-            src="/provome-website/media/hero-dna-poster.webp"
-            alt=""
-            loading="eager"
-          />
-        )}
-      </div>
-      {webgl && (
-        <div className="hero-scene" aria-hidden="true">
-          <Suspense fallback={null}>
-            <HeroScene scrollRef={scrollRef} />
-          </Suspense>
-        </div>
-      )}
+    <section className="hero" aria-label="Provome introduction">
       <div className="hero-inner">
         <div className="hero-copy">
-          <span className="eyebrow">Evidence-grounded scientific AI</span>
+          <span className="eyebrow plain">Scientific AI for Life Sciences</span>
           <h1 className="display">
-            Turn biological data into <span className="grad-text">verifiable knowledge.</span>
+            Turn biological data into verifiable <span className="violet-text">knowledge.</span>
           </h1>
           <p className="lede">
-            Provome answers questions about human rare-disease variants only when the evidence
-            behind the answer holds up. When it does not, Provome declines — and explains exactly
-            what was searched, what was found, and what proof was missing.
+            Provome is an AI platform for genomics and molecular research, built on real
+            scientific evidence.
           </p>
           <div className="hero-actions">
-            <a className="btn btn-primary" href="#/platform">
-              Explore the platform
+            <a className="btn btn-primary" href="#/research">
+              Try Provome
+              <ArrowUpRight />
             </a>
-            <a className="btn btn-ghost" href="#/research">
-              Read the research
+            <a className="btn btn-ghost" href="#/technology">
+              Explore Technology
             </a>
           </div>
           <div className="hero-principle" aria-label="Core principle">
@@ -120,13 +92,66 @@ function Hero() {
             <span className="decline">Or decline.</span>
           </div>
           <p className="art-note">
-            The film and molecular visuals on this page are conceptual scientific artwork created
-            for Provome. They are not experimental data or validated molecular simulations.
+            The molecular visuals on this page are conceptual scientific artwork created for
+            Provome. They are not experimental data or validated molecular simulations.
           </p>
         </div>
       </div>
-      <div className="scroll-cue" aria-hidden="true">
-        Scroll
+      <div className="hero-art" aria-hidden="true">
+        <img
+          src="/provome-website/media/hero-dna-violet.webp"
+          alt=""
+          loading="eager"
+          width={1180}
+          height={643}
+        />
+      </div>
+      <div className="wrap hero-chips">
+        <div className="chips-bar">
+          {CHIPS.map((c) => (
+            <span className="chip" key={c.label}>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                {c.icon}
+              </svg>
+              {c.label}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Foundation() {
+  return (
+    <section className="section foundation" aria-label="A new foundation for biological discovery">
+      <div className="wrap">
+        <div className="split foundation-split">
+          <div className="reveal">
+            <h2 className="h2">A new foundation for biological discovery.</h2>
+            <p className="lede" style={{ marginTop: 18 }}>
+              From raw data to reliable insights, Provome combines AI with trusted scientific
+              evidence to accelerate research.
+            </p>
+          </div>
+          <figure className="foundation-card reveal">
+            <img
+              src="/provome-website/media/foundation-protein.webp"
+              alt="Conceptual artwork of a protein surface rendered in crystal blue and white"
+              loading="lazy"
+              width={1194}
+              height={716}
+            />
+          </figure>
+        </div>
       </div>
     </section>
   );
@@ -134,7 +159,7 @@ function Hero() {
 
 function Benchmark() {
   return (
-    <section className="section" aria-label="Benchmark record">
+    <section className="section silver" aria-label="Benchmark record">
       <div className="wrap">
         <div className="section-head reveal">
           <span className="eyebrow green">The benchmark record</span>
@@ -184,7 +209,7 @@ function Benchmark() {
 
 function Workflow() {
   return (
-    <section className="section silver" aria-label="How Provome works">
+    <section className="section" aria-label="How Provome works">
       <div className="wrap">
         <div className="section-head reveal">
           <span className="eyebrow">How it works</span>
@@ -231,7 +256,7 @@ function Workflow() {
 
 function Pilot() {
   return (
-    <section className="section" aria-label="The frozen pilot">
+    <section className="section silver" aria-label="The frozen pilot">
       <div className="wrap">
         <div className="split">
           <div className="reveal">
@@ -337,6 +362,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Foundation />
       <Benchmark />
       <Workflow />
       <Pilot />

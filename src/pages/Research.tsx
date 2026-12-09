@@ -14,6 +14,16 @@ export default function Research() {
 
       <section className="section">
         <div className="wrap">
+          <figure className="art-band reveal">
+            <img
+              src="/provome-website/media/protein-core.webp"
+              alt="Conceptual artwork of a protein surface with a glowing blue core"
+              loading="lazy"
+              width={1206}
+              height={1139}
+            />
+            <figcaption>Conceptual artwork — not experimental data.</figcaption>
+          </figure>
           <div className="section-head reveal">
             <span className="eyebrow">Benchmark</span>
             <h2 className="h2">27,742 variants, evaluated.</h2>

@@ -13,6 +13,16 @@ export default function Technology() {
 
       <section className="section">
         <div className="wrap">
+          <figure className="art-band reveal">
+            <img
+              src="/provome-website/media/molecule-macro.webp"
+              alt="Conceptual artwork of a glass molecule rendered in crystal blue"
+              loading="lazy"
+              width={1206}
+              height={1172}
+            />
+            <figcaption>Conceptual artwork — not experimental data.</figcaption>
+          </figure>
           <div className="section-head reveal">
             <span className="eyebrow">Four pillars</span>
             <h2 className="h2">The parts that make an answer trustworthy.</h2>
