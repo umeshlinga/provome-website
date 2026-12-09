@@ -1848,3 +1848,235 @@ h4 {
     transition: none;
   }
 }
+
+/* ---------- careers ---------- */
+
+button.btn {
+  font-family: inherit;
+}
+
+.role-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: clamp(36px, 5vw, 52px);
+}
+
+.filter-pill {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 550;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease),
+    border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.filter-pill:hover {
+  border-color: rgba(118, 85, 245, 0.45);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-pill.active {
+  background: var(--charcoal);
+  border-color: var(--charcoal);
+  color: #fff;
+}
+
+.team-block {
+  margin-bottom: clamp(40px, 5vw, 60px);
+}
+
+.team-block:last-child {
+  margin-bottom: 0;
+}
+
+.team-head {
+  max-width: 720px;
+  margin-bottom: 20px;
+}
+
+.team-head p {
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 8px 0 0;
+}
+
+.role-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.role-row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+
+.role-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(118, 85, 245, 0.09),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+  pointer-events: none;
+}
+
+.role-row:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(118, 85, 245, 0.35);
+}
+
+.role-row:hover::before {
+  opacity: 1;
+}
+
+.role-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.role-title {
+  font-size: 1.13rem;
+  font-weight: 650;
+  color: var(--charcoal);
+  letter-spacing: -0.01em;
+}
+
+.role-summary {
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 0.97rem;
+}
+
+.role-meta {
+  flex: 0 0 auto;
+  display: grid;
+  gap: 3px;
+  text-align: right;
+  color: var(--faint);
+  font-size: 0.88rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.role-arrow {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  color: var(--violet);
+  transition: transform 0.3s var(--ease);
+}
+
+.role-row:hover .role-arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 720px) {
+  .role-row {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .role-meta {
+    text-align: left;
+    grid-auto-flow: column;
+    gap: 12px;
+  }
+
+  .role-arrow {
+    margin-left: auto;
+  }
+}
+
+.dim-note {
+  color: var(--faint);
+  font-size: 0.95rem;
+  margin-top: 22px;
+}
+
+/* ---------- career role detail ---------- */
+
+.crumb {
+  color: var(--faint);
+  font-size: 0.95rem;
+  font-weight: 550;
+  margin: 0;
+}
+
+.crumb a {
+  color: var(--violet-deep);
+}
+
+.role-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.fact-chip {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.role-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .role-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.role-h2 {
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  margin-top: 10px;
+}
+
+.checklist.roomy {
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.checklist.roomy li {
+  line-height: 1.7;
+}

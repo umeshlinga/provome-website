@@ -6,7 +6,10 @@ import Technology from './pages/Technology';
 import Research from './pages/Research';
 import Developers from './pages/Developers';
 import Company from './pages/Company';
+import Careers from './pages/Careers';
+import CareerRole from './pages/CareerRole';
 import Contact from './pages/Contact';
+import { roleBySlug } from './data/roles';
 
 export const ROUTES = [
   { path: '/', label: 'Home' },
@@ -15,13 +18,28 @@ export const ROUTES = [
   { path: '/research', label: 'Research' },
   { path: '/developers', label: 'Developers' },
   { path: '/company', label: 'Company' },
+  { path: '/careers', label: 'Careers' },
   { path: '/contact', label: 'Contact' },
 ] as const;
+
+/** A role detail path: /careers/<slug> for a slug that exists. */
+function roleSlugFromPath(path: string): string | null {
+  const m = path.match(/^\/careers\/([a-z0-9-]+)$/);
+  if (!m) return null;
+  return roleBySlug(m[1]) ? m[1] : null;
+}
 
 function routeFromHash(): string {
   const h = window.location.hash.replace(/^#/, '');
   const path = h.split('?')[0] || '/';
-  return ROUTES.some((r) => r.path === path) ? path : '/';
+  if (ROUTES.some((r) => r.path === path)) return path;
+  if (roleSlugFromPath(path)) return path;
+  return '/';
+}
+
+/** The top-level section a path belongs to (role pages live under Careers). */
+function baseRoute(path: string): string {
+  return path.startsWith('/careers/') ? '/careers' : path;
 }
 
 const CENTER_LINKS = [
@@ -29,6 +47,7 @@ const CENTER_LINKS = [
   { path: '/research', label: 'Research' },
   { path: '/platform', label: 'Platform' },
   { path: '/company', label: 'Company' },
+  { path: '/careers', label: 'Careers' },
 ] as const;
 
 function ArrowUpRight() {
@@ -161,6 +180,7 @@ function Footer() {
             <h4>Company</h4>
             <ul>
               <li><a href="#/company">About</a></li>
+              <li><a href="#/careers">Careers</a></li>
               <li><a href="#/contact">Contact</a></li>
               <li>
                 <a
@@ -220,6 +240,11 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
     description:
       'Provome is an evidence-grounded scientific AI company founded by Umesh Linga, a bioinformatics scientist and AI/ML engineer based in Indianapolis, Indiana.',
   },
+  '/careers': {
+    title: 'Careers — Provome',
+    description:
+      'Provome is an early-stage company building the evidence layer for biology. Open roles across Science, AI & Machine Learning, Engineering, and Design — full-time, Indianapolis, IN · Remote (US).',
+  },
   '/contact': {
     title: 'Contact — Provome',
     description:
@@ -234,9 +259,16 @@ export default function App() {
 
   // Keep the tab title and meta description in step with the page.
   useEffect(() => {
-    const meta = PAGE_META[route] ?? PAGE_META['/'];
-    document.title = meta.title;
+    const slug = roleSlugFromPath(route);
+    const role = slug ? roleBySlug(slug) : undefined;
     const tag = document.querySelector('meta[name="description"]');
+    if (role) {
+      document.title = `${role.title} — Careers at Provome`;
+      if (tag) tag.setAttribute('content', role.summary);
+      return;
+    }
+    const meta = PAGE_META[baseRoute(route)] ?? PAGE_META['/'];
+    document.title = meta.title;
     if (tag) tag.setAttribute('content', meta.description);
   }, [route]);
 
@@ -332,7 +364,7 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Nav route={route} />
+      <Nav route={baseRoute(route)} />
       <Ambient level={route === '/' ? 1 : 0.55} />
       <div className="page-shell">
         <main id="main">
@@ -342,6 +374,10 @@ export default function App() {
           {route === '/research' && <Research />}
           {route === '/developers' && <Developers />}
           {route === '/company' && <Company />}
+          {route === '/careers' && <Careers />}
+          {roleSlugFromPath(route) && (
+            <CareerRole role={roleBySlug(roleSlugFromPath(route)!)!} />
+          )}
           {route === '/contact' && <Contact />}
         </main>
         <Footer />

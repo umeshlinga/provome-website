@@ -59,6 +59,38 @@ export default function Company() {
 
       <section className="section">
         <div className="wrap">
+          <div className="section-head reveal">
+            <span className="eyebrow">What we are building</span>
+            <h2 className="h2">One arc: from scattered evidence to a checkable answer.</h2>
+            <p className="lede">Provome is being built in a deliberate order. Each layer exists because the layer above it cannot be trusted without it.</p>
+          </div>
+          <div className="grid cols-2 reveal">
+            <article className="card">
+              <span className="eyebrow">01 — The corpus</span>
+              <h3 className="h3">An evidence base with provenance</h3>
+              <p>A large variant-evidence corpus and a curated layer of knowledge objects — every item carrying where it came from, under what licence, and how far it can be trusted. Evidence without provenance is just text.</p>
+            </article>
+            <article className="card">
+              <span className="eyebrow">02 — The engine</span>
+              <h3 className="h3">Retrieval, verification, and the decline gate</h3>
+              <p>The engine retrieves evidence specific to a variant, analyses it in genomic context, traces every claim to its source, and holds a gate: when the evidence is not enough, the answer is a decline with the missing proof named.</p>
+            </article>
+            <article className="card">
+              <span className="eyebrow">03 — The front door</span>
+              <h3 className="h3">One plugin for AI assistants</h3>
+              <p>All of it reaches scientists through a single plugin front door for AI assistants — one place where a variant question gets a cited answer or an explained decline, instead of a confident paragraph.</p>
+            </article>
+            <article className="card">
+              <span className="eyebrow">04 — The proof</span>
+              <h3 className="h3">A public benchmark and a live pilot</h3>
+              <p>A frozen, public benchmark the company is measured against, and a pilot in which real scientists run real variant questions through the engine in live sessions. Expansion waits for that evidence — not the other way round.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
           <div className="split reveal">
             <div>
               <span className="eyebrow">Founder</span>
@@ -81,12 +113,47 @@ export default function Company() {
         </div>
       </section>
 
+      <section className="section silver">
+        <div className="wrap">
+          <div className="section-head reveal">
+            <span className="eyebrow">Principles</span>
+            <h2 className="h2">The rules the company runs under.</h2>
+            <p className="lede">The same doctrine that governs the product governs the company. They are listed here so anyone — a researcher, a partner, a future colleague — can hold us to them.</p>
+          </div>
+          <div className="grid cols-2 reveal">
+            <article className="card">
+              <span className="eyebrow">01</span>
+              <h3 className="h3">Evidence before answers</h3>
+              <p>Nothing goes out — no answer, no claim, no number about ourselves — until the evidence under it can be shown.</p>
+            </article>
+            <article className="card">
+              <span className="eyebrow">02</span>
+              <h3 className="h3">Cite. Verify. Answer. Or decline.</h3>
+              <p>An answer is the third step, not the first, and the fourth step is always available. A decline, explained, is a result — not a failure.</p>
+            </article>
+            <article className="card">
+              <span className="eyebrow">03</span>
+              <h3 className="h3">Freeze the test before you run it</h3>
+              <p>Evaluation sets are fixed before the run and judged blind. The benchmark is a public, falsifiable commitment — it can prove us wrong, and that is its job.</p>
+            </article>
+            <article className="card">
+              <span className="eyebrow">04</span>
+              <h3 className="h3">Show your work</h3>
+              <p>Claims carry their sources, numbers carry their method, and a decline carries a map of what was searched, what was found, and what proof was missing.</p>
+            </article>
+          </div>
+          <div className="reveal" style={{ marginTop: 36 }}>
+            <a className="btn btn-primary" href="#/careers">Work under these rules</a>
+          </div>
+        </div>
+      </section>
+
       <VisualBand
         src="/provome-website/media/molecule-spheres.webp"
         width={1206}
         height={1165}
         label="Conceptual artwork: glass molecule spheres in blue and silver"
-        top="#ffffff"
+        top="#f5f7fa"
         bottom="#eef3ff"
         position="50% 40%"
         live={{
