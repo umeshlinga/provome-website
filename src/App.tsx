@@ -122,7 +122,7 @@ function Nav({ route }: { route: string }) {
           <span />
         </button>
         <a className="btn btn-primary small nav-try" href="#/platform">
-          Try Provome
+          Explore Provome
           <ArrowUpRight />
         </a>
         <div className={`nav-links${open ? ' open' : ''}`}>
@@ -136,7 +136,7 @@ function Nav({ route }: { route: string }) {
             </a>
           ))}
           <a className="btn btn-primary small nav-cta" href="#/platform">
-            Try Provome
+            Explore Provome
             <ArrowUpRight />
           </a>
         </div>
@@ -246,7 +246,7 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   '/developers': {
     title: 'Developers — Provome',
     description:
-      'Build with Provome: the evidence layer for AI assistants — cited, verifiable variant answers through the plugin, with API and MCP integration where the project supports it.',
+      'Build with Provome: the evidence layer for AI assistants — planned API and MCP integrations for cited, verifiable variant research.',
   },
   '/company': {
     title: 'Company — Provome',
@@ -266,7 +266,7 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   '/privacy': {
     title: 'Privacy — Provome',
     description:
-      'Provome\u2019s privacy notice: this site collects nothing about its visitors and sets no tracking cookies; job applications are processed by FormSubmit and emailed to the founder, for hiring evaluation only.',
+      'Provome\u2019s privacy notice: hosting logs and job application processing are described, including FormSubmit and how applicants can request deletion.',
   },
 };
 
