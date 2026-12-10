@@ -17,7 +17,7 @@ export default function Privacy() {
         <div className="wrap">
           <div className="section-head reveal">
             <span className="eyebrow">What happens to information</span>
-            <h2 className="h2">Almost nothing is collected. What is, is listed here.</h2>
+            <h2 className="h2">What information is processed.</h2>
           </div>
           <ul className="checklist reveal">
             <li>
@@ -32,8 +32,7 @@ export default function Privacy() {
               fields and files an applicant submits solely to deliver them to the
               founder&rsquo;s inbox. Applications are kept in the founder&rsquo;s mailbox
               for the hiring process and used only to evaluate the applicant for the role
-              they applied for. Nothing is posted publicly, sold, or shared. An applicant
-              can ask for their application to be deleted via the Contact page.
+              they applied for. Applications are not posted publicly or sold. Applicants can request deletion privately through the founder’s LinkedIn messages; do not post personal information in GitHub issues.
             </li>
             <li>
               <strong>Patient information:</strong> do not send identifiable patient
