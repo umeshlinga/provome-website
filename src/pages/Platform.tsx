@@ -45,7 +45,7 @@ export default function Platform() {
             <div className="step">
               <div className="step-num">Step 01</div>
               <h3 className="h3">Ask</h3>
-              <p>A researcher asks a specific question about a human rare-disease variant — through Provome directly, or through an AI assistant connected to Provome.</p>
+              <p>A researcher asks a specific question about a human rare-disease variant. Direct hosted access and AI assistant integrations are in development.</p>
             </div>
             <div className="step">
               <div className="step-num">Step 02</div>
@@ -133,17 +133,17 @@ export default function Platform() {
             <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z" /></svg></div>
               <h3 className="h3">Ask in context</h3>
-              <p>Variant questions can be asked from inside the AI assistant a researcher already uses, without switching tools or losing the thread of their work.</p>
+              <p>The planned plugin is intended to let researchers ask variant questions inside the AI assistant they already use.</p>
             </article>
             <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg></div>
               <h3 className="h3">Same standard, everywhere</h3>
-              <p>Whether the question arrives directly or through an assistant, it passes through the same retrieval and verification steps — and the same willingness to decline.</p>
+              <p>Both planned interfaces will use the same retrieval and verification steps, including the decline gate.</p>
             </article>
             <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg></div>
               <h3 className="h3">Citations travel with the answer</h3>
-              <p>An answer delivered through an assistant carries its evidence and citations with it. The reasoning can be checked wherever the answer is read.</p>
+              <p>The planned integration will carry evidence and citations with each answer so researchers can check the reasoning.</p>
             </article>
           </div>
         </div>
