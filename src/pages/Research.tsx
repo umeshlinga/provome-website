@@ -130,7 +130,7 @@ export default function Research() {
               <h3 className="h3">240 real variants, locked before the run</h3>
               <p>In a frozen pilot, 240 real rare-disease variants were locked before the run began. Provome answered 1 — a variant in ACTB, correctly — and gave 0 wrong answers. The other 239 split into 118 never found and 121 found but declined.</p>
               <p>Not all 239 declines were evidence judgments: 118 variants were never found because of a lookup defect, disclosed in full below.</p>
-              <p>A pilot that answers once in 240 questions is not a failure of ambition. It is the standard working as designed on real, unselected questions: answer only where the evidence holds.</p>
+              <p>The pilot answered 1 of 240 questions (0.42%). The lookup defect limited coverage, and the remaining declines must be interpreted separately.</p>
             </article>
           </div>
         </div>
@@ -156,13 +156,13 @@ export default function Research() {
             </article>
             <article className="card">
               <span className="eyebrow">Evidence decline</span>
-              <h3 className="h3">The rest were genuine declines</h3>
-              <p>The remaining declines were the standard working as designed: the engine found the variant, weighed what exists, and the evidence did not support an answer. Retrieval failures and evidence declines are different failures, and they are reported separately here.</p>
+              <h3 className="h3">121 variants found but declined</h3>
+              <p>For 121 variants, the engine found the record but the evidence did not connect or pass the verification gate. Retrieval failures and evidence declines are different failures, and they are reported separately here.</p>
             </article>
           </div>
           <figure className="reveal" style={{ marginTop: 36 }}>
             <img
-              src="/provome-website/media/provome-pilot-240.png"
+              src="/provome-website/media/provome-pilot-240-corrected.svg"
               alt="Chart of the 240-variant pilot: 1 answered correctly, 118 never found because of a lookup defect, 121 found but declined, 0 wrong"
               loading="lazy"
               style={{ width: '100%', maxWidth: 760, height: 'auto', display: 'block' }}
