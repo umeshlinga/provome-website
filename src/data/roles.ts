@@ -24,11 +24,26 @@ export type Role = {
   workOn: string[];
   bring: string[];
   responsibilities: string[];
+  qualifications: string[];
+  preferred: string[];
 };
 
 export const LOCATION = 'Indianapolis, IN · Remote (US)';
 export const APPLY_EMAIL = 'umesh.linga25@gmail.com';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/umesh-linga-aa8321293';
+
+export const ABOUT_PROVOME =
+  'Provome is the evidence layer for biology. Its engine answers genetic-variant questions with citations, or declines with reasons, and its public benchmark reports accuracy, calibration, and decline precision together. The company is built on one rule: evidence before answers.';
+
+export const WHY_PROVOME: string[] = [
+  'Provome is an early-stage company. There is no large team, no layers, and no hiding: the work you do is the product, and you will work directly with the founder.',
+  'Real responsibility from the first week: the standard you set is the standard the company is measured by.',
+  'Remote within the US, organised around Indianapolis, with work judged on evidence, not on hours.',
+  'We do not list salary or benefits here, because the company has not set them publicly and inventing them would break our own rule. Compensation is discussed directly and honestly with the founder during the process.',
+];
+
+export const EQUAL_OPPORTUNITY =
+  'Provome is an equal opportunity employer. We consider every qualified applicant without regard to race, colour, religion, sex, national origin, age, disability, or any other protected characteristic, and we judge applications on the evidence of the work.';
 
 export const TEAMS: Team[] = [
   {
@@ -84,6 +99,18 @@ export const ROLES: Role[] = [
       'Review new evidence sources for scientific validity before they enter the corpus.',
       'Represent the science in pilot conversations with research labs.',
     ],
+    qualifications: [
+      'An M.S. or Ph.D. in bioinformatics, computational biology, genomics, or a related field, or equivalent experience.',
+      'Several years working with human variant data in research or clinical settings.',
+      'Working knowledge of ACMG/AMP variant interpretation frameworks and of ClinVar.',
+      'Proficiency in Python and the standard genomics toolkit, including the VCF ecosystem.',
+      'A track record of variant judgements you can defend from primary evidence.',
+    ],
+    preferred: [
+      'Experience with rare-disease diagnostics or undiagnosed-disease programmes.',
+      'Experience designing or running benchmark evaluations.',
+      'Familiarity with the licensing terms of curated resources such as OMIM, HGMD, and COSMIC.',
+    ],
   },
   {
     slug: 'computational-biologist-variant-evidence',
@@ -109,6 +136,17 @@ export const ROLES: Role[] = [
       'Run calibration analyses on system confidence, and report where confidence and accuracy diverge.',
       'Produce the decline map: recurring patterns in the questions evidence cannot answer, with causes classified.',
       'Write reproducible analyses, versioned code on frozen inputs, that others can re-run to the same result.',
+    ],
+    qualifications: [
+      'An M.S. or Ph.D. in computational biology, bioinformatics, statistics, or a related field, or equivalent experience.',
+      'Experience building variant analysis pipelines end to end.',
+      'Strong applied statistics: calibration, error rates, and confidence in practice, not just in coursework.',
+      'Proficiency in Python and reproducible analysis practice: versioned code, frozen inputs, documented runs.',
+    ],
+    preferred: [
+      'Experience constructing gold-standard or reference evaluation sets.',
+      'Familiarity with ClinVar, gnomAD, and predictor score resources.',
+      'Public or published reproducible analyses that others have re-run.',
     ],
   },
   {
@@ -136,6 +174,17 @@ export const ROLES: Role[] = [
       'Track new literature and promote verified evidence into the curated layer on a regular cycle.',
       'Flag claims whose sources do not support them, and hold them out of the layer until they are resolved.',
     ],
+    qualifications: [
+      'A degree in genetics, molecular biology, bioinformatics, or a related field, or equivalent curation experience.',
+      'Experience curating variant or gene–disease evidence in a database, laboratory, or clinical setting.',
+      'Knowledge of ClinVar standards and ACMG/AMP interpretation frameworks.',
+      'Meticulous record-keeping: provenance and versioning discipline in everything you touch.',
+    ],
+    preferred: [
+      'Experience with ClinGen-style gene–disease validity curation.',
+      'Familiarity with structured knowledge formats and metadata standards.',
+      'Literature triage experience at volume.',
+    ],
   },
   {
     slug: 'ai-ml-engineer-llm-agents-rag',
@@ -161,6 +210,17 @@ export const ROLES: Role[] = [
       'Implement answer-or-decline behaviour in the agent layer, with a stated reason attached to every decline.',
       'Evaluate agent changes against frozen sets before release, and report regressions when they appear.',
       'Build ecosystem integrations one at a time, to protocol spec, without absorbing other makers\' work.',
+    ],
+    qualifications: [
+      'Experience shipping LLM applications in production: retrieval-augmented generation, agents, and tool use.',
+      'Strong Python and API engineering.',
+      'Experience evaluating LLM systems against fixed test sets, and reporting the bad numbers too.',
+      'A working understanding of retrieval ranking and relevance failure modes.',
+    ],
+    preferred: [
+      'MCP (Model Context Protocol) implementation experience.',
+      'Experience with scientific or biomedical language data.',
+      'Open-source agent or RAG work that can be reviewed.',
     ],
   },
   {
@@ -188,6 +248,17 @@ export const ROLES: Role[] = [
       'Run the pilot measurement programme and maintain its hesitation and failure logs.',
       'Publish evaluation methodology so outside researchers can reproduce the numbers.',
     ],
+    qualifications: [
+      'Experience designing evaluations for ML or LLM systems.',
+      'Strong statistics and experimental design.',
+      'The engineering skill to build evaluation harnesses in Python that others can re-run.',
+      'Experience with blind review or adjudication workflows.',
+    ],
+    preferred: [
+      'Benchmark design experience, including leakage and contamination control.',
+      'Citation-fidelity or factuality evaluation experience.',
+      'Public evaluation reports or methodology write-ups.',
+    ],
   },
   {
     slug: 'software-engineer-platform',
@@ -213,6 +284,17 @@ export const ROLES: Role[] = [
       'Maintain the knowledge-object storage layer: versioned, inspectable, and backed up.',
       'Monitor the reliability of the question-to-answer path and fix infrastructure failures at the root.',
       'Keep deployment and recovery procedures documented and tested.',
+    ],
+    qualifications: [
+      'Experience building and operating backend services in production.',
+      'Strong work with databases and storage for large datasets.',
+      'Access control, audit logging, and security-minded design as habits, not afterthoughts.',
+      'Proficiency in at least one service language, Python, Go, or TypeScript.',
+    ],
+    preferred: [
+      'Experience with scientific data platforms or research computing.',
+      'Infrastructure as code and observability tooling.',
+      'Experience behind MCP or plugin service backends.',
     ],
   },
   {
@@ -240,6 +322,17 @@ export const ROLES: Role[] = [
       'Instrument product usage with restraint, and review it with the founder on a regular cycle.',
       'Treat any bug that hides what an answer rests on as a first-priority fix.',
     ],
+    qualifications: [
+      'Experience shipping full-stack web products end to end.',
+      'Strong frontend craft, React and TypeScript or equivalent, with accessibility as practice.',
+      'Experience building data-dense interfaces for expert users.',
+      'Care for performance on ordinary hardware.',
+    ],
+    preferred: [
+      'Scientific or research-tool interfaces.',
+      'Data visualisation for expert users.',
+      'Design-system experience.',
+    ],
   },
   {
     slug: 'data-engineer-scientific-data',
@@ -266,6 +359,17 @@ export const ROLES: Role[] = [
       'Report data quality, coverage, staleness, and disagreement between sources, on a regular cycle.',
       'Keep every pipeline idempotent, observable, and re-runnable.',
     ],
+    qualifications: [
+      'Experience building data pipelines over messy external sources.',
+      'Strong SQL and Python, with schema design and data modelling behind them.',
+      'Experience measuring and monitoring data quality.',
+      'Respect for licensing and provenance in data work.',
+    ],
+    preferred: [
+      'Biomedical data sources such as ClinVar, Europe PMC, and gnomAD.',
+      'Genomic identifier systems: HGVS, rsIDs, and allele registries.',
+      'Workflow orchestration experience, Airflow or similar.',
+    ],
   },
   {
     slug: 'product-designer-scientific-tools',
@@ -291,6 +395,17 @@ export const ROLES: Role[] = [
       'Design scientific visualisations that never claim more than the data under them.',
       'Run design sessions with pilot scientists, and turn what they hesitate over into the design agenda.',
       'Audit shipped surfaces for any visual that makes an answer feel more certain than its evidence.',
+    ],
+    qualifications: [
+      'Product design experience on data-dense tools, dashboards, or research software.',
+      'A portfolio that shows systems thinking and restraint.',
+      'Experience designing states for uncertainty and error, not only for success.',
+      'Fluency with modern design tooling and design systems.',
+    ],
+    preferred: [
+      'Scientific, research, or developer tools.',
+      'Data visualisation design.',
+      'Experience running sessions with expert users and designing from what they do, not what they say.',
     ],
   },
 ];

@@ -1,6 +1,9 @@
 import {
   ROLES,
   LOCATION,
+  ABOUT_PROVOME,
+  WHY_PROVOME,
+  EQUAL_OPPORTUNITY,
   applyHref,
   teamName,
   type Role,
@@ -39,10 +42,26 @@ export default function CareerRole({ role }: { role: Role }) {
       <section className="section">
         <div className="wrap">
           <div className="reveal" style={{ marginBottom: 56 }}>
+            <span className="eyebrow">The company</span>
+            <h2 className="h2 role-h2">About Provome</h2>
+            <p className="lede">{ABOUT_PROVOME}</p>
+          </div>
+
+          <div className="reveal" style={{ marginBottom: 56 }}>
             <span className="eyebrow">The role</span>
             <h2 className="h2 role-h2">Responsibilities</h2>
             <ul className="checklist roomy">
               {role.responsibilities.map((item) => (
+                <li key={item.slice(0, 32)}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="reveal" style={{ marginBottom: 56 }}>
+            <span className="eyebrow">The bar</span>
+            <h2 className="h2 role-h2">Qualifications</h2>
+            <ul className="checklist roomy">
+              {role.qualifications.map((item) => (
                 <li key={item.slice(0, 32)}>{item}</li>
               ))}
             </ul>
@@ -69,6 +88,26 @@ export default function CareerRole({ role }: { role: Role }) {
             </div>
           </div>
 
+          <div className="reveal" style={{ marginTop: 56 }}>
+            <span className="eyebrow">Also valued</span>
+            <h2 className="h2 role-h2">Preferred qualifications</h2>
+            <ul className="checklist roomy">
+              {role.preferred.map((item) => (
+                <li key={item.slice(0, 32)}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="reveal" style={{ marginTop: 56 }}>
+            <span className="eyebrow">The offer</span>
+            <h2 className="h2 role-h2">Why Provome</h2>
+            <div className="callout">
+              {WHY_PROVOME.map((para) => (
+                <p key={para.slice(0, 32)}>{para}</p>
+              ))}
+            </div>
+          </div>
+
           <div className="callout reveal" style={{ marginTop: 56 }}>
             <p>
               <strong>How to apply.</strong> Email your resume to the founder with a short
@@ -78,6 +117,12 @@ export default function CareerRole({ role }: { role: Role }) {
               with the subject and the note prompt already in place.
             </p>
           </div>
+          <p
+            className="reveal"
+            style={{ marginTop: 24, fontSize: '0.875rem', color: 'var(--muted)' }}
+          >
+            {EQUAL_OPPORTUNITY}
+          </p>
           <div className="reveal" style={{ marginTop: 28 }}>
             <a className="btn btn-primary" href={applyHref(role)}>
               Apply for this role
