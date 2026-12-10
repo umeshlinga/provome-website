@@ -2086,3 +2086,123 @@ button.btn {
 .checklist.roomy li {
   line-height: 1.7;
 }
+
+/* ---------- application form ---------- */
+
+.apply-form {
+  max-width: 780px;
+}
+
+.form-section {
+  margin-top: 56px;
+}
+
+.form-section:first-child {
+  margin-top: 8px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+}
+
+@media (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  margin-bottom: 24px;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 9px;
+}
+
+.field .hint {
+  color: var(--faint);
+  font-size: 0.88rem;
+  margin: 7px 0 0;
+}
+
+.apply-form input[type='text'],
+.apply-form input[type='email'],
+.apply-form input[type='tel'],
+.apply-form input[type='url'],
+.apply-form select,
+.apply-form textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 16px;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.apply-form textarea {
+  line-height: 1.65;
+  resize: vertical;
+}
+
+.apply-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b5e6b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px;
+}
+
+.apply-form input[type='file'] {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--muted);
+  background: var(--silver);
+  border: 1px dashed rgba(17, 18, 24, 0.18);
+  border-radius: 14px;
+  padding: 13px 16px;
+}
+
+.apply-form input:focus,
+.apply-form select:focus,
+.apply-form textarea:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px var(--violet-soft);
+  outline: none;
+}
+
+.confirm-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 38px 0 28px;
+}
+
+.confirm-check input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--violet);
+  cursor: pointer;
+}
+
+.confirm-check label {
+  font-weight: 550;
+  line-height: 1.55;
+  color: var(--ink);
+  cursor: pointer;
+}

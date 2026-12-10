@@ -26,6 +26,7 @@ export type Role = {
   responsibilities: string[];
   qualifications: string[];
   preferred: string[];
+  scenario: string;
 };
 
 export const LOCATION = 'Indianapolis, IN · Remote (US)';
@@ -111,6 +112,8 @@ export const ROLES: Role[] = [
       'Experience designing or running benchmark evaluations.',
       'Familiarity with the licensing terms of curated resources such as OMIM, HGMD, and COSMIC.',
     ],
+    scenario:
+      'A variant has two conflicting ClinVar submissions, one Pathogenic and one VUS, and a predictor score that disagrees with both. Walk through, step by step, how you would reach a judgement, and state exactly what would make you decline to judge it at all.',
   },
   {
     slug: 'computational-biologist-variant-evidence',
@@ -148,6 +151,8 @@ export const ROLES: Role[] = [
       'Familiarity with ClinVar, gnomAD, and predictor score resources.',
       'Public or published reproducible analyses that others have re-run.',
     ],
+    scenario:
+      'A pipeline you maintain starts disagreeing with its own previous results on the same frozen input. Take us through how you would find the cause, in the order you would actually check things, and how you would prove the fix.',
   },
   {
     slug: 'genomics-evidence-curator',
@@ -185,6 +190,8 @@ export const ROLES: Role[] = [
       'Familiarity with structured knowledge formats and metadata standards.',
       'Literature triage experience at volume.',
     ],
+    scenario:
+      'A widely used database entry rests on a paper whose data does not support the claim in its abstract. What do you do with that entry, what do you record, and who do you tell?',
   },
   {
     slug: 'ai-ml-engineer-llm-agents-rag',
@@ -222,6 +229,8 @@ export const ROLES: Role[] = [
       'Experience with scientific or biomedical language data.',
       'Open-source agent or RAG work that can be reviewed.',
     ],
+    scenario:
+      'Your retrieval system keeps returning evidence about a nearby variant instead of the variant actually asked about, and the answers read confidently. How do you detect this class of failure, and how do you stop it without breaking what works?',
   },
   {
     slug: 'research-engineer-ml-evaluation',
@@ -259,6 +268,8 @@ export const ROLES: Role[] = [
       'Citation-fidelity or factuality evaluation experience.',
       'Public evaluation reports or methodology write-ups.',
     ],
+    scenario:
+      'A model update improves benchmark accuracy by four points overnight, and nobody changed the model. List what you would check, in order, before believing the number.',
   },
   {
     slug: 'software-engineer-platform',
@@ -296,6 +307,8 @@ export const ROLES: Role[] = [
       'Infrastructure as code and observability tooling.',
       'Experience behind MCP or plugin service backends.',
     ],
+    scenario:
+      'The corpus doubles in size and query latency triples in the same week. Walk through how you would find the true bottleneck, what you would change first, and what you would deliberately not change.',
   },
   {
     slug: 'software-engineer-product-full-stack',
@@ -333,6 +346,8 @@ export const ROLES: Role[] = [
       'Data visualisation for expert users.',
       'Design-system experience.',
     ],
+    scenario:
+      'Scientists say they do not trust a results page, but cannot point to anything wrong on it. How do you find out what is actually making them hesitate, and what do you change first?',
   },
   {
     slug: 'data-engineer-scientific-data',
@@ -370,6 +385,8 @@ export const ROLES: Role[] = [
       'Genomic identifier systems: HGVS, rsIDs, and allele registries.',
       'Workflow orchestration experience, Airflow or similar.',
     ],
+    scenario:
+      'A source you ingest silently changes a column\'s meaning: same name, same format, different definition. How would your pipeline catch it, and if it did not, how would you find every record it poisoned?',
   },
   {
     slug: 'product-designer-scientific-tools',
@@ -407,6 +424,8 @@ export const ROLES: Role[] = [
       'Data visualisation design.',
       'Experience running sessions with expert users and designing from what they do, not what they say.',
     ],
+    scenario:
+      'Design the screen for \'we cannot answer this\' so a scientist leaves knowing more than when they arrived. Describe the layout, what is shown first, and what you would refuse to put on it.',
   },
 ];
 

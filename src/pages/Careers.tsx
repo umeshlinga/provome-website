@@ -1,13 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { LiveVideo } from '../components/LiveVideo';
 import { VisualBand } from '../components/VisualBand';
-import {
-  TEAMS,
-  ROLES,
-  LOCATION,
-  GENERAL_APPLY_HREF,
-  LINKEDIN_URL,
-} from '../data/roles';
+import { TEAMS, ROLES, LOCATION, LINKEDIN_URL } from '../data/roles';
 
 const PRINCIPLES = [
   {
@@ -227,7 +221,7 @@ export default function Careers() {
             </p>
           </div>
           <div className="reveal">
-            <a className="btn btn-primary" href={GENERAL_APPLY_HREF}>
+            <a className="btn btn-primary" href="#/careers/general/apply">
               Apply generally
             </a>{' '}
             <a

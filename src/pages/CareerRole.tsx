@@ -29,7 +29,7 @@ export default function CareerRole({ role }: { role: Role }) {
             <span className="fact-chip">{LOCATION}</span>
           </div>
           <p style={{ marginTop: 28 }}>
-            <a className="btn btn-primary" href={applyHref(role)}>
+            <a className="btn btn-primary" href={`#/careers/${role.slug}/apply`}>
               Apply for this role
             </a>{' '}
             <a className="btn btn-ghost" href="#/careers">
@@ -110,11 +110,11 @@ export default function CareerRole({ role }: { role: Role }) {
 
           <div className="callout reveal" style={{ marginTop: 56 }}>
             <p>
-              <strong>How to apply.</strong> Email your resume to the founder with a short
-              note on the hardest evidence problem you have worked on — what the evidence was,
-              what it could not support, and what you did about it. That note is read first.
-              There is no application form and no portal; the button below opens the email
-              with the subject and the note prompt already in place.
+              <strong>How to apply.</strong> The application form is the whole application:
+              your details, your resume, and three questions answered in your own words —
+              including the hardest evidence problem you have worked on, what the evidence
+              was, what it could not support, and what you did about it. The founder reads
+              the questions first.
             </p>
           </div>
           <p
@@ -124,9 +124,12 @@ export default function CareerRole({ role }: { role: Role }) {
             {EQUAL_OPPORTUNITY}
           </p>
           <div className="reveal" style={{ marginTop: 28 }}>
-            <a className="btn btn-primary" href={applyHref(role)}>
+            <a className="btn btn-primary" href={`#/careers/${role.slug}/apply`}>
               Apply for this role
             </a>
+            <p style={{ marginTop: 14, fontSize: '0.95rem' }}>
+              <a href={applyHref(role)}>or apply by email instead</a>
+            </p>
           </div>
 
           {others.length > 0 && (

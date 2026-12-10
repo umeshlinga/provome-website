@@ -8,6 +8,7 @@ import Developers from './pages/Developers';
 import Company from './pages/Company';
 import Careers from './pages/Careers';
 import CareerRole from './pages/CareerRole';
+import CareerApply, { CareerThanks } from './pages/CareerApply';
 import Contact from './pages/Contact';
 import { roleBySlug } from './data/roles';
 
@@ -29,11 +30,20 @@ function roleSlugFromPath(path: string): string | null {
   return roleBySlug(m[1]) ? m[1] : null;
 }
 
+/** An application path: /careers/<slug>/apply, or /careers/general/apply. */
+function applySlugFromPath(path: string): string | null {
+  const m = path.match(/^\/careers\/([a-z0-9-]+)\/apply$/);
+  if (!m) return null;
+  return m[1] === 'general' || roleBySlug(m[1]) ? m[1] : null;
+}
+
 function routeFromHash(): string {
   const h = window.location.hash.replace(/^#/, '');
   const path = h.split('?')[0] || '/';
   if (ROUTES.some((r) => r.path === path)) return path;
+  if (path === '/careers/thanks') return path;
   if (roleSlugFromPath(path)) return path;
+  if (applySlugFromPath(path)) return path;
   return '/';
 }
 
@@ -267,6 +277,22 @@ export default function App() {
       if (tag) tag.setAttribute('content', role.summary);
       return;
     }
+    const applySlug = applySlugFromPath(route);
+    if (applySlug) {
+      const applyRole = applySlug === 'general' ? undefined : roleBySlug(applySlug);
+      document.title = `Apply — ${applyRole ? applyRole.title : 'General Application'} — Provome`;
+      if (tag) {
+        tag.setAttribute(
+          'content',
+          'Apply to Provome: your details, your resume, and three questions answered in your own words. The application goes directly to the founder.',
+        );
+      }
+      return;
+    }
+    if (route === '/careers/thanks') {
+      document.title = 'Application received — Provome';
+      return;
+    }
     const meta = PAGE_META[baseRoute(route)] ?? PAGE_META['/'];
     document.title = meta.title;
     if (tag) tag.setAttribute('content', meta.description);
@@ -375,8 +401,12 @@ export default function App() {
           {route === '/developers' && <Developers />}
           {route === '/company' && <Company />}
           {route === '/careers' && <Careers />}
+          {route === '/careers/thanks' && <CareerThanks />}
           {roleSlugFromPath(route) && (
             <CareerRole role={roleBySlug(roleSlugFromPath(route)!)!} />
+          )}
+          {applySlugFromPath(route) && (
+            <CareerApply slug={applySlugFromPath(route)!} />
           )}
           {route === '/contact' && <Contact />}
         </main>
