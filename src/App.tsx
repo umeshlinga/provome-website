@@ -85,7 +85,7 @@ function Nav({ route }: { route: string }) {
     <header className={`nav${scrolled ? ' scrolled' : ''}`}>
       <nav className="nav-inner" aria-label="Primary">
         <a className="brand" href="#/" aria-label="Provome home">
-          <img src="/provome-website/brand/provome-logo-glass.png" alt="" width={33} height={46} />
+          <img src="/provome-website/brand/provome-logo-tick.png" alt="" width={33} height={46} />
           Provome
         </a>
         <div className="nav-center">
@@ -140,7 +140,7 @@ function Footer() {
         <div className="footer-grid">
           <div>
             <div className="footer-brand">
-              <img src="/provome-website/brand/provome-logo-glass.png" alt="" width={29} height={40} />
+              <img src="/provome-website/brand/provome-logo-tick.png" alt="" width={29} height={40} />
               Provome
             </div>
             <p className="tagline">Evidence before answers.</p>

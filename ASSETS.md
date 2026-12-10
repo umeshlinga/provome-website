@@ -7,12 +7,18 @@ company's own canonical brand assets, copied from the founder's brand library.
 © Provome. All rights reserved.
 
 **Current mark (founder-chosen, December 2026):** a translucent icy-glass DNA
-helix sweeping into a check mark, in crystal/violet tones
-(`assets-source/provome-logo-glass-dna.png`, original as supplied;
-`public/brand/provome-logo-glass.png` / `.webp`, trimmed production versions).
-It replaced the earlier green tick/DNA logo everywhere (nav, footer, favicons,
-OG share image). The retired green files are kept for history in
-`assets-source/brand-history/` and no longer ship.
+helix bent into a check-mark silhouette — short stroke down at the lower
+left, long arm sweeping up to the right — in crystal/violet tones
+(`assets-source/provome-logo-tick-dna.png`, original as supplied on white;
+`public/brand/provome-logo-tick.png` / `.webp`, trimmed production versions).
+The founder chose this bent tick form over the straight vertical helix the
+same evening the straight mark launched; the straight glass mark (itself the
+replacement for the earlier green tick/DNA logo) is retired to
+`assets-source/brand-history/` alongside the green files and no longer ships.
+The white background of the supplied render was extracted to alpha with an
+opacity-led ramp (the render is effectively opaque bright ice; a pure
+unmultiply made it collapse dark on the charcoal footer), so the mark keeps
+its bright glass on both the white nav and the dark footer.
 
 ## Approved design artwork (user-supplied, December 2026)
 
