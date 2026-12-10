@@ -6,8 +6,7 @@ export default function Privacy() {
           <span className="eyebrow">Privacy</span>
           <h1>Privacy, stated plainly.</h1>
           <p className="lede">
-            This site is a static website. It collects nothing about its visitors and sets
-            no tracking cookies.
+            This is a static website with no tracking cookies or analytics. Hosting providers may retain standard server logs; job applications are processed by FormSubmit.
           </p>
           <p className="lede">Research use only. No clinical or diagnostic claims.</p>
         </div>
@@ -17,7 +16,7 @@ export default function Privacy() {
         <div className="wrap">
           <div className="section-head reveal">
             <span className="eyebrow">What happens to information</span>
-            <h2 className="h2">Almost nothing is collected. What is, is listed here.</h2>
+            <h2 className="h2">What information is processed.</h2>
           </div>
           <ul className="checklist reveal">
             <li>
@@ -29,7 +28,7 @@ export default function Privacy() {
               <strong>Job applications:</strong> the application form on the careers pages
               is processed by FormSubmit, a form-delivery service, and emailed to
               Provome&rsquo;s founder. Applications are used only to evaluate the applicant
-              for the role they applied for. Nothing is posted publicly, sold, or shared.
+              for the role they applied for. Applications are not posted publicly or sold. FormSubmit processes the submitted information to deliver it by email.
             </li>
             <li>
               <strong>Patient information:</strong> do not send identifiable patient
@@ -43,8 +42,7 @@ export default function Privacy() {
               validated molecular simulations.
             </li>
             <li>
-              <strong>Questions:</strong> privacy questions reach us through the routes on
-              the Contact page — a GitHub issue or a LinkedIn message.
+              <strong>Applicant privacy requests:</strong> contact the founder privately through LinkedIn to request deletion of your application or ask about retention. Do not post applicant details in public GitHub issues.
             </li>
           </ul>
           <div className="reveal" style={{ marginTop: 28 }}>
