@@ -85,7 +85,7 @@ function Hero() {
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#/platform">
-              Try Provome
+              Explore Provome
               <ArrowUpRight />
             </a>
             <a className="btn btn-ghost" href="#/technology">
@@ -194,8 +194,7 @@ function Benchmark() {
               </div>
               <div className="label">Decline precision on the gold set</div>
               <div className="sub">
-                142 of 142 declines correct; 17,375 declines on the full benchmark — every
-                decline was a question the evidence could not support.
+                142 of 142 declines correct on the gold set; 17,375 declines on the full benchmark.
               </div>
             </div>
             <div className="stat">
@@ -423,7 +422,7 @@ function Mission() {
             About the company
           </a>
           <a className="btn btn-ghost" href="#/developers">
-            Build with the plugin
+            Explore planned integrations
           </a>
         </div>
         <p className="art-note reveal" style={{ marginTop: 26 }}>
