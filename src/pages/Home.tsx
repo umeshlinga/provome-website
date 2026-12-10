@@ -170,8 +170,9 @@ function Benchmark() {
           </div>
           <div className="stats side-stats reveal">
             <div className="stat">
-              <div className="num">27,742</div>
+              <div className="num">27,748</div>
               <div className="label">Variants evaluated in the public benchmark</div>
+              <div className="sub">27,742 distinct variants</div>
             </div>
             <div className="stat">
               <div className="num">
@@ -179,8 +180,8 @@ function Benchmark() {
               </div>
               <div className="label">Accuracy on the gold set — every answered variant correct</div>
               <div className="sub">
-                81 of 81 answered correctly; 10,373 answered of 27,742 evaluated on the full
-                benchmark.
+                81 of 81 answered correctly; 10,373 answered of 27,748 evaluated on the full
+                benchmark (27,742 distinct variants).
               </div>
             </div>
             <div className="stat">

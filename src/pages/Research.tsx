@@ -36,11 +36,11 @@ export default function Research() {
         <div className="wrap">
           <div className="section-head reveal">
             <span className="eyebrow">Benchmark</span>
-            <h2 className="h2">27,742 variants, evaluated.</h2>
+            <h2 className="h2">27,748 evaluated. 27,742 distinct variants.</h2>
             <p className="lede">In Provome&apos;s benchmark evaluation, the engine answered about a third of the variants put to it — and declined the rest. That ratio is the point: the system answers only where the evidence holds.</p>
           </div>
           <div className="stats reveal">
-            <div className="stat"><div className="num">27,742</div><div className="label">Variants evaluated</div><div className="sub">Total benchmark set</div></div>
+            <div className="stat"><div className="num">27,748</div><div className="label">Evaluations run</div><div className="sub">Over 27,742 distinct variants</div></div>
             <div className="stat"><div className="num">10,373</div><div className="label">Answered</div><div className="sub">Evidence held</div></div>
             <div className="stat"><div className="num">17,375</div><div className="label">Declined</div><div className="sub">Evidence did not hold</div></div>
             <div className="stat"><div className="num">100%</div><div className="label">Decline precision</div><div className="sub">On the gold set</div></div>
@@ -49,7 +49,7 @@ export default function Research() {
             <table className="table">
               <thead><tr><th>Measure</th><th>Result</th><th>What it means</th></tr></thead>
               <tbody>
-                <tr><td>Variants evaluated</td><td className="num">27,742</td><td>The full benchmark set put to the engine.</td></tr>
+                <tr><td>Evaluations run</td><td className="num">27,748</td><td>The full benchmark set put to the engine: 27,748 source rows covering 27,742 distinct variants.</td></tr>
                 <tr><td>Answered</td><td className="num">10,373</td><td>Questions where the evidence was sufficient and traceable.</td></tr>
                 <tr><td>Declined</td><td className="num">17,375</td><td>Questions where the evidence did not support an answer.</td></tr>
                 <tr><td>Decline precision (gold set)</td><td className="num">100%</td><td>On the hand-checked gold set, every decline was a correct decline (142/142).</td></tr>
@@ -62,7 +62,7 @@ export default function Research() {
           <figure className="reveal" style={{ marginTop: 36 }}>
             <img
               src="/provome-website/media/provome-benchmark-scale.png"
-              alt="Chart of the full benchmark: 27,742 variants evaluated, 10,373 answered and 17,375 declined"
+              alt="Chart of the full benchmark: 27,748 evaluations over 27,742 distinct variants, 10,373 answered and 17,375 declined"
               loading="lazy"
               style={{ width: '100%', maxWidth: 760, height: 'auto', display: 'block' }}
             />
