@@ -128,7 +128,7 @@ export default function Research() {
             <article className="card">
               <span className="eyebrow">Frozen pilot</span>
               <h3 className="h3">240 real variants, locked before the run</h3>
-              <p>In a frozen pilot, 240 real rare-disease variants were locked before the run began. Provome answered 1 — a variant in ACTB, correctly — declined 239, and gave 0 wrong answers.</p>
+              <p>In a frozen pilot, 240 real rare-disease variants were locked before the run began. Provome answered 1 — a variant in ACTB, correctly — and gave 0 wrong answers. The other 239 split into 118 never found and 121 found but declined.</p>
               <p>Not all 239 declines were evidence judgments: 118 variants were never found because of a lookup defect, disclosed in full below.</p>
               <p>A pilot that answers once in 240 questions is not a failure of ambition. It is the standard working as designed on real, unselected questions: answer only where the evidence holds.</p>
             </article>
@@ -141,7 +141,7 @@ export default function Research() {
           <div className="section-head reveal">
             <span className="eyebrow">Pilot, in full</span>
             <h2 className="h2">Where the pilot actually failed.</h2>
-            <p className="lede">The pilot&apos;s headline — 1 answered, 239 declined, 0 wrong — is only honest with its failures itemized. Here they are, separated from the declines the evidence genuinely forced.</p>
+            <p className="lede">The pilot&apos;s headline — 1 answered, 239 unanswered, 0 wrong — is only honest with its failures itemized. Here they are, separated from the declines the evidence genuinely forced.</p>
           </div>
           <div className="grid cols-3 reveal">
             <article className="card">
@@ -163,12 +163,13 @@ export default function Research() {
           <figure className="reveal" style={{ marginTop: 36 }}>
             <img
               src="/provome-website/media/provome-pilot-240.png"
-              alt="Chart of the 240-variant pilot: 1 answered correctly, 239 declined, 0 wrong"
+              alt="Chart of the 240-variant pilot: 1 answered correctly, 118 never found because of a lookup defect, 121 found but declined, 0 wrong"
               loading="lazy"
               style={{ width: '100%', maxWidth: 760, height: 'auto', display: 'block' }}
             />
             <figcaption className="art-note" style={{ marginTop: 10 }}>
-              The 240-variant pilot.
+              The 240-variant pilot: 1 answered, 118 never found, 121 found but declined,
+              0 wrong.
             </figcaption>
           </figure>
         </div>

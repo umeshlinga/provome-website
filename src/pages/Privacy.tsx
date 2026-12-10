@@ -6,8 +6,8 @@ export default function Privacy() {
           <span className="eyebrow">Privacy</span>
           <h1>Privacy, stated plainly.</h1>
           <p className="lede">
-            This site is a static website. It collects nothing about its visitors and sets
-            no tracking cookies.
+            This site is a static website. It sets no tracking cookies and runs no
+            analytics or advertising trackers.
           </p>
           <p className="lede">Research use only. No clinical or diagnostic claims.</p>
         </div>
@@ -22,14 +22,18 @@ export default function Privacy() {
           <ul className="checklist reveal">
             <li>
               <strong>Visitors:</strong> this site sets no tracking cookies and runs no
-              analytics. It has no accounts and no sign-ups. The host that serves the site
-              may keep standard server logs, as any web host does.
+              analytics or advertising trackers. It has no accounts and no sign-ups. The
+              hosting provider, GitHub Pages, keeps standard server logs — for example,
+              IP addresses — as any web host does.
             </li>
             <li>
               <strong>Job applications:</strong> the application form on the careers pages
-              is processed by FormSubmit, a form-delivery service, and emailed to
-              Provome&rsquo;s founder. Applications are used only to evaluate the applicant
-              for the role they applied for. Nothing is posted publicly, sold, or shared.
+              is processed by FormSubmit, a form-delivery service, which receives the
+              fields and files an applicant submits solely to deliver them to the
+              founder&rsquo;s inbox. Applications are kept in the founder&rsquo;s mailbox
+              for the hiring process and used only to evaluate the applicant for the role
+              they applied for. Nothing is posted publicly, sold, or shared. An applicant
+              can ask for their application to be deleted via the Contact page.
             </li>
             <li>
               <strong>Patient information:</strong> do not send identifiable patient

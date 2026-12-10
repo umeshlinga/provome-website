@@ -73,12 +73,12 @@ export default function Company() {
             <article className="card">
               <span className="eyebrow">02 — The engine</span>
               <h3 className="h3">Retrieval, verification, and the decline gate</h3>
-              <p>The engine retrieves evidence specific to a variant, analyses it in genomic context, traces every claim to its source, and holds a gate: when the evidence is not enough, the answer is a decline with the missing proof named.</p>
+              <p>The engine retrieves evidence specific to a variant, analyses it in genomic context, traces every claim to its source, and applies a verification gate: when the evidence is not enough, the answer is a decline with the missing proof named.</p>
             </article>
             <article className="card">
               <span className="eyebrow">03 — The front door</span>
               <h3 className="h3">One plugin for AI assistants</h3>
-              <p>All of it reaches scientists through a single plugin front door for AI assistants — one place where a variant question gets a cited answer or an explained decline, instead of a confident paragraph.</p>
+              <p>All of it will reach scientists through a single plugin front door for AI assistants, now in development — one place where a variant question gets a cited answer or an explained decline, instead of a confident paragraph.</p>
             </article>
             <article className="card">
               <span className="eyebrow">04 — The proof</span>

@@ -122,6 +122,10 @@ function Hero() {
             </span>
           ))}
         </div>
+        <p className="art-note" style={{ marginTop: 12 }}>
+          Today, Provome works on human variant evidence — the genomics of rare disease.
+          Proteomics and multi-omics are future directions.
+        </p>
       </div>
     </section>
   );
@@ -171,7 +175,7 @@ function Benchmark() {
           <div className="stats side-stats reveal">
             <div className="stat">
               <div className="num">27,748</div>
-              <div className="label">Variants evaluated in the public benchmark</div>
+              <div className="label">Evaluations run</div>
               <div className="sub">27,742 distinct variants</div>
             </div>
             <div className="stat">
@@ -251,8 +255,8 @@ function Workflow() {
             <div className="step-num">Step 01 — Ask</div>
             <h3 className="h3">Ask about a variant</h3>
             <p>
-              A scientist, or an AI assistant through the Provome plugin, asks what is known about
-              a human variant.
+              A scientist, or an AI assistant through the Provome plugin now in development,
+              asks what is known about a human variant.
             </p>
           </div>
           <div className="step">
@@ -317,8 +321,8 @@ function Pilot() {
             <p className="lede" style={{ marginTop: 16 }}>
               We froze 240 real rare-disease variants before the system saw any of them — no
               cherry-picking, no tuning on the test. Provome answered exactly one, in ACTB, and it
-              was right. It got zero wrong. The other 239 were declined, each with its reason on
-              the record.
+              was right. It got zero wrong. Of the other 239, 118 were never found by the
+              lookup and 121 were found but declined — each outcome on the record.
             </p>
             <ul className="checklist">
               <li>118 variants were never found by the lookup — a defect we found, fixed, and disclosed.</li>
