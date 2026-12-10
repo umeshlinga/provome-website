@@ -12,6 +12,9 @@ export default function Platform() {
             <p className="lede">
               Provome is an evidence-grounded scientific AI for human rare-disease variants. It answers a variant question only when the evidence behind it holds — and declines, with an explanation, when it does not.
             </p>
+            <p className="lede">
+              What is live today is the evidence engine and its public benchmark; the hosted product surfaces below are in development.
+            </p>
           </div>
         </div>
         <div

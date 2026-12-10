@@ -48,9 +48,10 @@ export default function Contact() {
             <li><strong>For a variant question:</strong> include the variant and the exact question you are asking. Specific questions get specific answers — or specific, explained declines.</li>
             <li><strong>For a technical question:</strong> a GitHub issue on the relevant repository, with what you tried and what you observed.</li>
             <li><strong>For everything else:</strong> a LinkedIn message is the right channel.</li>
+            <li><strong>Patient information:</strong> never send identifiable patient information through GitHub issues or LinkedIn messages. Those channels are public or semi-public, and Provome does not accept patient data through them.</li>
           </ul>
           <div className="callout reveal">
-            <p>There is no contact form on this site and no published email address — GitHub issues and LinkedIn messages are read directly, and they are the routes that reach us fastest.</p>
+            <p>There is no general contact form on this site — GitHub issues and LinkedIn messages are read directly, and they are the routes that reach us fastest. Job applications are the one exception: they are submitted through the application form on each role page under Careers, which delivers them to the founder by email.</p>
           </div>
         </div>
       </section>

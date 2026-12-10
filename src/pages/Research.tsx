@@ -41,24 +41,35 @@ export default function Research() {
           </div>
           <div className="stats reveal">
             <div className="stat"><div className="num">27,742</div><div className="label">Variants evaluated</div><div className="sub">Total benchmark set</div></div>
-            <div className="stat"><div className="num">10,359</div><div className="label">Answered</div><div className="sub">Evidence held</div></div>
-            <div className="stat"><div className="num">17,383</div><div className="label">Declined</div><div className="sub">Evidence did not hold</div></div>
-            <div className="stat"><div className="num">100%</div><div className="label">Decline precision</div><div className="sub">On the benchmark</div></div>
+            <div className="stat"><div className="num">10,373</div><div className="label">Answered</div><div className="sub">Evidence held</div></div>
+            <div className="stat"><div className="num">17,375</div><div className="label">Declined</div><div className="sub">Evidence did not hold</div></div>
+            <div className="stat"><div className="num">100%</div><div className="label">Decline precision</div><div className="sub">On the gold set</div></div>
           </div>
           <div className="reveal">
             <table className="table">
               <thead><tr><th>Measure</th><th>Result</th><th>What it means</th></tr></thead>
               <tbody>
                 <tr><td>Variants evaluated</td><td className="num">27,742</td><td>The full benchmark set put to the engine.</td></tr>
-                <tr><td>Answered</td><td className="num">10,359</td><td>Questions where the evidence was sufficient and traceable.</td></tr>
-                <tr><td>Declined</td><td className="num">17,383</td><td>Questions where the evidence did not support an answer.</td></tr>
-                <tr><td>Decline precision</td><td className="num">100%</td><td>On the benchmark, every decline was a correct decline.</td></tr>
-                <tr><td>Accuracy on answered variants</td><td className="num">92.1%</td><td>Of the variants Provome answered, 92.1% were answered correctly.</td></tr>
-                <tr><td>Calibration (ECE)</td><td className="num">0.0248</td><td>Expected calibration error — stated confidence closely matches observed accuracy.</td></tr>
-                <tr><td>Underlying model AUROC</td><td className="num">0.9705</td><td>Belongs to the underlying variant-effect model, vus-evidence-agent — not to the answer gate.</td></tr>
+                <tr><td>Answered</td><td className="num">10,373</td><td>Questions where the evidence was sufficient and traceable.</td></tr>
+                <tr><td>Declined</td><td className="num">17,375</td><td>Questions where the evidence did not support an answer.</td></tr>
+                <tr><td>Decline precision (gold set)</td><td className="num">100%</td><td>On the hand-checked gold set, every decline was a correct decline (142/142).</td></tr>
+                <tr><td>Accuracy on answered variants (gold set)</td><td className="num">100%</td><td>On the hand-checked gold set, all 81 variants Provome answered were answered correctly (81/81).</td></tr>
+                <tr><td>Calibration (ECE)</td><td className="num">0.017</td><td>Expected calibration error for the production no-REVEL model — stated confidence closely matches observed accuracy.</td></tr>
+                <tr><td>Production model AUROC (no-REVEL ensemble)</td><td className="num">0.958</td><td>The production model, vus-evidence-agent, uses no REVEL features. A research variant with REVEL scores 0.9705 (not the production model) — and neither figure is the accuracy of the answer gate.</td></tr>
               </tbody>
             </table>
           </div>
+          <figure className="reveal" style={{ marginTop: 36 }}>
+            <img
+              src="/provome-website/media/provome-benchmark-scale.png"
+              alt="Chart of the full benchmark: 27,742 variants evaluated, 10,373 answered and 17,375 declined"
+              loading="lazy"
+              style={{ width: '100%', maxWidth: 760, height: 'auto', display: 'block' }}
+            />
+            <figcaption className="art-note" style={{ marginTop: 10 }}>
+              The full benchmark, canonical no-REVEL run.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -100,7 +111,7 @@ export default function Research() {
             <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 3v18h18" /><path d="M7 15l4-5 3 3 5-7" /></svg></div>
               <h3 className="h3">Calibration, reported</h3>
-              <p>Provome reports its expected calibration error (ECE 0.0248 on the benchmark) so that the confidence the system expresses can be compared with how often it is actually right.</p>
+              <p>Provome reports its expected calibration error (ECE 0.017 for the production no-REVEL model on the benchmark) so that the confidence the system expresses can be compared with how often it is actually right.</p>
             </article>
           </div>
         </div>
@@ -118,9 +129,48 @@ export default function Research() {
               <span className="eyebrow">Frozen pilot</span>
               <h3 className="h3">240 real variants, locked before the run</h3>
               <p>In a frozen pilot, 240 real rare-disease variants were locked before the run began. Provome answered 1 — a variant in ACTB, correctly — declined 239, and gave 0 wrong answers.</p>
+              <p>Not all 239 declines were evidence judgments: 118 variants were never found because of a lookup defect, disclosed in full below.</p>
               <p>A pilot that answers once in 240 questions is not a failure of ambition. It is the standard working as designed on real, unselected questions: answer only where the evidence holds.</p>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section className="section silver">
+        <div className="wrap">
+          <div className="section-head reveal">
+            <span className="eyebrow">Pilot, in full</span>
+            <h2 className="h2">Where the pilot actually failed.</h2>
+            <p className="lede">The pilot&apos;s headline — 1 answered, 239 declined, 0 wrong — is only honest with its failures itemized. Here they are, separated from the declines the evidence genuinely forced.</p>
+          </div>
+          <div className="grid cols-3 reveal">
+            <article className="card">
+              <span className="eyebrow">Retrieval failure</span>
+              <h3 className="h3">118 of 240 were never found</h3>
+              <p>Of the 240 frozen pilot variants, 118 — about half — could not be found at all: a lookup identifier defect meant the engine could not match them to their records. Those declines were retrieval failures, not evidence judgments. The defect has since been fixed.</p>
+            </article>
+            <article className="card">
+              <span className="eyebrow">Retrieval failure</span>
+              <h3 className="h3">The literature rarely connected</h3>
+              <p>Across the pilot, 2,368 papers were retrieved and 8 passed relevance. For most variants, the published evidence the engine needs does not exist yet, or is not written in a form retrieval can reach.</p>
+            </article>
+            <article className="card">
+              <span className="eyebrow">Evidence decline</span>
+              <h3 className="h3">The rest were genuine declines</h3>
+              <p>The remaining declines were the standard working as designed: the engine found the variant, weighed what exists, and the evidence did not support an answer. Retrieval failures and evidence declines are different failures, and they are reported separately here.</p>
+            </article>
+          </div>
+          <figure className="reveal" style={{ marginTop: 36 }}>
+            <img
+              src="/provome-website/media/provome-pilot-240.png"
+              alt="Chart of the 240-variant pilot: 1 answered correctly, 239 declined, 0 wrong"
+              loading="lazy"
+              style={{ width: '100%', maxWidth: 760, height: 'auto', display: 'block' }}
+            />
+            <figcaption className="art-note" style={{ marginTop: 10 }}>
+              The 240-variant pilot.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -136,7 +186,7 @@ export default function Research() {
             <li>No diagnostic use — Provome is not a diagnostic tool and makes no diagnostic claims.</li>
             <li>Research use only — Provome is intended for research use only.</li>
             <li>No claim beyond human rare-disease variants — animal, plant, and drug-discovery lines are frozen and no results are claimed for them.</li>
-            <li>No transfer of the model&apos;s AUROC to the answer gate — the 0.9705 AUROC belongs to the underlying variant-effect model, vus-evidence-agent, and is not presented as the accuracy of Provome&apos;s answers.</li>
+            <li>No transfer of the model&apos;s AUROC to the answer gate — the production no-REVEL ensemble scores AUROC 0.958, and a research variant with REVEL scores 0.9705 (not the production model); neither figure is presented as the accuracy of Provome&apos;s answers.</li>
             <li>Benchmark results describe the benchmark — performance on these evaluated sets is reported as measured, and is not a promise about any individual future question.</li>
           </ul>
           <div className="reveal">

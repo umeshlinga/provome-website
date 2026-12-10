@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float } from "@react-three/drei";
 import * as THREE from "three";
@@ -272,9 +272,43 @@ export function EvidenceNetworkScene(): React.JSX.Element {
   const reduceMotion =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // The render loop runs only while the scene is actually on screen in
+  // a visible tab — no GPU work for a canvas nobody is looking at.
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const [active, setActive] = useState(true);
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    let onScreen = true;
+    let tabVisible = !document.hidden;
+    const apply = () => setActive(onScreen && tabVisible);
+    const io =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver(
+            (entries) => {
+              onScreen = entries.some((e) => e.isIntersecting);
+              apply();
+            },
+            { threshold: 0.05 },
+          )
+        : null;
+    if (io) io.observe(el);
+    const onVisibility = () => {
+      tabVisible = !document.hidden;
+      apply();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      if (io) io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+
   return (
+    <div ref={wrapRef} style={{ width: "100%", height: "100%" }}>
     <Canvas
-      frameloop={reduceMotion ? 'never' : 'always'}
+      frameloop={reduceMotion || !active ? 'never' : 'always'}
       dpr={[1, 1.75]}
       camera={{ position: [0, 0, 5.9], fov: 45, near: 0.1, far: 100 }}
       gl={{ alpha: true, antialias: true }}
@@ -298,5 +332,6 @@ export function EvidenceNetworkScene(): React.JSX.Element {
       />
       <NetworkGraph />
     </Canvas>
+    </div>
   );
 }

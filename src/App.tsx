@@ -10,6 +10,7 @@ import Careers from './pages/Careers';
 import CareerRole from './pages/CareerRole';
 import CareerApply, { CareerThanks } from './pages/CareerApply';
 import Contact from './pages/Contact';
+import Privacy from './pages/Privacy';
 import { roleBySlug } from './data/roles';
 
 export const ROUTES = [
@@ -42,6 +43,7 @@ function routeFromHash(): string {
   const path = h.split('?')[0] || '/';
   if (ROUTES.some((r) => r.path === path)) return path;
   if (path === '/careers/thanks') return path;
+  if (path === '/privacy') return path;
   if (roleSlugFromPath(path)) return path;
   if (applySlugFromPath(path)) return path;
   return '/';
@@ -119,7 +121,7 @@ function Nav({ route }: { route: string }) {
           <span />
           <span />
         </button>
-        <a className="btn btn-primary small nav-try" href="#/research">
+        <a className="btn btn-primary small nav-try" href="#/platform">
           Try Provome
           <ArrowUpRight />
         </a>
@@ -133,7 +135,7 @@ function Nav({ route }: { route: string }) {
               {r.label}
             </a>
           ))}
-          <a className="btn btn-primary small nav-cta" href="#/research">
+          <a className="btn btn-primary small nav-cta" href="#/platform">
             Try Provome
             <ArrowUpRight />
           </a>
@@ -192,6 +194,7 @@ function Footer() {
               <li><a href="#/company">About</a></li>
               <li><a href="#/careers">Careers</a></li>
               <li><a href="#/contact">Contact</a></li>
+              <li><a href="#/privacy">Privacy</a></li>
               <li>
                 <a
                   href="https://www.linkedin.com/in/umesh-linga-aa8321293"
@@ -233,7 +236,7 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   '/technology': {
     title: 'Technology — Provome',
     description:
-      "Provome's technology is organised around a simple requirement: every claim in an answer must be tied to its source, and the system must know when the evidence is not enough.",
+      "Provome's technology is organized around a simple requirement: every claim in an answer must be tied to its source, and the system must know when the evidence is not enough.",
   },
   '/research': {
     title: 'Research — Provome',
@@ -259,6 +262,11 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
     title: 'Contact — Provome',
     description:
       'Contact Provome through GitHub and LinkedIn. Research use only. No clinical or diagnostic claims.',
+  },
+  '/privacy': {
+    title: 'Privacy — Provome',
+    description:
+      'Provome\u2019s privacy notice: this site collects nothing about its visitors and sets no tracking cookies; job applications are processed by FormSubmit and emailed to the founder, for hiring evaluation only.',
   },
 };
 
@@ -387,13 +395,26 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#main">
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(e) => {
+          // "#main" would be read by the hash router as a route change.
+          // Skip by focus instead: same destination, no navigation.
+          e.preventDefault();
+          const main = document.getElementById('main');
+          if (main) {
+            main.focus({ preventScroll: true });
+            main.scrollIntoView();
+          }
+        }}
+      >
         Skip to content
       </a>
       <Nav route={baseRoute(route)} />
       <Ambient level={route === '/' ? 1 : 0.55} />
       <div className="page-shell">
-        <main id="main">
+        <main id="main" tabIndex={-1}>
           {route === '/' && <Home />}
           {route === '/platform' && <Platform />}
           {route === '/technology' && <Technology />}
@@ -409,6 +430,7 @@ export default function App() {
             <CareerApply slug={applySlugFromPath(route)!} />
           )}
           {route === '/contact' && <Contact />}
+          {route === '/privacy' && <Privacy />}
         </main>
         <Footer />
       </div>

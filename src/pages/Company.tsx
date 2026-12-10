@@ -46,7 +46,7 @@ export default function Company() {
             <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg></div>
               <h3 className="h3">Stakes are personal</h3>
-              <p>Behind every variant question is a family looking for an explanation. That is a reason for more rigour in how evidence is handled — not for faster, looser answers.</p>
+              <p>Behind every variant question is a family looking for an explanation. That is a reason for more rigor in how evidence is handled — not for faster, looser answers.</p>
             </article>
             <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg></div>
@@ -68,7 +68,7 @@ export default function Company() {
             <article className="card">
               <span className="eyebrow">01 — The corpus</span>
               <h3 className="h3">An evidence base with provenance</h3>
-              <p>A large variant-evidence corpus and a curated layer of knowledge objects — every item carrying where it came from, under what licence, and how far it can be trusted. Evidence without provenance is just text.</p>
+              <p>A large variant-evidence corpus and a curated layer of knowledge objects — every item carrying where it came from, under what license, and how far it can be trusted. Evidence without provenance is just text.</p>
             </article>
             <article className="card">
               <span className="eyebrow">02 — The engine</span>
@@ -110,6 +110,15 @@ export default function Company() {
               </p>
             </div>
           </div>
+          <blockquote className="founder-note reveal">
+            <p>
+              I am a bioinformatics scientist. I have spent five years inside variant
+              pipelines, watching tools answer everything with the same confidence, right or
+              wrong. I started Provome to build the thing I could not find: a system that
+              shows its evidence, and declines when the evidence is not there.
+            </p>
+            <cite>— Umesh Linga, Founder</cite>
+          </blockquote>
         </div>
       </section>
 

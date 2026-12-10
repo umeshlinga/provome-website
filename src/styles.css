@@ -95,6 +95,12 @@ a:hover {
   left: 0;
 }
 
+/* The skip link moves focus to <main> by script; the landmark itself
+   is not a control, so it takes no focus ring. */
+#main:focus {
+  outline: none;
+}
+
 /* ---------- typography ---------- */
 
 h1,
@@ -1476,6 +1482,48 @@ h4 {
   opacity: 1;
   transform: none;
   transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+/* Failsafe: content must never stay invisible. If the reveal script
+   or IntersectionObserver fails for any reason, this animation forces
+   the revealed state after a few seconds — the entrance effect is a
+   nicety, the content is not optional. */
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal,
+.steps.reveal > .step,
+.grid.reveal > .card,
+.stats.reveal > .stat {
+  animation: reveal-failsafe 0.8s ease 4s forwards;
+}
+
+/* ---------- founder note (Company) ---------- */
+
+.founder-note {
+  margin: 44px 0 0;
+  padding: 6px 0 6px 26px;
+  border-left: 3px solid var(--violet);
+  max-width: 760px;
+}
+
+.founder-note p {
+  font-size: 1.12rem;
+  line-height: 1.75;
+  color: var(--ink);
+  margin: 0;
+}
+
+.founder-note cite {
+  display: block;
+  margin-top: 14px;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 @media (prefers-reduced-motion: reduce) {

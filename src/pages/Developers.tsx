@@ -8,6 +8,9 @@ export default function Developers() {
           <p className="lede">
             Provome&apos;s variant-evidence engine is exposed via an API and an MCP connector, so AI assistants and research tools can ask variant questions and receive cited answers — or explained declines.
           </p>
+          <p className="lede">
+            <strong>Status:</strong> the API and MCP connector are in development. The examples on this page are illustrative, not a live specification, and no public endpoint exists yet.
+          </p>
         </div>
       </section>
 

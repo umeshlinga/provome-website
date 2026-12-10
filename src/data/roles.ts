@@ -3,7 +3,7 @@
  *
  * Every role here is real work the company actually does: the variant
  * evidence engine, the curated corpus and its knowledge objects, the
- * MCP plugin front door, the benchmark and pilot programmes, and the
+ * MCP plugin front door, the benchmark and pilot programs, and the
  * platform underneath them. Nothing on this page promises salary,
  * benefits, funding, or team size — Provome has set none of those
  * publicly, and inventing them would break the company's own rule:
@@ -39,12 +39,12 @@ export const ABOUT_PROVOME =
 export const WHY_PROVOME: string[] = [
   'Provome is an early-stage company. There is no large team, no layers, and no hiding: the work you do is the product, and you will work directly with the founder.',
   'Real responsibility from the first week: the standard you set is the standard the company is measured by.',
-  'Remote within the US, organised around Indianapolis, with work judged on evidence, not on hours.',
+  'Remote within the US, organized around Indianapolis, with work judged on evidence, not on hours.',
   'We do not list salary or benefits here, because the company has not set them publicly and inventing them would break our own rule. Compensation is discussed directly and honestly with the founder during the process.',
 ];
 
 export const EQUAL_OPPORTUNITY =
-  'Provome is an equal opportunity employer. We consider every qualified applicant without regard to race, colour, religion, sex, national origin, age, disability, or any other protected characteristic, and we judge applications on the evidence of the work.';
+  'Provome is an equal opportunity employer. We consider every qualified applicant without regard to race, color, religion, sex, national origin, age, disability, or any other protected characteristic, and we judge applications on the evidence of the work.';
 
 export const TEAMS: Team[] = [
   {
@@ -81,9 +81,9 @@ export const ROLES: Role[] = [
     summary:
       'Own the scientific quality of the variant evidence engine: what it retrieves, how it weighs evidence, and when it must decline.',
     workOn: [
-      'The variant evidence engine itself — how evidence for a human rare-disease variant is retrieved, analysed in genomic context, and weighed before any answer is given.',
+      'The variant evidence engine itself — how evidence for a human rare-disease variant is retrieved, analyzed in genomic context, and weighed before any answer is given.',
       'The boundary between evidence that bears on a variant and evidence that is merely adjacent to it — a nearby variant, a related gene, a similar condition — and encode that boundary so the system respects it.',
-      'The benchmark and the frozen pilot: evaluation sets fixed before a run, results judged blind, and declines audited with the same rigour as answers.',
+      'The benchmark and the frozen pilot: evaluation sets fixed before a run, results judged blind, and declines audited with the same rigor as answers.',
       'Failure analysis. When the engine answers wrongly or declines wrongly, you find out why, and the finding goes on the record.',
     ],
     bring: [
@@ -105,25 +105,25 @@ export const ROLES: Role[] = [
       'Several years working with human variant data in research or clinical settings.',
       'Working knowledge of ACMG/AMP variant interpretation frameworks and of ClinVar.',
       'Proficiency in Python and the standard genomics toolkit, including the VCF ecosystem.',
-      'A track record of variant judgements you can defend from primary evidence.',
+      'A track record of variant judgments you can defend from primary evidence.',
     ],
     preferred: [
-      'Experience with rare-disease diagnostics or undiagnosed-disease programmes.',
+      'Experience with rare-disease diagnostics or undiagnosed-disease programs.',
       'Experience designing or running benchmark evaluations.',
       'Familiarity with the licensing terms of curated resources such as OMIM, HGMD, and COSMIC.',
     ],
     scenario:
-      'A variant has two conflicting ClinVar submissions, one Pathogenic and one VUS, and a predictor score that disagrees with both. Walk through, step by step, how you would reach a judgement, and state exactly what would make you decline to judge it at all.',
+      'A variant has two conflicting ClinVar submissions, one Pathogenic and one VUS, and a predictor score that disagrees with both. Walk through, step by step, how you would reach a judgment, and state exactly what would make you decline to judge it at all.',
   },
   {
     slug: 'computational-biologist-variant-evidence',
     team: 'science',
     title: 'Computational Biologist, Variant Evidence',
     summary:
-      'Build the analyses that turn scattered variant evidence into a judgement a researcher can trace back to its sources.',
+      'Build the analyses that turn scattered variant evidence into a judgment a researcher can trace back to its sources.',
     workOn: [
       'Evidence analysis pipelines: given a variant and a question, assemble what is actually known — and represent what is not known just as explicitly.',
-      'The gold set and the benchmark: hand-checked variant judgements that the whole company is measured against, maintained to a standard you would defend line by line.',
+      'The gold set and the benchmark: hand-checked variant judgments that the whole company is measured against, maintained to a standard you would defend line by line.',
       'Calibration work — when the system states a confidence, checking that the confidence means what it says, and fixing it when it does not.',
       'The decline map: patterns in what the evidence base cannot yet answer, turned into a picture of where the field\u2019s evidence ends.',
     ],
@@ -134,8 +134,8 @@ export const ROLES: Role[] = [
       'A taste for measurement over opinion — you settle arguments with a frozen test set, not with seniority.',
     ],
     responsibilities: [
-      'Build and maintain the evidence analysis pipelines that assemble variant evidence into traceable judgements.',
-      'Maintain the gold set: hand-check judgements, resolve disagreements, and document each decision.',
+      'Build and maintain the evidence analysis pipelines that assemble variant evidence into traceable judgments.',
+      'Maintain the gold set: hand-check judgments, resolve disagreements, and document each decision.',
       'Run calibration analyses on system confidence, and report where confidence and accuracy diverge.',
       'Produce the decline map: recurring patterns in the questions evidence cannot answer, with causes classified.',
       'Write reproducible analyses, versioned code on frozen inputs, that others can re-run to the same result.',
@@ -161,9 +161,9 @@ export const ROLES: Role[] = [
     summary:
       'Build and guard the curated knowledge layer: verified knowledge objects whose provenance a scientist can inspect.',
     workOn: [
-      'The curated knowledge layer: knowledge objects built from primary sources, each carrying its provenance — where the claim came from, under what licence, and how much it can be trusted.',
-      'Source and licence review: deciding which evidence sources the engine may rely on, and documenting the terms under which each is used.',
-      'Curation quality: spot-checks, blind re-judgement of curated items, and an honest error log when curation gets something wrong.',
+      'The curated knowledge layer: knowledge objects built from primary sources, each carrying its provenance — where the claim came from, under what license, and how much it can be trusted.',
+      'Source and license review: deciding which evidence sources the engine may rely on, and documenting the terms under which each is used.',
+      'Curation quality: spot-checks, blind re-judgment of curated items, and an honest error log when curation gets something wrong.',
       'The gap between the live literature and the curated layer — what new evidence should be promoted into it, and what should stay out.',
     ],
     bring: [
@@ -173,9 +173,9 @@ export const ROLES: Role[] = [
       'Comfort saying "not yet verified" about your own work, and meaning it as a quality standard rather than a delay.',
     ],
     responsibilities: [
-      'Curate knowledge objects from primary sources, each with its provenance, licence, and trust level recorded.',
+      'Curate knowledge objects from primary sources, each with its provenance, license, and trust level recorded.',
       'Review candidate evidence sources and record the terms under which each may be used.',
-      'Run curation quality checks, spot-checks and blind re-judgement, and maintain the curation error log.',
+      'Run curation quality checks, spot-checks and blind re-judgment, and maintain the curation error log.',
       'Track new literature and promote verified evidence into the curated layer on a regular cycle.',
       'Flag claims whose sources do not support them, and hold them out of the layer until they are resolved.',
     ],
@@ -202,7 +202,7 @@ export const ROLES: Role[] = [
     workOn: [
       'The single plugin front door for AI assistants (Claude, ChatGPT, Codex and other MCP clients): one door through which an assistant asks a variant question and receives a cited answer — or an explained decline.',
       'Retrieval over the evidence corpus and live sources: ranking, relevance filtering, and the plumbing that keeps adjacent evidence out of an answer.',
-      'Agent behaviour under the company rule — cite, verify, answer, or decline. A decline is a designed output with a reason attached, never a bare refusal.',
+      'Agent behavior under the company rule — cite, verify, answer, or decline. A decline is a designed output with a reason attached, never a bare refusal.',
       'The connection layer to other makers\u2019 tools in the ecosystem, one integration at a time, without absorbing their work into ours.',
     ],
     bring: [
@@ -214,7 +214,7 @@ export const ROLES: Role[] = [
     responsibilities: [
       'Build and maintain the MCP plugin through which AI assistants query Provome for evidence.',
       'Own retrieval quality: ranking, relevance filtering, and keeping adjacent evidence out of answers.',
-      'Implement answer-or-decline behaviour in the agent layer, with a stated reason attached to every decline.',
+      'Implement answer-or-decline behavior in the agent layer, with a stated reason attached to every decline.',
       'Evaluate agent changes against frozen sets before release, and report regressions when they appear.',
       'Build ecosystem integrations one at a time, to protocol spec, without absorbing other makers\' work.',
     ],
@@ -356,8 +356,8 @@ export const ROLES: Role[] = [
     summary:
       'Build the pipelines that keep the evidence corpus current, licensed, and traceable — from source to knowledge object.',
     workOn: [
-      'Ingestion pipelines for the evidence corpus: public variant resources and literature, landed with their licences and provenance attached, never stripped.',
-      'The transformation from raw source records to curated knowledge objects — deduplication, normalisation, and the checks that catch a source changing shape underneath us.',
+      'Ingestion pipelines for the evidence corpus: public variant resources and literature, landed with their licenses and provenance attached, never stripped.',
+      'The transformation from raw source records to curated knowledge objects — deduplication, normalization, and the checks that catch a source changing shape underneath us.',
       'Data quality as a measured thing: coverage, staleness, and disagreement between sources, reported like the benchmark reports accuracy.',
       'The unglamorous correctness work — identifiers. A variant that cannot be found because its identifier was mishandled is a wrong answer waiting to happen, and you are the person who prevents it.',
     ],
@@ -368,15 +368,15 @@ export const ROLES: Role[] = [
       'Respect for provenance: in this company, where a record came from is part of the record.',
     ],
     responsibilities: [
-      'Build ingestion pipelines for public variant resources and literature, with licence and provenance attached at landing.',
-      'Own identifier integrity: normalisation and mapping so every variant record stays findable.',
+      'Build ingestion pipelines for public variant resources and literature, with license and provenance attached at landing.',
+      'Own identifier integrity: normalization and mapping so every variant record stays findable.',
       'Detect source schema drift and silent format changes, and quarantine bad landings before they reach the corpus.',
       'Report data quality, coverage, staleness, and disagreement between sources, on a regular cycle.',
       'Keep every pipeline idempotent, observable, and re-runnable.',
     ],
     qualifications: [
       'Experience building data pipelines over messy external sources.',
-      'Strong SQL and Python, with schema design and data modelling behind them.',
+      'Strong SQL and Python, with schema design and data modeling behind them.',
       'Experience measuring and monitoring data quality.',
       'Respect for licensing and provenance in data work.',
     ],

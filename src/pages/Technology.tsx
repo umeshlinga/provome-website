@@ -10,7 +10,7 @@ export default function Technology() {
             <span className="eyebrow">Technology</span>
             <h1>Built to show its work.</h1>
             <p className="lede">
-              Provome&apos;s technology is organised around a simple requirement: every claim in an answer must be tied to its source, and the system must know when the evidence is not enough.
+              Provome&apos;s technology is organized around a simple requirement: every claim in an answer must be tied to its source, and the system must know when the evidence is not enough.
             </p>
           </div>
         </div>
@@ -43,12 +43,12 @@ export default function Technology() {
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg></div>
               <h3 className="h3">1. Scientific evidence retrieval</h3>
               <p>Provome retrieves over a large variant-evidence corpus, supplemented by live sources. Retrieval is specific to the variant and the question asked — not a general summary of a gene or a disease area.</p>
-              <p>The corpus direction is deliberate: a broad evidence base, searched precisely, so that both supporting and insufficient evidence can be recognised for what they are.</p>
+              <p>The corpus direction is deliberate: a broad evidence base, searched precisely, so that both supporting and insufficient evidence can be recognized for what they are.</p>
             </article>
             <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 3v4M16 3v4M8 17v4M16 17v4M3 8h4M3 16h4M17 8h4M17 16h4" /><rect x="8" y="8" width="8" height="8" rx="1" /></svg></div>
               <h3 className="h3">2. Genomic evidence analysis</h3>
-              <p>Retrieved evidence is analysed in genomic context: what is known about this variant, what kind of evidence it is, and whether it actually bears on the question being asked.</p>
+              <p>Retrieved evidence is analyzed in genomic context: what is known about this variant, what kind of evidence it is, and whether it actually bears on the question being asked.</p>
               <p>Evidence that is merely adjacent — about a nearby variant, a related gene, or a similar condition — is not treated as evidence for this variant.</p>
             </article>
             <article className="card">
@@ -94,7 +94,7 @@ export default function Technology() {
                 <li>Live sources checked alongside the corpus</li>
                 <li>Curated knowledge objects with recorded provenance</li>
                 <li>Every claim tied to its source — no unattributed statements</li>
-                <li>Insufficient evidence recognised as a result, not a failure</li>
+                <li>Insufficient evidence recognized as a result, not a failure</li>
               </ul>
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function Technology() {
           <div className="section-head reveal">
             <span className="eyebrow">The underlying model</span>
             <h2 className="h2">Named precisely, credited precisely.</h2>
-            <p className="lede">Provome&apos;s pipeline includes an underlying variant-effect model, vus-evidence-agent. Its discrimination on its own evaluation is AUROC 0.9705.</p>
+            <p className="lede">Provome&apos;s pipeline includes an underlying variant-effect model, vus-evidence-agent. The production configuration — a no-REVEL ensemble, the configuration Provome actually serves — scores AUROC 0.958 on its own evaluation. A research variant with REVEL scores 0.9705 (not the production model).</p>
           </div>
           <div className="callout violet reveal">
             <p>That AUROC belongs to the underlying variant-effect model — not to the answer gate. The gate is judged by different measures: whether its answers are correct, and whether its declines are correct. Those results are reported on the Research page, separately and on their own terms.</p>

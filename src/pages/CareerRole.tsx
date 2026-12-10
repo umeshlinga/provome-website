@@ -58,7 +58,7 @@ export default function CareerRole({ role }: { role: Role }) {
           </div>
 
           <div className="reveal" style={{ marginBottom: 56 }}>
-            <span className="eyebrow">The bar</span>
+            <span className="eyebrow">Requirements</span>
             <h2 className="h2 role-h2">Qualifications</h2>
             <ul className="checklist roomy">
               {role.qualifications.map((item) => (

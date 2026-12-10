@@ -14,7 +14,7 @@ const Q3_LABEL =
   'Saying no \u2014 Tell us about a time you told a team, a PI, or a customer that the evidence was not there, when they wanted an answer. What did you actually say, and what happened next?';
 
 const QUESTIONS_INTRO =
-  'Answer in your own words, from your own work. Specifics only: generic answers are easy to spot, and they end the application.';
+  'Answer in your own words, from your own work. Specifics only: generic answers are easy to spot.';
 
 export default function CareerApply({ slug }: { slug: string }) {
   const subjectRef = useRef<HTMLInputElement>(null);
@@ -165,20 +165,25 @@ export default function CareerApply({ slug }: { slug: string }) {
                     </select>
                   </div>
                   <div className="field">
-                    <label htmlFor="f-auth">Work authorization *</label>
-                    <select id="f-auth" name="Work authorization" required defaultValue="">
+                    <label htmlFor="f-auth">Are you currently authorized to work in the United States? *</label>
+                    <select id="f-auth" name="Authorized to work in US" required defaultValue="">
                       <option value="" disabled>
                         Select…
                       </option>
-                      <option value="I am authorized to work in the United States">
-                        I am authorized to work in the United States
-                      </option>
-                      <option value="I will require sponsorship">
-                        I will require sponsorship
-                      </option>
-                      <option value="Other">Other</option>
+                      <option value="Yes">Yes</option>
+                      <option value="No">No</option>
                     </select>
                   </div>
+                </div>
+                <div className="field">
+                  <label htmlFor="f-sponsorship">Will you now or in the future require employment visa sponsorship? *</label>
+                  <select id="f-sponsorship" name="Will require sponsorship" required defaultValue="">
+                    <option value="" disabled>
+                      Select…
+                    </option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
                 </div>
               </div>
             </div>
@@ -196,7 +201,7 @@ export default function CareerApply({ slug }: { slug: string }) {
                     accept=".pdf,.doc,.docx"
                     required
                   />
-                  <p className="hint">PDF preferred, max about 5 MB</p>
+                  <p className="hint">PDF preferred. Maximum file size: 5 MB</p>
                 </div>
                 <div className="field">
                   <label htmlFor="f-cover-letter">Cover letter</label>
@@ -252,6 +257,16 @@ export default function CareerApply({ slug }: { slug: string }) {
               <label htmlFor="f-confirm">
                 I confirm these answers are my own work and describe my own experience.
               </label>
+            </div>
+
+            <div className="callout" style={{ marginBottom: 26 }}>
+              <p>
+                <strong>How your application is handled.</strong> Your answers and resume
+                are sent to Provome&rsquo;s founder by email through FormSubmit, a
+                form-delivery service, and are used only to evaluate your application.
+                Nothing is posted publicly, sold, or shared. Do not include patient
+                information or any data you do not own.
+              </p>
             </div>
 
             <button type="submit" className="btn btn-primary">

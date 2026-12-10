@@ -1,6 +1,8 @@
-import { Suspense, lazy, type CSSProperties } from 'react';
+import { Suspense, lazy, useMemo, type CSSProperties } from 'react';
 import { VisualBand } from '../components/VisualBand';
 import { LiveVideo } from '../components/LiveVideo';
+import { SceneBoundary } from '../components/SceneBoundary';
+import { supportsWebGL } from '../three/webgl';
 
 const MEDIA = '/provome-website/media';
 
@@ -82,7 +84,7 @@ function Hero() {
             molecular research, built on real scientific evidence.
           </p>
           <div className="hero-actions">
-            <a className="btn btn-primary" href="#/research">
+            <a className="btn btn-primary" href="#/platform">
               Try Provome
               <ArrowUpRight />
             </a>
@@ -173,31 +175,39 @@ function Benchmark() {
             </div>
             <div className="stat">
               <div className="num">
-                92.1<em>%</em>
+                100<em>%</em>
               </div>
-              <div className="label">Accuracy on the variants the system chose to answer</div>
-              <div className="sub">10,359 answered of 27,742 evaluated.</div>
+              <div className="label">Accuracy on the gold set — every answered variant correct</div>
+              <div className="sub">
+                81 of 81 answered correctly; 10,373 answered of 27,742 evaluated on the full
+                benchmark.
+              </div>
             </div>
             <div className="stat">
               <div className="num">
                 100<em>%</em>
               </div>
-              <div className="label">Decline precision on the benchmark</div>
+              <div className="label">Decline precision on the gold set</div>
               <div className="sub">
-                17,383 declines — every decline was a question the evidence could not support.
+                142 of 142 declines correct; 17,375 declines on the full benchmark — every
+                decline was a question the evidence could not support.
               </div>
             </div>
             <div className="stat">
-              <div className="num">0.0248</div>
-              <div className="label">Calibration error (ECE)</div>
-              <div className="sub">When Provome states a confidence, the confidence means it.</div>
+              <div className="num">0.017</div>
+              <div className="label">Calibration error (ECE) — production no-REVEL model</div>
+              <div className="sub">
+                On the canonical benchmark, predicted confidence closely matched observed
+                accuracy (expected calibration error 0.017).
+              </div>
             </div>
           </div>
           <div className="callout reveal" style={{ marginTop: 26 }}>
             <strong>The gold set:</strong> on a hand-checked set of 223 variants, Provome answered 81
-            and got all 81 right — and declined 142, every one correctly. The underlying variant-effect
-            model (vus-evidence-agent) scores AUROC 0.9705; the gate above it decides whether an
-            answer may be given at all.
+            and got all 81 right — and declined 142, every one correctly. The production model
+            behind the gate (vus-evidence-agent, a no-REVEL ensemble) scores AUROC 0.958; a
+            research variant with REVEL scores 0.9705 (not the production model). The gate above
+            the model decides whether an answer may be given at all.
           </div>
         </div>
       </div>
@@ -291,6 +301,9 @@ function Workflow() {
 }
 
 function Pilot() {
+  // The 3D scene is decoration. If WebGL is unavailable it must never
+  // mount — the static poster stands in its place.
+  const webglOk = useMemo(() => supportsWebGL(), []);
   return (
     <section className="section silver" aria-label="The frozen pilot">
       <div className="wrap">
@@ -311,6 +324,10 @@ function Pilot() {
               <li>For most of the rest, the published evidence simply does not exist yet: 2,368 papers pulled, 8 passed relevance.</li>
               <li>A system that would rather say nothing than say something wrong is the whole point.</li>
             </ul>
+            <p style={{ marginTop: 18 }}>
+              Not all 239 declines were evidence judgments: 118 variants were never found
+              because of a lookup defect, disclosed in full on the Research page.
+            </p>
             <div style={{ marginTop: 28 }}>
               <a className="btn btn-violet" href="#/research">
                 See how we test
@@ -318,17 +335,35 @@ function Pilot() {
             </div>
           </div>
           <div className="visual reveal" aria-label="Evidence network visualization">
-            <Suspense
-              fallback={
-                <img
-                  src="/provome-website/media/hero-dna-poster.webp"
-                  alt=""
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
-              }
-            >
-              <EvidenceNetworkScene />
-            </Suspense>
+            {webglOk ? (
+              <SceneBoundary
+                fallback={
+                  <img
+                    src="/provome-website/media/hero-dna-poster.webp"
+                    alt=""
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                }
+              >
+                <Suspense
+                  fallback={
+                    <img
+                      src="/provome-website/media/hero-dna-poster.webp"
+                      alt=""
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                    />
+                  }
+                >
+                  <EvidenceNetworkScene />
+                </Suspense>
+              </SceneBoundary>
+            ) : (
+              <img
+                src="/provome-website/media/hero-dna-poster.webp"
+                alt=""
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            )}
             <p
               className="art-note"
               style={{ position: 'absolute', left: 16, bottom: 10, margin: 0 }}
