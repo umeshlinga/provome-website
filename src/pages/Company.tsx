@@ -35,7 +35,7 @@ export default function Company() {
           <div className="section-head reveal">
             <span className="eyebrow">Why rare disease</span>
             <h2 className="h2">Where evidence discipline matters most.</h2>
-            <p className="lede">Rare-disease variant questions are exactly the questions where a fluent, unsupported answer does the most harm — and where an honest decline, with a map of what is missing, does real good.</p>
+            <p className="lede">Rare-disease variant questions are exactly the questions where a fluent, unsupported answer does the most harm — and where an honest decline, with a map of what is missing, helps researchers identify gaps in evidence.</p>
           </div>
           <div className="grid cols-3 reveal">
             <article className="card">
@@ -73,12 +73,12 @@ export default function Company() {
             <article className="card">
               <span className="eyebrow">02 — The engine</span>
               <h3 className="h3">Retrieval, verification, and the decline gate</h3>
-              <p>The engine retrieves evidence specific to a variant, analyses it in genomic context, traces every claim to its source, and holds a gate: when the evidence is not enough, the answer is a decline with the missing proof named.</p>
+              <p>The engine retrieves evidence specific to a variant, analyzes it in genomic context, traces every claim to its source, and applies a verification gate: when the evidence is not enough, the answer is a decline with the missing proof named.</p>
             </article>
             <article className="card">
               <span className="eyebrow">03 — The front door</span>
               <h3 className="h3">One plugin for AI assistants</h3>
-              <p>All of it reaches scientists through a single plugin front door for AI assistants — one place where a variant question gets a cited answer or an explained decline, instead of a confident paragraph.</p>
+              <p>We are developing a single plugin for AI assistants, intended to return a cited answer or an explained decline. It is not publicly available yet.</p>
             </article>
             <article className="card">
               <span className="eyebrow">04 — The proof</span>
