@@ -14,7 +14,7 @@ const Q3_LABEL =
   'Saying no \u2014 Tell us about a time you told a team, a PI, or a customer that the evidence was not there, when they wanted an answer. What did you actually say, and what happened next?';
 
 const QUESTIONS_INTRO =
-  'Answer in your own words, from your own work. Specifics only: generic answers are easy to spot.';
+  'Please answer in your own words and use concrete examples from your own work.';
 
 export default function CareerApply({ slug }: { slug: string }) {
   const subjectRef = useRef<HTMLInputElement>(null);
@@ -44,7 +44,17 @@ export default function CareerApply({ slug }: { slug: string }) {
   const scenario = isGeneral ? GENERAL_SCENARIO : role!.scenario;
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    const name = String(new FormData(e.currentTarget).get('Full name') ?? '').trim();
+    const form = e.currentTarget;
+    for (const input of Array.from(form.querySelectorAll<HTMLInputElement>('input[type="file"]'))) {
+      const file = input.files?.[0];
+      if (file && (file.size > 5_000_000 || !/\.(pdf|docx?)$/i.test(file.name))) {
+        e.preventDefault();
+        input.setCustomValidity('Choose a PDF, DOC or DOCX file no larger than 5 MB.');
+        input.reportValidity();
+        return;
+      }
+    }
+    const name = String(new FormData(form).get('Full name') ?? '').trim();
     if (subjectRef.current) {
       subjectRef.current.value = `Application \u2014 ${title}${name ? ` \u2014 ${name}` : ''}`;
     }
@@ -190,7 +200,7 @@ export default function CareerApply({ slug }: { slug: string }) {
 
             <div className="form-section">
               <span className="eyebrow">Your documents</span>
-              <h2 className="h2 role-h2">Resume and cover</h2>
+              <h2 className="h2 role-h2">Resume and cover letter</h2>
               <div style={{ marginTop: 30 }}>
                 <div className="field">
                   <label htmlFor="f-resume">Resume *</label>
@@ -199,6 +209,7 @@ export default function CareerApply({ slug }: { slug: string }) {
                     type="file"
                     name="Resume"
                     accept=".pdf,.doc,.docx"
+                    onChange={(e) => e.currentTarget.setCustomValidity('')}
                     required
                   />
                   <p className="hint">PDF preferred. Maximum file size: 5 MB</p>
@@ -210,6 +221,7 @@ export default function CareerApply({ slug }: { slug: string }) {
                     type="file"
                     name="Cover letter"
                     accept=".pdf,.doc,.docx"
+                    onChange={(e) => e.currentTarget.setCustomValidity('')}
                   />
                 </div>
                 <div className="field">
@@ -264,7 +276,7 @@ export default function CareerApply({ slug }: { slug: string }) {
                 <strong>How your application is handled.</strong> Your answers and resume
                 are sent to Provome&rsquo;s founder by email through FormSubmit, a
                 form-delivery service, and are used only to evaluate your application.
-                Nothing is posted publicly, sold, or shared. Do not include patient
+                Applications are not posted publicly or sold. FormSubmit processes the submission. See the <a href="#/privacy">privacy notice</a> for deletion requests. Do not include patient
                 information or any data you do not own.
               </p>
             </div>
