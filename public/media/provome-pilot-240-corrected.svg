@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+<title id="title">The 240-variant pilot</title><desc id="desc">1 correct answer, 118 lookup failures, 121 found but declined, zero wrong answers.</desc>
+<rect width="1200" height="750" fill="#fff"/><g font-family="Arial, sans-serif" fill="#141419" text-anchor="middle">
+<text x="600" y="100" font-size="42" font-weight="bold">The 240-variant pilot</text><path d="M130 130H1070" stroke="#6553b5" stroke-width="4"/>
+<rect x="80" y="175" width="330" height="345" rx="18" fill="#f5f7fa" stroke="#d7dce5"/><rect x="435" y="175" width="330" height="345" rx="18" fill="#f5f7fa" stroke="#d7dce5"/><rect x="790" y="175" width="330" height="345" rx="18" fill="#f5f7fa" stroke="#d7dce5"/>
+<text x="245" y="285" font-size="84" font-weight="bold" fill="#195c3a">1</text><text x="245" y="345" font-size="27" font-weight="bold">CORRECT ANSWER</text><text x="245" y="395" font-size="23">ACTB variant</text><text x="245" y="433" font-size="23">0.42% of pilot</text>
+<text x="600" y="285" font-size="84" font-weight="bold" fill="#a44a2e">118</text><text x="600" y="345" font-size="27" font-weight="bold">LOOKUP FAILURES</text><text x="600" y="395" font-size="23">Records not found</text><text x="600" y="433" font-size="23">49.17% of pilot</text>
+<text x="955" y="285" font-size="84" font-weight="bold" fill="#6553b5">121</text><text x="955" y="345" font-size="27" font-weight="bold">FOUND, DECLINED</text><text x="955" y="395" font-size="23">Evidence did not pass</text><text x="955" y="433" font-size="23">50.42% of pilot</text>
+<text x="600" y="594" font-size="29" font-weight="bold">Zero incorrect answers · 239 total declines</text><text x="600" y="641" font-size="24">Retrieval failures are not evidence judgments.</text><text x="600" y="685" font-size="21" fill="#566174">Frozen pilot · engine v0.31 · research use only</text></g></svg>
