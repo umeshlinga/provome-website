@@ -266,7 +266,7 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
   '/privacy': {
     title: 'Privacy — Provome',
     description:
-      'Provome\u2019s privacy notice: this site collects nothing about its visitors and sets no tracking cookies; job applications are processed by FormSubmit and emailed to the founder, for hiring evaluation only.',
+      'Provome\u2019s privacy notice: this site sets no tracking cookies and runs no analytics or advertising trackers; the hosting provider keeps standard server logs; job applications are processed by FormSubmit and emailed to the founder, for hiring evaluation only.',
   },
 };
 
