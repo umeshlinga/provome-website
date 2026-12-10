@@ -2,9 +2,10 @@
    PROVOME 4.0 — design system
    Bright premium scientific aesthetic.
    Palette: white / soft silver / crystal blue / electric violet / charcoal
-   Accent: electric violet and crystal blue throughout. The only green
-   anywhere on the site lives inside the logo artwork itself (nav +
-   footer brand mark) — no UI element, chart, or scene uses green.
+   Accent: electric violet and crystal blue throughout. No UI element,
+   chart, or scene uses green. The brand mark (nav + footer) is the
+   founder's translucent icy-glass DNA-and-check logo in crystal and
+   violet tones.
    ============================================================ */
 
 :root {
@@ -269,9 +270,14 @@ h4 {
 }
 
 .brand img {
-  width: 36px;
-  height: 36px;
+  width: auto;
+  height: 46px;
   object-fit: contain;
+  /* The glass mark is translucent ice; the faintest crystal tint sits
+     behind it so it reads clearly against the white nav. */
+  background: linear-gradient(155deg, rgba(220, 232, 255, 0.6), rgba(239, 234, 255, 0.28));
+  border-radius: 11px;
+  box-shadow: inset 0 0 0 1px rgba(118, 85, 245, 0.08);
 }
 
 .nav-links {
@@ -1419,8 +1425,8 @@ h4 {
 }
 
 .footer-brand img {
-  width: 32px;
-  height: 32px;
+  width: auto;
+  height: 40px;
   object-fit: contain;
 }
 

@@ -6,6 +6,14 @@ The Provome logo files in `public/brand/` (and the favicons in `public/`) are th
 company's own canonical brand assets, copied from the founder's brand library.
 © Provome. All rights reserved.
 
+**Current mark (founder-chosen, December 2026):** a translucent icy-glass DNA
+helix sweeping into a check mark, in crystal/violet tones
+(`assets-source/provome-logo-glass-dna.png`, original as supplied;
+`public/brand/provome-logo-glass.png` / `.webp`, trimmed production versions).
+It replaced the earlier green tick/DNA logo everywhere (nav, footer, favicons,
+OG share image). The retired green files are kept for history in
+`assets-source/brand-history/` and no longer ship.
+
 ## Approved design artwork (user-supplied, December 2026)
 
 The homepage redesign follows the founder's approved design mockup
