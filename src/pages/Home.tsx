@@ -30,7 +30,7 @@ function ArrowUpRight() {
 
 const CHIPS = [
   {
-    label: 'Genomics',
+    label: 'Genomics · current',
     icon: (
       <>
         <path d="M8 3v18M16 3v18" />
@@ -39,7 +39,7 @@ const CHIPS = [
     ),
   },
   {
-    label: 'Proteomics',
+    label: 'Proteomics · future',
     icon: (
       <>
         <circle cx="7" cy="7" r="2.5" />
@@ -50,7 +50,7 @@ const CHIPS = [
     ),
   },
   {
-    label: 'Multi-omics',
+    label: 'Multi-omics · future',
     icon: (
       <>
         <path d="m12 3 9 5-9 5-9-5 9-5Z" />
@@ -79,13 +79,13 @@ function Hero() {
             Turn biological data into verifiable <span className="violet-text">knowledge.</span>
           </h1>
           <p className="lede">
-            {'Provome is an AI platform for genomics and '}
+            {'Provome is an AI platform for human rare-disease '}
             <br className="lede-break" />
-            molecular research, built on real scientific evidence.
+            variant research, built on real scientific evidence.
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#/platform">
-              Try Provome
+              Explore Provome
               <ArrowUpRight />
             </a>
             <a className="btn btn-ghost" href="#/technology">
@@ -171,7 +171,7 @@ function Benchmark() {
           <div className="stats side-stats reveal">
             <div className="stat">
               <div className="num">27,748</div>
-              <div className="label">Variants evaluated in the public benchmark</div>
+              <div className="label">Evaluations run</div>
               <div className="sub">27,742 distinct variants</div>
             </div>
             <div className="stat">
@@ -190,8 +190,7 @@ function Benchmark() {
               </div>
               <div className="label">Decline precision on the gold set</div>
               <div className="sub">
-                142 of 142 declines correct; 17,375 declines on the full benchmark — every
-                decline was a question the evidence could not support.
+                142 of 142 declines correct on the gold set; 17,375 declines on the full benchmark.
               </div>
             </div>
             <div className="stat">
@@ -251,8 +250,7 @@ function Workflow() {
             <div className="step-num">Step 01 — Ask</div>
             <h3 className="h3">Ask about a variant</h3>
             <p>
-              A scientist, or an AI assistant through the Provome plugin, asks what is known about
-              a human variant.
+              A scientist asks what is known about a human variant. An AI assistant integration is in development.
             </p>
           </div>
           <div className="step">
@@ -322,7 +320,7 @@ function Pilot() {
             </p>
             <ul className="checklist">
               <li>118 variants were never found by the lookup — a defect we found, fixed, and disclosed.</li>
-              <li>For most of the rest, the published evidence simply does not exist yet: 2,368 papers pulled, 8 passed relevance.</li>
+              <li>121 variants were found but declined because evidence did not connect or pass verification; 2,368 papers retrieved, 8 passed relevance.</li>
               <li>A system that would rather say nothing than say something wrong is the whole point.</li>
             </ul>
             <p style={{ marginTop: 18 }}>
@@ -419,7 +417,7 @@ function Mission() {
             About the company
           </a>
           <a className="btn btn-ghost" href="#/developers">
-            Build with the plugin
+            Explore planned integrations
           </a>
         </div>
         <p className="art-note reveal" style={{ marginTop: 26 }}>
