@@ -42,8 +42,8 @@ export default function Technology() {
             <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg></div>
               <h3 className="h3">1. Scientific evidence retrieval</h3>
-              <p>Provome retrieves over a large variant-evidence corpus, supplemented by live sources. Retrieval is specific to the variant and the question asked — not a general summary of a gene or a disease area.</p>
-              <p>The corpus direction is deliberate: a broad evidence base, searched precisely, so that both supporting and insufficient evidence can be recognized for what they are.</p>
+              <p>Provome searches a large variant-evidence corpus, supplemented by live sources. Retrieval is specific to the variant and the question asked — not a general summary of a gene or a disease area.</p>
+              <p>The corpus is designed for precise retrieval across a broad evidence base, so the engine can identify both supporting evidence and gaps.</p>
             </article>
             <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 3v4M16 3v4M8 17v4M16 17v4M3 8h4M3 16h4M17 8h4M17 16h4" /><rect x="8" y="8" width="8" height="8" rx="1" /></svg></div>
@@ -86,7 +86,7 @@ export default function Technology() {
               <span className="eyebrow">The evidence layer</span>
               <h2 className="h2">A corpus, plus live sources.</h2>
               <p className="lede">Variant knowledge changes. A static snapshot, however large, goes stale — so Provome combines retrieval over a large variant-evidence corpus with live sources at question time.</p>
-              <p>Alongside retrieval, Provome maintains a curated knowledge layer: knowledge objects with provenance, written in an Open Knowledge Format-style structure of markdown and YAML. Each object records where its knowledge came from, so curated knowledge carries the same traceability standard as retrieved evidence.</p>
+              <p>Alongside retrieval, Provome maintains a curated knowledge layer: knowledge objects with provenance, written in an Open Knowledge Format-style structure of Markdown and YAML. Each object records where its knowledge came from, so curated knowledge carries the same traceability standard as retrieved evidence.</p>
             </div>
             <div className="visual glassy">
               <ul className="checklist">
