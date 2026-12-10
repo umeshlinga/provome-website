@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 // On Vercel the same build is served from the domain root.
 export default defineConfig({
   plugins: [react()],
-  base: process.env.VERCEL ? '/' : '/provome-website/',
+  base: process.env.VERCEL || process.env.NETLIFY ? '/' : '/provome-website/',
   build: {
     outDir: 'dist',
     sourcemap: false,
