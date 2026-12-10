@@ -6,7 +6,7 @@ export default function Developers() {
           <span className="eyebrow">Developers</span>
           <h1>Ask Provome from the tools you already build with.</h1>
           <p className="lede">
-            Provome&apos;s variant-evidence engine is exposed via an API and an MCP connector, so AI assistants and research tools can ask variant questions and receive cited answers — or explained declines.
+            Provome is developing API and MCP integrations to let AI assistants and research tools ask variant questions and receive cited answers or explained declines.
           </p>
           <p className="lede">
             <strong>Status:</strong> the API and MCP connector are in development. The examples on this page are illustrative, not a live specification, and no public endpoint exists yet.
@@ -24,13 +24,13 @@ export default function Developers() {
             <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6" /></svg></div>
               <h3 className="h3">API</h3>
-              <p>Research tools and pipelines can query the variant-evidence engine programmatically: submit a variant question, and receive a structured result — an answer with its evidence and citations, or a decline with its explanation.</p>
-              <p>Because the result is structured, downstream tools can display the citations, log the decline reasoning, or route unanswered questions for human review instead of guessing.</p>
+              <p>The planned API will let research tools and pipelines query the variant-evidence engine programmatically: submit a variant question, and receive a structured result — an answer with its evidence and citations, or a decline with its explanation.</p>
+              <p>Because the result is structured, downstream tools will be able to display the citations, log the decline reasoning, or route unanswered questions for human review instead of guessing.</p>
             </article>
             <article className="card">
               <div className="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></svg></div>
               <h3 className="h3">MCP connector</h3>
-              <p>Through an MCP connector, AI assistants — Claude and ChatGPT-class tools — can ask Provome variant questions in the course of a conversation and bring back cited answers or explained declines.</p>
+              <p>The planned MCP connector is intended to let AI assistants, including Claude and ChatGPT-class tools, ask Provome variant questions in the course of a conversation and bring back cited answers or explained declines.</p>
               <p>Provome is being built as one plugin for AI directories: a single front door, so assistants connect to one Provome, with one evidence standard, rather than to a collection of separate tools.</p>
             </article>
           </div>
@@ -92,8 +92,8 @@ export default function Developers() {
             <div>
               <span className="eyebrow">Knowledge layer</span>
               <h2 className="h2">Curated knowledge, with provenance.</h2>
-              <p className="lede">Provome&apos;s knowledge layer uses curated knowledge objects with provenance — Open Knowledge Format-style markdown with YAML frontmatter.</p>
-              <p>Each object is a readable document, not an opaque record: the knowledge itself in markdown, and structured frontmatter recording its provenance and trust signals. That makes the curated layer inspectable and reviewable by humans, in the same spirit as the citations attached to every answer.</p>
+              <p className="lede">Provome&apos;s knowledge layer uses curated knowledge objects with provenance — Open Knowledge Format-style Markdown with YAML frontmatter.</p>
+              <p>Each object is a readable document, not an opaque record: the knowledge itself in Markdown, and structured frontmatter recording its provenance and trust signals. That makes the curated layer inspectable and reviewable by humans, in the same spirit as the citations attached to every answer.</p>
             </div>
             <div className="visual">
               <ul className="checklist">
