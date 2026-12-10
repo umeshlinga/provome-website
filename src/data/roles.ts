@@ -23,6 +23,7 @@ export type Role = {
   summary: string;
   workOn: string[];
   bring: string[];
+  responsibilities: string[];
 };
 
 export const LOCATION = 'Indianapolis, IN · Remote (US)';
@@ -75,6 +76,14 @@ export const ROLES: Role[] = [
       'Enough computational skill to work directly with the engine and its evaluations — Python and the standard genomics toolkit.',
       'The instinct this company is built on: you would rather say "the evidence is not there" than produce a confident answer that cannot be checked.',
     ],
+    responsibilities: [
+      'Own the scientific standard for variant evidence: review engine answers and declines, and sign off on their quality.',
+      'Define evidence inclusion and weighting rules for the engine, and document the reasoning behind each rule.',
+      'Lead failure analysis on wrong answers and wrong declines; write the findings into the record and drive the fixes.',
+      'Design and maintain the frozen evaluation sets and blind judging behind the benchmark and the pilot.',
+      'Review new evidence sources for scientific validity before they enter the corpus.',
+      'Represent the science in pilot conversations with research labs.',
+    ],
   },
   {
     slug: 'computational-biologist-variant-evidence',
@@ -93,6 +102,13 @@ export const ROLES: Role[] = [
       'Care with statistics: calibration, error rates, and the difference between a model being confident and being right.',
       'Experience with genomic data formats, public variant resources, and reproducible analysis (versioned code, frozen inputs, documented runs).',
       'A taste for measurement over opinion — you settle arguments with a frozen test set, not with seniority.',
+    ],
+    responsibilities: [
+      'Build and maintain the evidence analysis pipelines that assemble variant evidence into traceable judgements.',
+      'Maintain the gold set: hand-check judgements, resolve disagreements, and document each decision.',
+      'Run calibration analyses on system confidence, and report where confidence and accuracy diverge.',
+      'Produce the decline map: recurring patterns in the questions evidence cannot answer, with causes classified.',
+      'Write reproducible analyses, versioned code on frozen inputs, that others can re-run to the same result.',
     ],
   },
   {
@@ -113,6 +129,13 @@ export const ROLES: Role[] = [
       'Working familiarity with structured knowledge formats and the patience to keep metadata honest.',
       'Comfort saying "not yet verified" about your own work, and meaning it as a quality standard rather than a delay.',
     ],
+    responsibilities: [
+      'Curate knowledge objects from primary sources, each with its provenance, licence, and trust level recorded.',
+      'Review candidate evidence sources and record the terms under which each may be used.',
+      'Run curation quality checks, spot-checks and blind re-judgement, and maintain the curation error log.',
+      'Track new literature and promote verified evidence into the curated layer on a regular cycle.',
+      'Flag claims whose sources do not support them, and hold them out of the layer until they are resolved.',
+    ],
   },
   {
     slug: 'ai-ml-engineer-llm-agents-rag',
@@ -131,6 +154,13 @@ export const ROLES: Role[] = [
       'Real MCP or plugin integration work, or the demonstrated ability to build to a protocol spec precisely.',
       'Evaluation habits: you have measured an LLM system against a frozen set and reported the bad numbers alongside the good ones.',
       'Respect for the domain: the output of your system lands in front of scientists, and a fluent wrong answer is the one result we do not ship.',
+    ],
+    responsibilities: [
+      'Build and maintain the MCP plugin through which AI assistants query Provome for evidence.',
+      'Own retrieval quality: ranking, relevance filtering, and keeping adjacent evidence out of answers.',
+      'Implement answer-or-decline behaviour in the agent layer, with a stated reason attached to every decline.',
+      'Evaluate agent changes against frozen sets before release, and report regressions when they appear.',
+      'Build ecosystem integrations one at a time, to protocol spec, without absorbing other makers\' work.',
     ],
   },
   {
@@ -151,6 +181,13 @@ export const ROLES: Role[] = [
       'The engineering skill to build evaluation harnesses that other people can re-run and get the same numbers.',
       'A publisher\u2019s honesty: the benchmark is a public, falsifiable commitment, and you are comfortable being measured by it.',
     ],
+    responsibilities: [
+      'Own the public benchmark: its frozen sets, its scoring code, and its release discipline.',
+      'Build blind judging workflows, including citation-fidelity checks on answered items.',
+      'Track and report decline precision, calibration, and accuracy together in every evaluation.',
+      'Run the pilot measurement programme and maintain its hesitation and failure logs.',
+      'Publish evaluation methodology so outside researchers can reproduce the numbers.',
+    ],
   },
   {
     slug: 'software-engineer-platform',
@@ -169,6 +206,13 @@ export const ROLES: Role[] = [
       'Care with access control and audit trails — you think about who can see what, and you log it.',
       'Comfort across the stack of a small company: some days it is an API, some days it is a storage migration, some days it is a queue that will not drain.',
       'A foundation-first instinct: you fix the basement before building on top of it, and you say so when the basement is the problem.',
+    ],
+    responsibilities: [
+      'Build and operate the services that store and serve the multi-million-record evidence corpus.',
+      'Own access control and audit logging across pilot and corpus infrastructure.',
+      'Maintain the knowledge-object storage layer: versioned, inspectable, and backed up.',
+      'Monitor the reliability of the question-to-answer path and fix infrastructure failures at the root.',
+      'Keep deployment and recovery procedures documented and tested.',
     ],
   },
   {
@@ -189,6 +233,13 @@ export const ROLES: Role[] = [
       'Accessibility and performance as defaults, not tickets — keyboard paths, reduced motion, and pages that stay fast on ordinary hardware.',
       'Ownership of the whole surface: if a scientist cannot tell what an answer rests on, that is a product bug, and it is yours.',
     ],
+    responsibilities: [
+      'Build the result dossier interface: answers and declines with evidence inspectable claim by claim.',
+      'Build the pilot submission and delivery experience for research labs.',
+      'Maintain the public website and benchmark pages to the site\'s accessibility and performance standard.',
+      'Instrument product usage with restraint, and review it with the founder on a regular cycle.',
+      'Treat any bug that hides what an answer rests on as a first-priority fix.',
+    ],
   },
   {
     slug: 'data-engineer-scientific-data',
@@ -208,6 +259,13 @@ export const ROLES: Role[] = [
       'Pipeline craft: idempotent, observable, re-runnable jobs whose outputs another engineer can verify.',
       'Respect for provenance: in this company, where a record came from is part of the record.',
     ],
+    responsibilities: [
+      'Build ingestion pipelines for public variant resources and literature, with licence and provenance attached at landing.',
+      'Own identifier integrity: normalisation and mapping so every variant record stays findable.',
+      'Detect source schema drift and silent format changes, and quarantine bad landings before they reach the corpus.',
+      'Report data quality, coverage, staleness, and disagreement between sources, on a regular cycle.',
+      'Keep every pipeline idempotent, observable, and re-runnable.',
+    ],
   },
   {
     slug: 'product-designer-scientific-tools',
@@ -226,6 +284,13 @@ export const ROLES: Role[] = [
       'A portfolio that shows restraint: you know when the bravest design decision is a plain sentence and a clear source.',
       'Systems thinking: components, states, and edge cases (including the state that says "we don\u2019t know") designed as first-class citizens.',
       'Alignment with the house rule: design here serves verification. If a visual makes an answer feel more certain than its evidence, the visual is wrong.',
+    ],
+    responsibilities: [
+      'Design the answer and decline experiences so evidence can be inspected claim by claim.',
+      'Maintain the design system across product and site, with the "we don\'t know" state designed as a first-class citizen.',
+      'Design scientific visualisations that never claim more than the data under them.',
+      'Run design sessions with pilot scientists, and turn what they hesitate over into the design agenda.',
+      'Audit shipped surfaces for any visual that makes an answer feel more certain than its evidence.',
     ],
   },
 ];

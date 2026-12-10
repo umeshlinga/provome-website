@@ -38,6 +38,16 @@ export default function CareerRole({ role }: { role: Role }) {
 
       <section className="section">
         <div className="wrap">
+          <div className="reveal" style={{ marginBottom: 56 }}>
+            <span className="eyebrow">The role</span>
+            <h2 className="h2 role-h2">Responsibilities</h2>
+            <ul className="checklist roomy">
+              {role.responsibilities.map((item) => (
+                <li key={item.slice(0, 32)}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
           <div className="role-detail-grid">
             <div className="reveal">
               <span className="eyebrow">The work</span>
