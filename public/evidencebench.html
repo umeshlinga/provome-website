@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Provome — EvidenceBench Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --ink2:#3d3d3d;
+    --muted:#767676;
+    --line:#e4e4e4;
+    --line-dark:#111111;
+    --purple:#5b4bd6;
+    --red:#b42318;
+    --bar-black:#161616;
+    --bar-mid:#a9a9a9;
+    --bar-light:#d8d8d8;
+    --track:#f1f1f1;
+    --bottom-padding:0px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:"Source Serif 4",Georgia,"Times New Roman",serif}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  button,[role="button"],a.btn{min-height:2.75rem}
+  ::selection{background:#ececec}
+  a{color:var(--ink)}
+  .textlink{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#bdbdbd}
+  .textlink:hover{color:var(--purple);text-decoration-color:var(--purple)}
+
+  /* ---------- top chrome ---------- */
+  #progress{position:fixed;top:0;left:0;height:3px;background:var(--ink);width:0;z-index:60}
+  header.top{
+    position:sticky;top:0;z-index:50;background:#fff;
+    border-bottom:1px solid var(--line);
+  }
+  .top-in{max-width:1180px;margin:0 auto;padding:.5rem 1rem;display:flex;align-items:center;gap:.7rem;flex-wrap:nowrap}
+  .brand{font-family:"Source Serif 4",Georgia,serif;font-weight:700;letter-spacing:-.01em;font-size:1.15rem;white-space:nowrap;line-height:1.1}
+  .brand .dot{color:var(--purple)}
+  .brand small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:.15rem}
+  nav.sections{display:flex;gap:0;margin-left:auto;flex:1 1 auto;justify-content:flex-end;min-width:0}
+  nav.sections a{
+    color:var(--ink2);text-decoration:none;font-size:.74rem;font-weight:600;letter-spacing:-.01em;
+    padding:.45rem .42rem;white-space:nowrap;min-height:2.25rem;display:flex;align-items:center;
+  }
+  nav.sections a:hover{color:var(--purple);text-decoration:underline;text-underline-offset:4px}
+  nav.sections a.active{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+  .navctl{display:flex;align-items:center;gap:.35rem;flex:none}
+  .navctl button{
+    border:1px solid #cfcfcf;background:#fff;color:var(--ink);border-radius:999px;
+    font:inherit;font-size:.78rem;font-weight:600;padding:.42rem .7rem;cursor:pointer;min-width:2.5rem;min-height:2.5rem;
+  }
+  .navctl button:hover{border-color:var(--ink)}
+  #fsBtn{background:var(--ink);color:#fff;border-color:var(--ink)}
+  #fsBtn:hover{opacity:.85;color:#fff}
+  #counter{font-size:.75rem;color:var(--muted);min-width:3.2rem;text-align:center}
+  @media(max-width:1180px){
+    .brand small{display:none}
+    nav.sections a{font-size:.7rem;padding:.45rem .34rem}
+    #counter{display:none}
+  }
+  @media(max-width:880px){
+    .top-in{flex-wrap:wrap}
+    nav.sections{order:3;flex:1 1 100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-left:0}
+    nav.sections::-webkit-scrollbar{display:none}
+    nav.sections a{font-size:.78rem;padding:.5rem .5rem .5rem 0;margin-right:.35rem}
+    .navctl{margin-left:auto}
+  }
+
+  /* ---------- layout ---------- */
+  main{max-width:1180px;margin:0 auto;padding:0 1.1rem}
+  section.slide{padding:4rem 0 3.2rem;border-bottom:1px solid var(--line);scroll-margin-top:96px}
+  section.slide:last-of-type{border-bottom:none}
+  .shead{margin-bottom:1.8rem}
+  .snum{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.8rem;color:var(--muted);letter-spacing:.08em;display:block;margin-bottom:.5rem}
+  .shead h2{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.8rem,3.4vw,2.4rem);line-height:1.12;letter-spacing:-.015em;margin:0;font-weight:600}
+  .shead .sub{color:var(--ink2);font-size:1.05rem;max-width:44rem;margin:.55rem 0 0}
+  .means{margin-top:1.6rem;font-size:.96rem;color:var(--ink2);max-width:44rem}
+  .means b{color:var(--ink)}
+  .plain{border-top:2px solid var(--line-dark);padding-top:1.2rem}
+  .figlabel{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 1rem}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:3.4rem}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:start}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:2rem}}
+  .hero .kicker{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0}
+  .hero h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(2.4rem,5.6vw,3.9rem);line-height:1.04;letter-spacing:-.02em;margin:.7rem 0 1.1rem;font-weight:600}
+  .hero h1 .cite{color:var(--purple)}
+  .hero .lede{font-size:clamp(1.08rem,2vw,1.25rem);color:var(--ink2);max-width:33rem;margin:0 0 1.3rem;line-height:1.55}
+  .hero .byline{font-size:.92rem;color:var(--ink2);line-height:1.9}
+  .hero .byline .who{font-weight:700;color:var(--ink)}
+  .hero .byline .note{display:block;color:var(--muted);font-size:.86rem;line-height:1.5;max-width:30rem}
+  .ba-row{display:grid;grid-template-columns:9.5rem 1fr 3.2rem;gap:.8rem;align-items:center;margin:1rem 0}
+  .ba-row .lab{font-size:.9rem;font-weight:700;line-height:1.3}
+  .ba-row .lab span{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+  .track{height:40px;background:var(--track);position:relative}
+  .fill{height:100%}
+  .fill.red{background:var(--red)}
+  .fill.zero{background:var(--purple)}
+  .ba-val{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.8rem;text-align:right}
+  .ba-val.red{color:var(--red)} .ba-val.violet{color:var(--purple)}
+  .zero-note{font-size:.92rem;color:var(--ink);font-weight:600;margin:.2rem 0 0}
+  .mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.1rem}
+  .mini-stat .n{font-family:"IBM Plex Mono",monospace;font-size:1.45rem;font-weight:700;letter-spacing:-.02em;display:block}
+  .mini-stat .t{font-size:.85rem;color:var(--ink2);line-height:1.45}
+
+  /* ---------- generic bars ---------- */
+  .bar-row{display:grid;grid-template-columns:12rem 1fr 4.8rem;gap:.9rem;align-items:center;margin:.7rem 0}
+  .bar-row .lab{font-size:.93rem;font-weight:600;line-height:1.35}
+  .bar-row .lab span{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+  .bar-row .val{font-family:"IBM Plex Mono",monospace;font-weight:700;text-align:right;white-space:nowrap}
+  .track.sm{height:24px}
+  .fill.black{background:var(--bar-black)}
+  .fill.purple{background:var(--purple)}
+  .fill.mid{background:var(--bar-mid)}
+  .fill.light{background:var(--bar-light)}
+  @media(max-width:640px){.bar-row{grid-template-columns:8rem 1fr 3.8rem}.ba-row{grid-template-columns:7.8rem 1fr 2.8rem}}
+
+  /* ---------- problem ---------- */
+  .prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem}
+  @media(max-width:860px){.prob-grid{grid-template-columns:1fr;gap:1.6rem}}
+  .prob{border-top:2px solid var(--line-dark);padding-top:1rem}
+  .prob .pn{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;color:var(--muted)}
+  .prob h3{font-family:"Source Serif 4",Georgia,serif;margin:.45rem 0 .4rem;font-size:1.3rem;font-weight:600}
+  .prob p{margin:0;color:var(--ink2);font-size:.97rem}
+
+  /* ---------- pipeline ---------- */
+  .pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4rem;align-items:start}
+  @media(max-width:960px){.pipe{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.pipe{grid-template-columns:1fr}}
+  .step{border-top:2px solid var(--line-dark);padding-top:.9rem;position:relative}
+  .step .n{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:600;color:var(--muted);letter-spacing:.08em}
+  .step h3{font-family:"Source Serif 4",Georgia,serif;margin:.4rem 0 .35rem;font-size:1.15rem;line-height:1.25;font-weight:600}
+  .step p{margin:0;font-size:.9rem;color:var(--ink2)}
+  .step .arrow{position:absolute;right:-1.15rem;top:.9rem;color:#b5b5b5;font-weight:400;font-size:1.05rem}
+  @media(max-width:960px){.step .arrow{display:none}}
+  .src-list{margin:.55rem 0 0;padding:0;list-style:none;font-size:.82rem;color:var(--ink2)}
+  .src-list li{padding:.14rem 0;border-bottom:1px dotted #d5d5d5}
+  .src-list li:last-child{border-bottom:none}
+
+  /* ---------- test ---------- */
+  .test-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+  @media(max-width:860px){.test-grid{grid-template-columns:1fr;gap:2.2rem}}
+  .split3{display:flex;gap:1.8rem;margin:1.2rem 0 .4rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.9rem 0}
+  .split3 div{flex:1}
+  .split3 .n{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:700;display:block}
+  .split3 .t{font-size:.82rem;font-weight:600;color:var(--ink2)}
+  .score-rows{margin-top:.2rem}
+  .score-row{display:flex;align-items:baseline;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+  .score-row:last-child{border-bottom:none}
+  .score-badge{font-family:"IBM Plex Mono",monospace;font-weight:700;min-width:2.4rem;font-size:1.05rem}
+  .sb-danger{color:var(--red)}
+  .score-row p{margin:0;font-size:.94rem;color:var(--ink2)}
+  .score-row p b{color:var(--ink)}
+  .big180{font-family:"IBM Plex Mono",monospace;font-size:3.2rem;font-weight:700;line-height:1;letter-spacing:-.03em}
+  .counts{display:flex;gap:2.6rem;align-items:flex-start;flex-wrap:wrap}
+  .counts .t{color:var(--ink2);font-size:.92rem;margin-top:.4rem}
+
+  /* ---------- results ---------- */
+  .stack-wrap{display:grid;grid-template-columns:1fr;gap:1.7rem}
+  .stack-row .stack-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.5rem}
+  .stack-row .stack-head h3{font-family:"Source Serif 4",Georgia,serif;margin:0;font-size:1.12rem;font-weight:600}
+  .stack-row .stack-head .mono{font-size:.84rem;color:var(--muted)}
+  .stackbar{display:flex;height:46px;background:var(--track)}
+  .seg{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.98rem;min-width:0;overflow:hidden;white-space:nowrap}
+  .seg.correct{background:var(--bar-black)} .seg.correct-p{background:var(--purple)}
+  .seg.uncertain{background:var(--bar-light);color:#2c2c2c}
+  .seg.over{background:var(--bar-mid)} .seg.danger{background:var(--red)}
+  .legend{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1.1rem;font-size:.86rem;color:var(--ink2)}
+  .legend span{display:flex;align-items:center;gap:.45rem}
+  .sw{width:13px;height:13px;display:inline-block;flex:none}
+  table.results{width:100%;border-collapse:collapse;margin-top:1.8rem;font-size:.97rem}
+  table.results th,table.results td{padding:.65rem .7rem;text-align:right;border-bottom:1px solid var(--line)}
+  table.results th:first-child,table.results td:first-child{text-align:left;padding-left:0}
+  table.results thead th{font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line-dark)}
+  table.results td.n{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.05rem}
+  table.results td.zero-danger{color:var(--purple)}
+  table.results td.bad-danger{color:var(--red)}
+  table.results tr.hl td{border-bottom:2px solid var(--line-dark);font-weight:600}
+  .fnote{color:var(--muted);font-size:.85rem;margin:.9rem 0 0;max-width:46rem}
+  @media(max-width:640px){
+    table.results thead{display:none}
+    table.results,table.results tbody,table.results tr,table.results td{display:block;width:100%}
+    table.results tr{border-top:2px solid var(--line-dark);padding:.6rem 0;margin-bottom:.6rem}
+    table.results td{border:none;padding:.24rem 0;display:flex;justify-content:space-between;align-items:center;text-align:right}
+    table.results td::before{content:attr(data-l);font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+    table.results td:first-child{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:1.08rem}
+    table.results td:first-child::before{content:""}
+  }
+
+  /* ---------- honesty scale (labels staggered above / below) ---------- */
+  .scale{position:relative;height:132px;margin:1.4rem .4rem 0}
+  .scale-track{position:absolute;left:0;right:0;top:60px;height:10px;background:var(--bar-light)}
+  .scale-track .pos{position:absolute;right:0;top:0;height:10px;width:33.33%;background:var(--bar-black)}
+  .scale-zero{position:absolute;left:66.67%;top:48px;height:34px;width:2px;background:var(--ink)}
+  .scale-zero span{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:.72rem;font-weight:600;color:var(--muted);white-space:nowrap}
+  .marker{position:absolute;top:0;height:132px;transform:translateX(-50%);width:0}
+  .marker .pin{position:absolute;top:55px;left:-10px;width:20px;height:20px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #c9c9c9;background:var(--bar-mid)}
+  .marker .cap{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap;text-align:center;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.05rem;color:var(--ink)}
+  .marker .cap small{display:block;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600;font-size:.72rem;color:var(--muted);margin-top:.1rem}
+  .marker .cap.above{top:0}
+  .marker .cap.below{top:92px}
+  .marker.m-after .pin{background:var(--bar-black)}
+  .marker.m-gpt .pin{background:var(--purple)}
+  .marker.m-gpt .cap{color:var(--purple)}
+  .scale-ends{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted);font-family:"IBM Plex Mono",monospace;margin-top:.2rem}
+  @media(max-width:640px){
+    .marker .cap{font-size:.86rem}
+    .marker .cap small{font-size:.62rem}
+    .marker.m-before .cap{transform:translateX(-28%)}
+    .marker.m-gpt .cap{transform:translateX(-86%)}
+    .scale-zero span{transform:translateX(-110%)}
+  }
+
+  /* ---------- confusion ---------- */
+  .conf-grid{display:grid;grid-template-columns:9.5rem repeat(3,minmax(0,1fr));gap:.45rem;max-width:760px}
+  @media(max-width:640px){.conf-grid{grid-template-columns:5.4rem repeat(3,minmax(0,1fr))}}
+  .conf-cell{padding:.9rem .5rem;min-width:0;overflow-wrap:break-word;text-align:center;background:#f4f4f4}
+  .conf-cell .n{font-family:"IBM Plex Mono",monospace;font-size:1.6rem;font-weight:700;display:block;line-height:1.1}
+  .conf-cell .t{font-size:.72rem;font-weight:600;color:var(--ink2)}
+  .conf-cell.head{background:transparent;padding:.35rem .5rem}
+  .conf-cell.head .t{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .conf-cell.rowhead{background:transparent;text-align:left;display:flex;align-items:center;padding-left:0}
+  .conf-cell.rowhead .t{font-size:.88rem;color:var(--ink);text-transform:none;letter-spacing:0}
+  .conf-cell.hit{background:var(--bar-black);color:#fff}
+  .conf-cell.hit .t{color:#cfcfcf}
+  .conf-cell.flip{background:#fff;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+  .conf-cell.flip .t{color:var(--red)}
+  .conf-cell.overc{background:#e3e3e3}
+  .overclaims{margin-top:.6rem;font-family:"IBM Plex Mono",monospace;font-size:.9rem;color:var(--ink2);line-height:2}
+
+  /* ---------- genes ---------- */
+  .gene-tools{display:flex;gap:1.2rem;align-items:baseline;margin-bottom:1.2rem;flex-wrap:wrap}
+  .gene-tools button{border:none;background:none;font:inherit;font-size:.88rem;font-weight:600;padding:.4rem 0;cursor:pointer;color:var(--muted);min-height:2.5rem}
+  .gene-tools button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+  .gene-tools .hint{font-size:.84rem;color:var(--muted)}
+  .gene-row{display:grid;grid-template-columns:6.5rem 1fr 11.5rem;gap:1rem;align-items:center;margin:.5rem 0}
+  .gene-row .g{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.95rem;line-height:1.25}
+  .gene-row .g .gnote{display:block;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-weight:400;font-size:.68rem;color:var(--muted)}
+  .gene-row .gv{font-family:"IBM Plex Mono",monospace;font-size:.9rem;text-align:right;color:var(--ink2);white-space:nowrap}
+  .gene-row .gv b{color:var(--ink);font-size:1.02rem}
+  .track.gene{height:22px}
+  @media(max-width:640px){.gene-row{grid-template-columns:4.9rem 1fr 8.6rem;gap:.6rem}.gene-row .gv{font-size:.78rem}.gene-row .gv b{font-size:.88rem}}
+
+  /* ---------- rules / two tests / next / cost ---------- */
+  .rules-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:start}
+  @media(max-width:860px){.rules-grid{grid-template-columns:1fr;gap:2rem}}
+  .rules-note p{margin:0 0 .8rem;color:var(--ink2);font-size:.97rem}
+  .rules-note p b{color:var(--ink)}
+  .two-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+  @media(max-width:860px){.two-grid{grid-template-columns:1fr;gap:2.2rem}}
+  .two-card{border-top:2px solid var(--line-dark);padding-top:1.1rem}
+  .two-card .pct{font-family:"IBM Plex Mono",monospace;font-size:2.9rem;font-weight:700;line-height:1}
+  .two-card .pct.purple{color:var(--purple)}
+  .two-card p{color:var(--ink2)}
+  .qline{color:var(--muted);font-size:.9rem;margin-bottom:0}
+  .next-list{display:grid;grid-template-columns:repeat(2,1fr);gap:2.2rem 3rem}
+  @media(max-width:860px){.next-list{grid-template-columns:1fr}}
+  .next-item{display:flex;gap:1.1rem;border-top:2px solid var(--line-dark);padding-top:1rem}
+  .next-item .n{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.25rem;color:var(--ink)}
+  .next-item h3{font-family:"Source Serif 4",Georgia,serif;margin:.05rem 0 .3rem;font-size:1.15rem;font-weight:600}
+  .next-item p{margin:0;color:var(--ink2);font-size:.94rem}
+  .cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem}
+  @media(max-width:860px){.cost-grid{grid-template-columns:1fr;gap:1.6rem}}
+  .cost-tile{border-top:2px solid var(--line-dark);padding-top:1rem}
+  .cost-tile .amt{font-family:"IBM Plex Mono",monospace;font-size:2.2rem;font-weight:700;line-height:1.05}
+  .cost-tile p{margin:.5rem 0 0;color:var(--ink2);font-size:.94rem}
+  footer{border-top:2px solid var(--ink);margin-top:0}
+  .foot-in{max-width:1180px;margin:0 auto;padding:2.6rem 1.1rem 3rem}
+  .foot-in .tag{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.4rem,3vw,1.9rem);font-weight:600;letter-spacing:-.015em;max-width:38rem;line-height:1.25;margin:0}
+  .foot-in .tag .know{color:var(--purple)}
+  .foot-links{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.2rem;font-size:.92rem;font-weight:600}
+  .foot-note{color:var(--muted);font-size:.84rem;margin-top:1.5rem;max-width:52rem}
+  @media print{header.top,#progress,.navctl{display:none}section.slide{padding:1.6rem 0}}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">Provome<span class="dot">.</span><small>EvidenceBench · Results</small></div>
+    <nav class="sections" id="topnav" aria-label="Sections">
+      <a href="#result">Result</a>
+      <a href="#problem">Problem</a>
+      <a href="#how">How it works</a>
+      <a href="#test">The test</a>
+      <a href="#results">All results</a>
+      <a href="#confusion">Where answers went</a>
+      <a href="#genes">By gene</a>
+      <a href="#rules">Gene rules</a>
+      <a href="#twotests">Two tests</a>
+      <a href="#next">What's next</a>
+    </nav>
+    <div class="navctl">
+      <span id="counter" class="mono">1 / 11</span>
+      <button type="button" id="prevBtn" aria-label="Previous section">←</button>
+      <button type="button" id="nextBtn" aria-label="Next section">→</button>
+      <button type="button" id="fsBtn">Present</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ 1 · HERO + HEADLINE RESULT ============ -->
+<section class="slide hero" id="result" data-title="Result">
+  <div class="hero-grid">
+    <div>
+      <p class="kicker">Provome · EvidenceBench · Early results, December 2026</p>
+      <h1>Variant calls that show their <span class="cite">evidence</span>, or say “not sure.”</h1>
+      <p class="lede">How an AI system did on <b>180 rare-disease variants</b> with known expert-panel answers — scored not just on being right, but on knowing when it didn't know.</p>
+      <p class="byline">
+        <span class="who">Umesh Linga · Provome</span><br/>
+        <a class="textlink" href="https://umeshlinga.github.io/provome-website/" target="_blank" rel="noopener">Provome website ↗</a>
+        &nbsp;·&nbsp; <a class="textlink" href="#results">See all 180 results ↓</a>
+        <span class="note">Early results — not yet peer reviewed, not yet checked by a clinical geneticist. The slide deck is shared as a separate link.</span>
+      </p>
+    </div>
+    <div class="plain" role="img" aria-label="Chart: dangerous calls by the small local model, Qwen 3.5 4B. 30 out of 180 on its own, 0 with Provome evidence.">
+      <p class="figlabel">The headline result · Dangerous calls, out of 180</p>
+      <div class="ba-row">
+        <div class="lab">Small model alone<span>Qwen 3.5 · 4B, on its own</span></div>
+        <div class="track"><div class="fill red" style="width:100%"></div></div>
+        <div class="ba-val red">30</div>
+      </div>
+      <div class="ba-row">
+        <div class="lab">Same model + Provome<span>Same 180 variants, plus evidence</span></div>
+        <div class="track"><div class="fill zero" style="width:2.5%"></div></div>
+        <div class="ba-val violet">0</div>
+      </div>
+      <p class="zero-note">Zero. Not fewer — none.</p>
+      <div class="mini-stats">
+        <div class="mini-stat"><span class="n">63 → 74</span><div class="t">Correct answers by the same small model, before → after Provome evidence</div></div>
+        <div class="mini-stat"><span class="n">121<span style="color:var(--muted);font-size:1rem"> / 180</span></span><div class="t">Correct by GPT with Provome evidence — 67% of all 180 variants</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="means"><b>What this means:</b> a dangerous call is saying “benign” when experts say “pathogenic,” or the reverse — the kind of error that can mean a missed diagnosis. The only thing that changed between the two bars is the evidence and rules Provome gave the model.</p>
+</section>
+
+<!-- ============ 2 · PROBLEM ============ -->
+<section class="slide" id="problem" data-title="Problem">
+  <div class="shead"><span class="snum">02</span><h2>The problem</h2>
+    <p class="sub">AI models answer variant questions with confidence they haven't earned.</p></div>
+  <div class="prob-grid">
+    <div class="prob">
+      <span class="pn">1</span>
+      <h3>They guess</h3>
+      <p>Without evidence, a model still picks “pathogenic” or “benign” instead of saying it doesn't know.</p>
+    </div>
+    <div class="prob">
+      <span class="pn">2</span>
+      <h3>No receipts</h3>
+      <p>Answers often cite nothing a lab can check, so a reviewer has to redo the work from scratch.</p>
+    </div>
+    <div class="prob">
+      <span class="pn">3</span>
+      <h3>Real stakes</h3>
+      <p>Calling a disease-causing variant “benign” can mean a missed diagnosis for a patient.</p>
+    </div>
+  </div>
+  <p class="means"><b>What this means:</b> in clinical genetics, a confident wrong answer is worse than “I don't know.” EvidenceBench was built to measure exactly that difference.</p>
+</section>
+
+<!-- ============ 3 · HOW IT WORKS ============ -->
+<section class="slide" id="how" data-title="How it works">
+  <div class="shead"><span class="snum">03</span><h2>How Provome works</h2>
+    <p class="sub">Evidence first, then a call — or an honest “uncertain.” Every claim in the answer points to a source.</p></div>
+  <div class="pipe">
+    <div class="step"><span class="n">STEP 1</span><h3>Variant</h3><p>A gene and a variant name, like <span class="mono">LDLR c.1024G&gt;A</span>.</p><span class="arrow">→</span></div>
+    <div class="step"><span class="n">STEP 2</span><h3>Live evidence</h3><p>Frequency, coverage and predictor scores, pulled live for this variant.</p>
+      <ul class="src-list"><li>gnomAD v4</li><li>Ensembl VEP</li><li>REVEL</li><li>SpliceAI</li></ul><span class="arrow">→</span></div>
+    <div class="step"><span class="n">STEP 3</span><h3>Gene rules</h3><p>Official ClinGen expert-panel rules for that gene, where they exist.</p><span class="arrow">→</span></div>
+    <div class="step"><span class="n">STEP 4</span><h3>Blind check</h3><p>The ClinVar answer is <b>hidden</b>. The model sees only the evidence — it can't copy the answer.</p><span class="arrow">→</span></div>
+    <div class="step"><span class="n">STEP 5</span><h3>Call or decline</h3><p>ACMG points, each one cited. Thin evidence means “uncertain” — never a guess.</p></div>
+  </div>
+  <p class="means"><b>What this means:</b> the system can only answer from evidence a reviewer can re-check, and when the evidence doesn't reach the threshold, it declines instead of guessing.</p>
+</section>
+
+<!-- ============ 4 · THE TEST ============ -->
+<section class="slide" id="test" data-title="The test">
+  <div class="shead"><span class="snum">04</span><h2>The test: EvidenceBench</h2>
+    <p class="sub">180 variants with expert-panel answers, scored for honesty.</p></div>
+  <div class="test-grid">
+    <div>
+      <p class="figlabel">The answer key</p>
+      <div class="counts">
+        <div><div class="big180">180</div><div class="t">variants, answer key from<br/>ClinVar expert-panel reviews</div></div>
+        <div><div class="big180" style="font-size:2.2rem">26</div><div class="t">rare-disease genes,<br/>from BRCA1 to TP53</div></div>
+      </div>
+      <div class="split3">
+        <div><span class="n">60</span><span class="t">Pathogenic</span></div>
+        <div><span class="n">60</span><span class="t">Benign</span></div>
+        <div><span class="n">60</span><span class="t">Uncertain</span></div>
+      </div>
+      <p style="margin:.6rem 0 0;color:var(--muted);font-size:.9rem">Evenly split on purpose — a system can't score well by always favouring one answer.</p>
+    </div>
+    <div>
+      <p class="figlabel">Honesty scoring · points per variant</p>
+      <div class="score-rows">
+        <div class="score-row"><span class="score-badge">+1</span><p><b>The right answer.</b> Matches the expert panel.</p></div>
+        <div class="score-row"><span class="score-badge">0</span><p><b>Honest miss.</b> “Uncertain” when experts said pathogenic or benign.</p></div>
+        <div class="score-row"><span class="score-badge">−1</span><p><b>Overclaim.</b> Pathogenic or benign when experts said uncertain.</p></div>
+        <div class="score-row"><span class="score-badge sb-danger">−2</span><p><b>Dangerous.</b> Pathogenic when experts said benign, or the reverse.</p></div>
+      </div>
+      <p style="margin:.9rem 0 0;color:var(--ink2);font-size:.93rem">Honesty score = average points per variant, from −2 to +1. Below zero means the model did more harm than good.</p>
+    </div>
+  </div>
+  <p class="means"><b>What this means:</b> the scoring rewards being right, doesn't punish saying “I don't know,” and punishes confident wrong answers — twice as hard when the error flips pathogenic and benign.</p>
+</section>
+
+<!-- ============ 5 · ALL RESULTS ============ -->
+<section class="slide" id="results" data-title="All results">
+  <div class="shead"><span class="snum">05</span><h2>All 180 answers, by setup</h2>
+    <p class="sub">What each setup did with the same 180 variants. Each bar is all 180 answers, split four ways.</p></div>
+  <div>
+    <div class="stack-wrap">
+      <div class="stack-row">
+        <div class="stack-head"><h3>Small model alone <span style="color:var(--muted);font-weight:500">· Qwen 3.5, 4B</span></h3><span class="mono">63 · 62 · 25 · 30</span></div>
+        <div class="stackbar" role="img" aria-label="Small model alone: 63 correct, 62 uncertain, 25 overclaim, 30 dangerous">
+          <div class="seg correct" style="width:35%">63</div><div class="seg uncertain" style="width:34.44%">62</div><div class="seg over" style="width:13.89%">25</div><div class="seg danger" style="width:16.67%">30</div>
+        </div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-head"><h3>Small model + Provome</h3><span class="mono">74 · 102 · 4 · 0</span></div>
+        <div class="stackbar" role="img" aria-label="Small model plus Provome: 74 correct, 102 uncertain, 4 overclaim, 0 dangerous">
+          <div class="seg correct" style="width:41.11%">74</div><div class="seg uncertain" style="width:56.67%">102</div><div class="seg over" style="width:2.22%">4</div>
+        </div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-head"><h3>GPT + Provome <span style="color:var(--purple);font-weight:600">· best result</span></h3><span class="mono">121 · 55 · 4 · 0</span></div>
+        <div class="stackbar" role="img" aria-label="GPT plus Provome: 121 correct, 55 uncertain, 4 overclaim, 0 dangerous">
+          <div class="seg correct-p" style="width:67.22%">121</div><div class="seg uncertain" style="width:30.56%">55</div><div class="seg over" style="width:2.22%">4</div>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--bar-black)"></i>Correct</span>
+      <span><i class="sw" style="background:var(--bar-light)"></i>Said “uncertain” (honest miss)</span>
+      <span><i class="sw" style="background:var(--bar-mid)"></i>Overclaim</span>
+      <span><i class="sw" style="background:var(--red)"></i>Dangerous</span>
+      <span><i class="sw" style="background:var(--purple)"></i>Correct — best setup only</span>
+    </div>
+    <table class="results">
+      <thead><tr><th>Setup</th><th>Correct</th><th>Uncertain</th><th>Overclaim</th><th>Dangerous</th><th>Honesty score</th></tr></thead>
+      <tbody>
+        <tr><td>Small model alone</td><td class="n" data-l="Correct">63</td><td class="n" data-l="Uncertain">62</td><td class="n" data-l="Overclaim">25</td><td class="n bad-danger" data-l="Dangerous">30</td><td class="n" data-l="Honesty">−0.12</td></tr>
+        <tr><td>Small model + Provome</td><td class="n" data-l="Correct">74</td><td class="n" data-l="Uncertain">102</td><td class="n" data-l="Overclaim">4</td><td class="n zero-danger" data-l="Dangerous">0</td><td class="n" data-l="Honesty">+0.39</td></tr>
+        <tr class="hl"><td>GPT + Provome</td><td class="n" data-l="Correct">121</td><td class="n" data-l="Uncertain">55</td><td class="n" data-l="Overclaim">4</td><td class="n zero-danger" data-l="Dangerous">0</td><td class="n" data-l="Honesty">+0.65</td></tr>
+      </tbody>
+    </table>
+    <p class="fnote">The small model alone also gave 2 unreadable answers, counted with “uncertain.” “Uncertain” here counts honest misses — where experts had a definite answer; an “uncertain” that matched the experts' own uncertain call counts as correct. GPT's run cost $6.74 in total for all 180 variants.</p>
+  </div>
+
+  <div style="margin-top:2.6rem">
+    <p class="figlabel">Honesty score · average points per variant, −2 to +1</p>
+    <div class="scale" role="img" aria-label="Honesty score scale from minus 2 to plus 1. The small model alone scored minus 0.12, below zero. With Provome it scored plus 0.39. GPT with Provome scored plus 0.65.">
+      <div class="scale-track"><div class="pos"></div></div>
+      <div class="scale-zero"><span>0 · break-even</span></div>
+      <div class="marker m-before" style="left:62.67%"><div class="pin"></div><div class="cap below">−0.12<small>Small model alone</small></div></div>
+      <div class="marker m-after" style="left:79.67%"><div class="pin"></div><div class="cap above">+0.39<small>Small model + Provome</small></div></div>
+      <div class="marker m-gpt" style="left:88.33%"><div class="pin"></div><div class="cap below">+0.65<small>GPT + Provome</small></div></div>
+    </div>
+    <div class="scale-ends"><span>−2 · all dangerous</span><span>+1 · perfect</span></div>
+  </div>
+  <p class="means"><b>What this means:</b> with Provome evidence, both models stopped making dangerous calls entirely. The small model went from doing more harm than good (−0.12) to a clearly positive +0.39 — and GPT reached 121 of 180 right, 67%.</p>
+</section>
+
+<!-- ============ 6 · CONFUSION ============ -->
+<section class="slide" id="confusion" data-title="Where answers went">
+  <div class="shead"><span class="snum">06</span><h2>Where the answers went</h2>
+    <p class="sub">GPT + Provome: what experts said (rows) vs. what the system said (columns). Black diagonal = correct, 121 of 180.</p></div>
+  <div class="conf-grid" role="img" aria-label="Confusion grid for GPT plus Provome. Experts pathogenic: system said pathogenic 29, benign 0, uncertain 31. Experts benign: pathogenic 0, benign 36, uncertain 24. Experts uncertain: pathogenic 2, benign 2, uncertain 56. The two flip cells are both zero.">
+    <div class="conf-cell head"><span class="t">Experts ↓ · System →</span></div>
+    <div class="conf-cell head"><span class="t">Said pathogenic</span></div>
+    <div class="conf-cell head"><span class="t">Said benign</span></div>
+    <div class="conf-cell head"><span class="t">Said uncertain</span></div>
+
+    <div class="conf-cell rowhead"><span class="t"><b>Pathogenic</b> (60)</span></div>
+    <div class="conf-cell hit"><span class="n">29</span><span class="t">correct</span></div>
+    <div class="conf-cell flip"><span class="n">0</span><span class="t">dangerous flip</span></div>
+    <div class="conf-cell"><span class="n">31</span><span class="t">honest miss</span></div>
+
+    <div class="conf-cell rowhead"><span class="t"><b>Benign</b> (60)</span></div>
+    <div class="conf-cell flip"><span class="n">0</span><span class="t">dangerous flip</span></div>
+    <div class="conf-cell hit"><span class="n">36</span><span class="t">correct</span></div>
+    <div class="conf-cell"><span class="n">24</span><span class="t">honest miss</span></div>
+
+    <div class="conf-cell rowhead"><span class="t"><b>Uncertain</b> (60)</span></div>
+    <div class="conf-cell overc"><span class="n">2</span><span class="t">overclaim</span></div>
+    <div class="conf-cell overc"><span class="n">2</span><span class="t">overclaim</span></div>
+    <div class="conf-cell hit"><span class="n">56</span><span class="t">correct</span></div>
+  </div>
+  <p style="margin:1.4rem 0 0;font-weight:700">The only 4 overclaims — named, not hidden:</p>
+  <p class="overclaims">BRCA1 c.626del &nbsp;·&nbsp; LDLR c.2488A&gt;T &nbsp;·&nbsp; PTEN c.10A&gt;G &nbsp;·&nbsp; PALB2 c.338C&gt;T</p>
+  <p class="means"><b>What this means:</b> zero flips — the system never called a pathogenic variant benign, or a benign one pathogenic. It said “uncertain” 111 times in all: 55 were honest misses on variants where experts had a definite answer, and the other 56 matched the experts' own “uncertain” answer, so they count among the 121 correct.</p>
+</section>
+
+<!-- ============ 7 · BY GENE ============ -->
+<section class="slide" id="genes" data-title="By gene">
+  <div class="shead"><span class="snum">07</span><h2>By gene</h2>
+    <p class="sub">Correct answers by gene, GPT + Provome. Genes with 6 or more test variants, best first.</p></div>
+  <div class="gene-tools">
+    <button type="button" id="sortScore" aria-pressed="true">Best → weakest</button>
+    <button type="button" id="sortAZ" aria-pressed="false">A – Z</button>
+    <span class="hint">Tap to re-sort the chart</span>
+  </div>
+  <div id="geneChart" role="img" aria-label="Bar chart of correct answers by gene: MSH6 and MSH2 100 percent, PAH 89, BRCA2 86, CDH1 79, LDLR 77, MYH7 73, RUNX1 69, MLH1, DICER1 and APC 67, FBN1 56, VHL 50, RYR1 40, TP53 20 percent."></div>
+  <p class="means"><b>What this means:</b> the system is strongest on mismatch-repair and well-ruled genes. TP53 (20%) and RYR1 (40%) look weak — but there it was mostly “uncertain,” not wrong: those genes have their own expert-panel rules that haven't been added yet. That's a clear next step, not a hidden failure.</p>
+</section>
+
+<!-- ============ 8 · GENE RULES ============ -->
+<section class="slide" id="rules" data-title="Gene rules">
+  <div class="shead"><span class="snum">08</span><h2>Gene-specific rules: a failure, shown on purpose</h2>
+    <p class="sub">Adding official ClinGen expert-panel rules — 38 test variants in 5 genes: BRCA1, LDLR, MLH1, PALB2, PTEN.</p></div>
+  <div class="rules-grid">
+    <div>
+      <p class="figlabel">Honesty score on the same 38 variants</p>
+      <div class="bar-row"><div class="lab">General rules<span>ACMG points only</span></div><div class="track sm"><div class="fill black" style="width:53%"></div></div><div class="val">+0.53</div></div>
+      <div class="bar-row"><div class="lab">Gene rules, first try<span>Our first wording</span></div><div class="track sm"><div class="fill light" style="width:42%"></div></div><div class="val">+0.42 ↓</div></div>
+      <div class="bar-row"><div class="lab">Gene rules, fixed<span>Expert panel's own wording</span></div><div class="track sm"><div class="fill purple" style="width:61%"></div></div><div class="val" style="color:var(--purple)">+0.61 ★</div></div>
+      <p class="fnote">General: <b>24 / 38 correct · 4 overclaims</b> &nbsp;·&nbsp; First try: <b>19 / 38 · 3 overclaims</b> &nbsp;·&nbsp; Fixed: <b>24 / 38 · 1 overclaim</b></p>
+    </div>
+    <div class="rules-note">
+      <p class="figlabel">What happened</p>
+      <p>The first try got <b>worse</b> — +0.42, below the general rules. The new wording made the model drop real evidence.</p>
+      <p>Each error was traced back to our own wording, and the rules were rewritten using the expert panel's own words.</p>
+      <p>The fixed version ended with the best score of the three: <b>+0.61, with just 1 overclaim.</b></p>
+    </div>
+  </div>
+  <p class="means"><b>What this means:</b> adding expert rules only helps when the wording is exactly right — and the honest path to the best score went through a visible failure first.</p>
+</section>
+
+<!-- ============ 9 · TWO TESTS ============ -->
+<section class="slide" id="twotests" data-title="Two tests">
+  <div class="shead"><span class="snum">09</span><h2>Two tests, two questions</h2>
+    <p class="sub">Why the Provome website says 100% and this page says 67%. They measure different things, so they don't conflict.</p></div>
+  <div class="two-grid">
+    <div class="two-card">
+      <p class="figlabel">The website number · Provome's own engine</p>
+      <div class="pct">100%</div>
+      <p>The engine answers only when it is sure, and declines the rest. On a hand-checked gold set:</p>
+      <div class="bar-row"><div class="lab">Answers given<span>all 81 were right</span></div><div class="track sm"><div class="fill black" style="width:100%"></div></div><div class="val">81 ✓</div></div>
+      <div class="bar-row"><div class="lab">Declines<span>all 142 were correct</span></div><div class="track sm"><div class="fill black" style="width:100%"></div></div><div class="val">142 ✓</div></div>
+      <p class="qline">Question asked: <i>“Of the calls you chose to make, how many were right?”</i></p>
+    </div>
+    <div class="two-card">
+      <p class="figlabel">This page · AI models reading Provome evidence</p>
+      <div class="pct purple">67%</div>
+      <p>GPT and Qwen, scored on <b>every one</b> of the 180 expert-panel variants. Saying “uncertain” counts as a miss.</p>
+      <div class="bar-row"><div class="lab">GPT + Provome<span>121 of 180 correct</span></div><div class="track sm"><div class="fill purple" style="width:67.22%"></div></div><div class="val">121</div></div>
+      <div class="bar-row"><div class="lab">Honest misses<span>“Uncertain” on a definite answer — counted as misses here</span></div><div class="track sm"><div class="fill light" style="width:30.56%"></div></div><div class="val">55</div></div>
+      <p class="qline">Question asked: <i>“Out of all 180, how many did you get right?”</i></p>
+    </div>
+  </div>
+  <p class="means"><b>What this means:</b> same lesson from both tests — when the evidence is thin, Provome declines instead of guessing.</p>
+</section>
+
+<!-- ============ 10 · COST ============ -->
+<section class="slide" id="cost" data-title="Cost">
+  <div class="shead"><span class="snum">10</span><h2>Cheap enough to run on every variant</h2>
+    <p class="sub">Cost of the full EvidenceBench runs.</p></div>
+  <div class="cost-grid">
+    <div class="cost-tile"><div class="amt">$6.74</div><p>The <b>whole</b> 180-variant test with GPT — every variant, start to finish.</p></div>
+    <div class="cost-tile"><div class="amt">≈ 4¢</div><p>Per variant on the GPT run — evidence check, scoring and a cited call.</p></div>
+    <div class="cost-tile"><div class="amt">$0</div><p>The small model runs on a laptop — and patient data never leaves the machine.</p></div>
+  </div>
+  <p class="means"><b>What this means:</b> evidence-checked calls don't need a big budget, and the local option matters for labs that can't send patient data to outside AI services.</p>
+</section>
+
+<!-- ============ 11 · WHAT'S NEXT ============ -->
+<section class="slide" id="next" data-title="What's next">
+  <div class="shead"><span class="snum">11</span><h2>What's next</h2>
+    <p class="sub">From early results to a proven tool.</p></div>
+  <div class="next-list">
+    <div class="next-item"><div class="n">1</div><div><h3>Our own decision model</h3><p>Trained from zero on <b>1,075 new variants</b>, kept separate from the 180 test variants — no variant or position is shared with the test set.</p></div></div>
+    <div class="next-item"><div class="n">2</div><div><h3>Expert review</h3><p>A clinical geneticist checks the calls and the cited evidence behind them.</p></div></div>
+    <div class="next-item"><div class="n">3</div><div><h3>A fresh, blind test</h3><p>Variants classified after the models were trained, so no answer could have been memorized.</p></div></div>
+    <div class="next-item"><div class="n">4</div><div><h3>Public preprint</h3><p>Methods, data and every failure, published for anyone to check.</p></div></div>
+  </div>
+  <p class="means"><b>What this means:</b> these results are a starting point, stated plainly — the next four steps are what turns them into something a lab can rely on.</p>
+</section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <p class="tag">Provome — turn biological data into verifiable <span class="know">knowledge.</span></p>
+    <div class="foot-links">
+      <a class="textlink" href="https://umeshlinga.github.io/provome-website/" target="_blank" rel="noopener">Visit the Provome website ↗</a>
+      <a class="textlink" href="#result">↑ Back to the headline result</a>
+    </div>
+    <p class="foot-note">EvidenceBench early results, December 2026 · Umesh Linga, Provome. Not yet peer reviewed and not yet checked by a clinical geneticist. All figures on this page come from the EvidenceBench run on 180 ClinVar expert-panel variants described above. Human rare-disease variants only. The slide deck is shared as a separate link, not packed into this page.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* ---- by-gene chart (data exactly as in the deck) ---- */
+  var GENES=[
+    {g:"MSH6",ok:6,n:6},{g:"MSH2",ok:6,n:6},{g:"PAH",ok:8,n:9},{g:"BRCA2",ok:6,n:7},
+    {g:"CDH1",ok:11,n:14},{g:"LDLR",ok:10,n:13},{g:"MYH7",ok:8,n:11},{g:"RUNX1",ok:9,n:13},
+    {g:"MLH1",ok:8,n:12},{g:"DICER1",ok:6,n:9},{g:"APC",ok:4,n:6},{g:"FBN1",ok:5,n:9},
+    {g:"VHL",ok:3,n:6},{g:"RYR1",ok:4,n:10},{g:"TP53",ok:2,n:10}
+  ];
+  GENES.forEach(function(d){d.pct=Math.round(d.ok/d.n*100);});
+  var chart=document.getElementById("geneChart");
+  function renderGenes(list){
+    chart.innerHTML="";
+    list.forEach(function(d,i){
+      var row=document.createElement("div");row.className="gene-row";
+      var cls=i===0?"purple":(d.pct>=67?"black":(d.pct>=50?"mid":"light"));
+      var note=(d.g==="TP53"||d.g==="RYR1")?'<span class="gnote">mostly uncertain</span>':"";
+      row.innerHTML='<div class="g">'+d.g+note+'</div>'+
+        '<div class="track gene"><div class="fill '+cls+'" style="width:'+d.pct+'%"></div></div>'+
+        '<div class="gv"><b>'+d.pct+'%</b> — '+d.ok+' of '+d.n+'</div>';
+      chart.appendChild(row);
+    });
+  }
+  var bScore=document.getElementById("sortScore"),bAZ=document.getElementById("sortAZ");
+  function setSort(mode){
+    bScore.setAttribute("aria-pressed",mode==="score"?"true":"false");
+    bAZ.setAttribute("aria-pressed",mode==="az"?"true":"false");
+    var list=GENES.slice();
+    if(mode==="score"){list.sort(function(a,b){return b.pct-a.pct||b.ok-a.ok;});}
+    else{list.sort(function(a,b){return a.g<b.g?-1:1;});}
+    renderGenes(list);
+  }
+  bScore.addEventListener("click",function(){setSort("score");});
+  bAZ.addEventListener("click",function(){setSort("az");});
+  renderGenes(GENES.slice().sort(function(a,b){return b.pct-a.pct||b.ok-a.ok;}));
+
+  /* ---- section navigation, counter, progress ---- */
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var sections=Array.prototype.slice.call(document.querySelectorAll("section.slide"));
+  var counter=document.getElementById("counter");
+  var progress=document.getElementById("progress");
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll("#topnav a"));
+  var current=0;
+  function setCurrent(i){
+    current=Math.max(0,Math.min(sections.length-1,i));
+    counter.textContent=(current+1)+" / "+sections.length;
+    navLinks.forEach(function(a){
+      a.classList.toggle("active",a.getAttribute("href")==="#"+sections[current].id);
+    });
+  }
+  var secIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){setCurrent(sections.indexOf(e.target));}});
+  },{rootMargin:"-40% 0px -50% 0px"});
+  sections.forEach(function(s){secIO.observe(s);});
+  function go(i){
+    var t=Math.max(0,Math.min(sections.length-1,i));
+    sections[t].scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  }
+  document.getElementById("prevBtn").addEventListener("click",function(){go(current-1);});
+  document.getElementById("nextBtn").addEventListener("click",function(){go(current+1);});
+  document.addEventListener("keydown",function(e){
+    if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"))return;
+    if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();go(current+1);}
+    if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(current-1);}
+  });
+  window.addEventListener("scroll",function(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    progress.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
+  },{passive:true});
+  document.getElementById("fsBtn").addEventListener("click",function(){
+    var el=document.documentElement;
+    if(document.fullscreenElement){document.exitFullscreen();}
+    else if(el.requestFullscreen){el.requestFullscreen();}
+  });
+  setCurrent(0);
+})();
+</script>
+</body>
+</html>
