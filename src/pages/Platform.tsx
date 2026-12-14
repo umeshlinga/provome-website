@@ -1,10 +1,11 @@
 import type { CSSProperties } from 'react';
 import { LiveVideo } from '../components/LiveVideo';
+import { PlatformWorkflow, PlatformOutcomes } from './PlatformExperience';
 
 export default function Platform() {
   return (
     <>
-      <section className="page-hero has-side-art">
+      <section className="page-hero has-side-art px-hero">
         <div className="wrap">
           <div className="hero-text">
             <span className="eyebrow">Platform</span>
@@ -15,6 +16,14 @@ export default function Platform() {
             <p className="lede">
               What is live today is the evidence engine and its public benchmark; the hosted product surfaces below are in development.
             </p>
+            <div className="px-hero-actions">
+              <button className="btn btn-primary" type="button" onClick={() => document.getElementById('platform-workflow')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>Explore the workflow</button>
+              <a className="btn btn-ghost" href="#/research">View research</a>
+            </div>
+            <div className="px-hero-status">
+              <div className="px-status-item"><strong>Available today</strong><span>Evidence engine &amp; benchmark</span></div>
+              <div className="px-status-item"><strong>In development</strong><span>Hosted access &amp; AI integrations</span></div>
+            </div>
           </div>
         </div>
         <div
@@ -34,81 +43,8 @@ export default function Platform() {
         <span className="art-caption">Conceptual artwork — not experimental data.</span>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <div className="section-head reveal">
-            <span className="eyebrow">How it works</span>
-            <h2 className="h2">Ask. Retrieve. Verify. Answer — or decline.</h2>
-            <p className="lede">Every question passes through the same four steps. There is no shortcut around verification, and no answer without evidence that can be traced back to its source.</p>
-          </div>
-          <div className="steps reveal">
-            <div className="step">
-              <div className="step-num">Step 01</div>
-              <h3 className="h3">Ask</h3>
-              <p>A researcher asks a specific question about a human rare-disease variant. Direct hosted access and AI assistant integrations are in development.</p>
-            </div>
-            <div className="step">
-              <div className="step-num">Step 02</div>
-              <h3 className="h3">Retrieve</h3>
-              <p>Provome searches its variant-evidence corpus and live sources for evidence relevant to that exact variant and question.</p>
-            </div>
-            <div className="step">
-              <div className="step-num">Step 03</div>
-              <h3 className="h3">Verify</h3>
-              <p>Each piece of evidence is checked: does it support the claim being made, does it come from a traceable source, and is it sufficient on its own?</p>
-            </div>
-            <div className="step">
-              <div className="step-num">Step 04</div>
-              <h3 className="h3">Answer or decline</h3>
-              <p>If the evidence holds, Provome answers with citations. If it does not, Provome declines — and explains exactly what was missing.</p>
-            </div>
-          </div>
-          <div className="callout reveal">
-            <p><strong>Our principle:</strong> Cite. Verify. Answer. Or decline.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section silver">
-        <div className="wrap">
-          <div className="split reveal">
-            <div>
-              <span className="eyebrow">When Provome answers</span>
-              <h2 className="h2">An answer you can check.</h2>
-              <p className="lede">An answer is not a paragraph of confident prose. It is a structured result that a researcher can inspect, verify, and cite in their own work.</p>
-              <p>That structure matters because variant interpretation is consequential work. A researcher needs to know not only what Provome concluded, but why — and whether the underlying evidence would hold up to their own review.</p>
-            </div>
-            <div>
-              <ul className="checklist">
-                <li><strong>The call</strong> — a clear statement of what the evidence supports for this variant.</li>
-                <li><strong>The evidence</strong> — the specific findings that support the call, stated plainly.</li>
-                <li><strong>The citations</strong> — traceable sources for every claim, so nothing has to be taken on trust.</li>
-                <li><strong>The limits</strong> — what the evidence does not establish, stated alongside what it does.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <div className="split reveal">
-            <div>
-              <ul className="checklist">
-                <li><strong>What was searched</strong> — the sources and evidence considered for the question.</li>
-                <li><strong>What was found</strong> — the relevant evidence that did exist, even when it was not enough.</li>
-                <li><strong>What proof was missing</strong> — the specific gap that prevented a supported answer.</li>
-              </ul>
-            </div>
-            <div>
-              <span className="eyebrow">When Provome declines</span>
-              <h2 className="h2">A decline is a map, not a dead end.</h2>
-              <p className="lede">A decline is never a bare &ldquo;no answer found.&rdquo; Every decline explains what was searched, what was found, and what proof was missing.</p>
-              <p>That explanation is useful work in itself. It tells the researcher where the evidence stands today, and what kind of evidence would need to exist before the question could be answered responsibly.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PlatformWorkflow />
+      <PlatformOutcomes />
 
       <section className="section crystal has-bg">
         <div className="section-bg" aria-hidden="true">
