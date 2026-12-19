@@ -5,3 +5,13 @@ dist/
 assets-source/*.mp4
 ffmpeg2pass*
 qa-tooling/
+
+# Keep credentials and local configuration out of version control.
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx

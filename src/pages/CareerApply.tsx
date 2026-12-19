@@ -102,7 +102,6 @@ export default function CareerApply({ slug }: { slug: string }) {
           >
             <input type="hidden" name="_subject" ref={subjectRef} defaultValue="" />
             <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
             <input
               type="hidden"
               name="_next"
@@ -276,7 +275,7 @@ export default function CareerApply({ slug }: { slug: string }) {
                 <strong>How your application is handled.</strong> Your answers and resume
                 are sent to Provome&rsquo;s founder by email through FormSubmit, a
                 form-delivery service, and are used only to evaluate your application.
-                Applications are not posted publicly or sold. FormSubmit processes the submission. See the <a href="#/privacy">privacy notice</a> for deletion requests. Do not include patient
+                Applications are not posted publicly or sold. FormSubmit processes the submission and may ask you to complete a CAPTCHA to prevent abuse. See the <a href="#/privacy">privacy notice</a> for deletion requests. Do not include patient
                 information or any data you do not own.
               </p>
             </div>
